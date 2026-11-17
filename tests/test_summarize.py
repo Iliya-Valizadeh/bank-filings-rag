@@ -120,3 +120,16 @@ def test_real_eval_results_json_produces_the_documented_headline():
     assert headline["baseline"]["strategy"] == "fixed_words"
     assert headline["baseline"]["retriever"] == "dense"
     assert 0 <= headline["model"]["value"] <= 1
+
+
+def test_hand_or_quote_group_is_added_when_present_and_headline_is_unchanged():
+    data = toy_eval_results()
+    data["n_hand_or_quote"] = 6
+    for r in data["results"]:
+        r["hand_or_quote"] = dict(r["all"])
+    metrics = build_metrics(data)
+    assert metrics["n_questions"] == {"verified": 4, "all": 10, "hand_or_quote": 6}
+    assert metrics["headline"]["question_set"] == "verified"
+    assert metrics["headline"]["model"]["value"] == 0.75
+    for row in metrics["results"]:
+        assert set(row["hand_or_quote"]) == {"hit_at_k", "mrr", "lenient_hit_at_k"}

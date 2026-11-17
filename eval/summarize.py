@@ -77,6 +77,11 @@ def build_metrics(eval_results: dict[str, Any]) -> dict[str, Any]:
         "n_questions": {
             "verified": eval_results["n_verified"],
             "all": eval_results["n_all"],
+            **(
+                {"hand_or_quote": eval_results["n_hand_or_quote"]}
+                if "n_hand_or_quote" in eval_results
+                else {}
+            ),
         },
         "interval": dict(INTERVAL),
         "headline": {
@@ -100,6 +105,11 @@ def build_metrics(eval_results: dict[str, Any]) -> dict[str, Any]:
                 "n_chunks": r["n_chunks"],
                 "verified": _score_block(r["verified"]),
                 "all": _score_block(r["all"]),
+                **(
+                    {"hand_or_quote": _score_block(r["hand_or_quote"])}
+                    if "hand_or_quote" in r
+                    else {}
+                ),
             }
             for r in results
         ],

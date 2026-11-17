@@ -120,4 +120,11 @@ flatter the results. The README rewrite in `1ca475e` replaced the sentence with 
 
 ## Changes to this plan
 
-None yet.
+2026-11-16: the answer key grew from 30 to 44 questions. Questions 31 to 44 were picked <!-- not-a-claim -->
+from a seeded page sample (`random.Random(20261116)` over pages with at least 1,500 <!-- not-a-claim -->
+characters of text), not from search results, so no setup could be tuned to them. Each
+new question, and each of the 18 that had only a script check, now has an evidence
+quote that `eval/check_gold.py` confirms is on the stated page. The evaluation reports
+a third group, "hand or quote", beside the hand-checked group. The headline stays on the
+12 hand-checked questions until the pages are read by hand, and `best_config` is
+unchanged. The record is in [eval/hand_check_audit.md](../eval/hand_check_audit.md).

@@ -9,7 +9,9 @@ For each (chunking strategy, retriever) pair it measures, over the questions:
 with 95% bootstrap intervals from resampling the questions 1,000 times.
 
 Headline numbers use only the questions I checked by hand ("verified": true). A second
-table uses all 30 and is labelled as including questions not yet checked by hand.
+table adds the questions that carry a machine-checked evidence quote ("verified_by":
+"quote") to the hand-checked ones, and a third uses every question. The headline group
+does not change until the pages are read by hand.
 
 Run:  python -m eval.evaluate --pdf data/raw/rbc_2024.pdf
 Writes reports/chunking_comparison.md, reports/eval_results.json and
@@ -32,6 +34,7 @@ from eval.metrics import bootstrap_ci, hit_and_rank, lenient_hit
 
 GOLD = Path(__file__).parent / "gold_qa.jsonl"
 N_BOOT = 1000
+HAND_OR_QUOTE = ("hand", "quote")
 
 
 def load_gold(path=GOLD):
@@ -81,11 +84,19 @@ def summarise(per_q, ids):
     }
 
 
+def question_groups(gold):
+    """Question ids for the three reporting groups: hand-checked (the headline), hand
+    or evidence-quoted, and all."""
+    verified = {q["id"] for q in gold if q.get("verified")}
+    everyone = {q["id"] for q in gold}
+    hand_or_quote = {q["id"] for q in gold if q.get("verified_by") in HAND_OR_QUOTE}
+    return verified, everyone, hand_or_quote
+
+
 def evaluate(pdf_path, k=TOP_K):
     pages = ingest.load_pages(pdf_path)
     gold = load_gold()
-    verified = {q["id"] for q in gold if q.get("verified")}
-    everyone = {q["id"] for q in gold}
+    verified, everyone, hand_or_quote = question_groups(gold)
     results = []
     for strategy, fn in chunking.STRATEGIES.items():
         chunks = fn(pages)
@@ -101,6 +112,7 @@ def evaluate(pdf_path, k=TOP_K):
                     "n_chunks": len(chunks),
                     "verified": summarise(per_q, verified),
                     "all": summarise(per_q, everyone),
+                    "hand_or_quote": summarise(per_q, hand_or_quote),
                     "per_question": per_q,
                 }
             )
@@ -108,7 +120,13 @@ def evaluate(pdf_path, k=TOP_K):
                 f"[{strategy:11s} {retriever:6s}] hit@{k} verified "
                 f"{results[-1]['verified']['hit']:.2f}, all {results[-1]['all']['hit']:.2f}"
             )
-    return {"k": k, "n_verified": len(verified), "n_all": len(everyone), "results": results}
+    return {
+        "k": k,
+        "n_verified": len(verified),
+        "n_all": len(everyone),
+        "n_hand_or_quote": len(hand_or_quote),
+        "results": results,
+    }
 
 
 def _table(res, key, k):
@@ -166,6 +184,15 @@ def write_report(res):
         f"## Headline: the {res['n_verified']} questions I checked by hand",
         "",
         *_table(res, "verified", k),
+        "",
+        f"## Hand-checked or evidence-quoted: {res['n_hand_or_quote']} questions",
+        "",
+        f"The {res['n_verified']} hand-checked questions plus "
+        f"{res['n_hand_or_quote'] - res['n_verified']} whose page holds a quote that contains "
+        "the answer, checked by script (`python -m eval.check_gold`). The owner has not read "
+        "those pages yet. The headline above is unchanged.",
+        "",
+        *_table(res, "hand_or_quote", k),
         "",
         f"## All {res['n_all']} questions (includes questions not yet checked by hand)",
         "",
