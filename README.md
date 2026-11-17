@@ -103,7 +103,13 @@ because it can also count a page that answers a different question by coincidenc
 
 ### The answer key
 
-[eval/gold_qa.jsonl](eval/gold_qa.jsonl) has 30 questions. I wrote and read the first
+Update, November 2026: the answer key now has 44 questions. Q31 to Q44 were drawn from <!-- not-a-claim -->
+seeded page samples, and a script checks that each one's evidence quote appears on its
+answer page. The list to audit is [eval/hand_check_audit.md](eval/hand_check_audit.md).
+The results above are still from the 30-question run. They change only after
+`make eval` runs again on the larger key, which has not happened yet.
+
+At the time of that run, [eval/gold_qa.jsonl](eval/gold_qa.jsonl) had 30 questions. I wrote and read the first
 10 myself. 20 more were added in September to cover exact terms (PCL, NIM, LCR, NSFR,
 RWA), segment tables, plain facts, and questions whose answer spans two pages.
 Of those 20, I have since read Q28 and Q29 myself, for 12 hand-checked questions in
