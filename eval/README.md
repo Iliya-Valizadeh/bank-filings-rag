@@ -19,8 +19,23 @@ answers that span two pages. I have read Q28 and Q29, which are marked
 `"verified": false, "verified_by": "script"` until I read each page myself. Each also names a label and a figure (`check_label`,
 `check_figure`) for the stricter check below.
 
+Added on 2026-11-16: questions 31 to 44, plus a quote for each of questions 11 to 27
+and 30 that had only a script check. These 32 are marked `"verified": false,
+"verified_by": "quote"`. Each has an `evidence_quote` (40 to 300 characters copied from
+the page named in `evidence_page`) and `check_gold` confirms the quote is on that page
+and holds an answer string. The 14 new questions come from a seeded page sample, not from
+any search result: `random.Random(20261116)` over the pages with at least 1,500
+characters of text, one question per page, skipping pages with no clean single fact. The
+draw and the skipped pages are in `audit_sample.json`, and `check_gold` redraws it on
+every run. A quote is not a reading. [hand_check_audit.md](hand_check_audit.md) lists
+each quote next to its page, so each can be read and moved to `"verified_by": "hand"`.
+
+The evaluation reports a third group, "hand or quote", next to the hand-checked group
+(the headline) and all questions. The headline group and the choice of best setup do not
+change.
+
 `python -m eval.check_gold --pdf data/raw/rbc_2024.pdf` writes
-[gold_check.md](gold_check.md). It runs two checks on the proposed pages. The first looks
+[gold_check.md](gold_check.md) and [hand_check_audit.md](hand_check_audit.md). It runs two checks on the proposed pages. The first looks
 for one of the answer strings anywhere on the page. The second, for questions 11 to 30,
 looks for the label and the figure in the same layout block (a paragraph, heading or
 table body, as PyMuPDF sees it), no more than 200 characters apart. That rules out a page
