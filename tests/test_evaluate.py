@@ -196,8 +196,64 @@ def test_write_report_writes_the_tables_the_json_and_the_figure(toy_run, tmp_pat
     evaluate.write_report(toy_run)
     out = tmp_path / "reports"
     text = (out / "chunking_comparison.md").read_text(encoding="utf-8")
-    assert "## Headline: the 1 questions I checked by hand" in text
+    assert "## Headline: all 3 questions" in text and "## The 1 questions I checked by hand" in text
     assert "Hybrid vs dense" in text and "whole_page" in text
     saved = json.loads((out / "eval_results.json").read_text(encoding="utf-8"))
     assert saved["n_all"] == 3 and len(saved["results"]) == 9
     assert (out / "figures" / "hit_at_5.png").stat().st_size > 0
+
+
+def _run_with_hits(headline_hits, baseline_hits):
+    """A saved run with just the two setups the paired gap compares."""
+
+    def result(strategy, retriever, hits):
+        per_q = [{"id": i, "hit": h, "rr": float(h), "lenient": h, "ms": 1.0} for i, h in hits]
+        return {"strategy": strategy, "retriever": retriever, "per_question": per_q}
+
+    ids = range(1, len(headline_hits) + 1)
+    return {
+        "n_verified": 2,
+        "n_all": len(headline_hits),
+        "results": [
+            result(*evaluate.HEADLINE, list(zip(ids, headline_hits, strict=True))),
+            result(*evaluate.BASELINE, list(zip(ids, baseline_hits, strict=True))),
+        ],
+    }
+
+
+KEY = [{"id": i, "source_pages": [i], "verified": i <= 2} for i in range(1, 7)]
+
+
+def test_scored_groups_limits_the_key_to_the_questions_the_run_scored():
+    run = _run_with_hits([1, 1, 0, 0], [0, 1, 0, 1])  # a run of 4; the key has grown to 6
+    verified, scored = evaluate.scored_groups(run, KEY)
+    assert verified == {1, 2} and scored == {1, 2, 3, 4}
+
+
+def test_scored_groups_refuses_a_key_whose_flags_changed_since_the_run():
+    run = _run_with_hits([1, 1, 0, 0], [0, 1, 0, 1])  # the run counted 2 hand-checked
+    three_flagged = [dict(r, verified=r["id"] <= 3) for r in KEY]
+    with pytest.raises(ValueError, match="saved run says 2 of 4"):
+        evaluate.scored_groups(run, three_flagged)
+
+
+def test_paired_gaps_pair_the_same_question_on_both_sides():
+    # Question 1: only headline. Question 2: both. Question 3: neither. Question 4: only baseline.
+    run = _run_with_hits([1, 1, 0, 0], [0, 1, 0, 1])
+    gaps = evaluate.paired_gaps(run, KEY)
+    assert gaps["all"]["n"] == 4 and gaps["verified"]["n"] == 2
+    assert (gaps["all"]["only_model"], gaps["all"]["only_baseline"]) == (1, 1)
+    assert (gaps["verified"]["only_model"], gaps["verified"]["only_baseline"]) == (1, 0)
+    assert gaps["all"]["gap"] == 0 and gaps["verified"]["gap"] == pytest.approx(0.5)
+
+
+def test_the_report_leads_with_all_questions_and_the_paired_gap(toy_run, tmp_path, monkeypatch):
+    monkeypatch.setattr(evaluate, "REPORTS", tmp_path)
+    monkeypatch.setattr(evaluate, "load_gold", lambda: [r for r in GOLD_ROWS if r["source_pages"]])
+    evaluate.write_report(toy_run, rerender=True)
+    text = (tmp_path / "chunking_comparison.md").read_text(encoding="utf-8")
+    assert text.index("## Headline: all 3 questions") < text.index("paired by question")
+    assert text.index("paired by question") < text.index("## The 1 questions I checked by hand")
+    assert "picked on these same 3 questions" in text and "Exact p" in text
+    assert not (tmp_path / "eval_results.json").exists()  # a re-render leaves the run alone
+    assert not (tmp_path / "figures").exists()

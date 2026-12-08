@@ -17,17 +17,17 @@ from pathlib import Path
 from typing import Any
 
 from bank_filings_rag.config import REPORTS
+from eval.evaluate import BASELINE, GOLD, HEADLINE, load_gold, paired_gaps
 
 EVAL_RESULTS = REPORTS / "eval_results.json"
 METRICS = REPORTS / "metrics.json"
 
-# The headline and baseline configurations. Fixed by the ADR: whole pages with
+# The headline and baseline configurations. Fixed by the ADRs: whole pages with
 # hybrid search is the headline, fixed-size chunks with dense search is the
-# baseline. Both are read on the "verified" (hand-checked) question set.
-HEADLINE_STRATEGY = "whole_page"
-HEADLINE_RETRIEVER = "hybrid"
-BASELINE_STRATEGY = "fixed_words"
-BASELINE_RETRIEVER = "dense"
+# baseline. The headline is read on every question (docs/decisions/0007), and the
+# hand-checked questions are reported beside it.
+HEADLINE_STRATEGY, HEADLINE_RETRIEVER = HEADLINE
+BASELINE_STRATEGY, BASELINE_RETRIEVER = BASELINE
 
 # The bootstrap settings eval/metrics.py actually uses (bootstrap_ci: n_boot=1000,
 # a 95% percentile interval). Recorded here, not recomputed, so a change to
@@ -59,15 +59,32 @@ def _find_result(results: list[dict[str, Any]], strategy: str, retriever: str) -
     raise ValueError(f"No result for strategy={strategy!r} retriever={retriever!r}")
 
 
-def build_metrics(eval_results: dict[str, Any]) -> dict[str, Any]:
+def _headline_block(question_set: str, headline_result, baseline_result, gap) -> dict[str, Any]:
+    return {
+        "question_set": question_set,
+        "metric": "hit_at_k",
+        "model": {
+            "strategy": HEADLINE_STRATEGY,
+            "retriever": HEADLINE_RETRIEVER,
+            **_score_block(headline_result[question_set])["hit_at_k"],
+        },
+        "baseline": {
+            "strategy": BASELINE_STRATEGY,
+            "retriever": BASELINE_RETRIEVER,
+            **_score_block(baseline_result[question_set])["hit_at_k"],
+        },
+        "paired_gap": gap,
+    }
+
+
+def build_metrics(eval_results: dict[str, Any], gold: list[dict] | None = None) -> dict[str, Any]:
     """Turn the raw eval_results.json dict into the metrics.json dict. Pure
-    function of its input, so it is easy to test without touching disk."""
+    function of its input and the answer key, so it is easy to test without touching
+    disk. `gold` is the answer key rows; the default is the committed key."""
     results = eval_results["results"]
     headline_result = _find_result(results, HEADLINE_STRATEGY, HEADLINE_RETRIEVER)
     baseline_result = _find_result(results, BASELINE_STRATEGY, BASELINE_RETRIEVER)
-
-    headline_scores = _score_block(headline_result["verified"])["hit_at_k"]
-    baseline_scores = _score_block(baseline_result["verified"])["hit_at_k"]
+    gaps = paired_gaps(eval_results, gold, INTERVAL["resamples"])
 
     return {
         "about": (
@@ -84,20 +101,10 @@ def build_metrics(eval_results: dict[str, Any]) -> dict[str, Any]:
             ),
         },
         "interval": dict(INTERVAL),
-        "headline": {
-            "question_set": "verified",
-            "metric": "hit_at_k",
-            "model": {
-                "strategy": HEADLINE_STRATEGY,
-                "retriever": HEADLINE_RETRIEVER,
-                **headline_scores,
-            },
-            "baseline": {
-                "strategy": BASELINE_STRATEGY,
-                "retriever": BASELINE_RETRIEVER,
-                **baseline_scores,
-            },
-        },
+        "headline": _headline_block("all", headline_result, baseline_result, gaps["all"]),
+        "hand_checked": _headline_block(
+            "verified", headline_result, baseline_result, gaps["verified"]
+        ),
         "results": [
             {
                 "strategy": r["strategy"],
@@ -119,11 +126,12 @@ def build_metrics(eval_results: dict[str, Any]) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--eval-results", type=Path, default=EVAL_RESULTS)
+    ap.add_argument("--gold", type=Path, default=GOLD)
     ap.add_argument("--out", type=Path, default=METRICS)
     args = ap.parse_args(argv)
 
     eval_results = json.loads(args.eval_results.read_text(encoding="utf-8"))
-    metrics = build_metrics(eval_results)
+    metrics = build_metrics(eval_results, load_gold(args.gold))
     args.out.write_text(json.dumps(metrics, indent=1) + "\n", encoding="utf-8")
     print(f"Wrote {args.out}")
 
