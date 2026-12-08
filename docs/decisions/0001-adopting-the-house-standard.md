@@ -222,6 +222,9 @@ those too, so `CLAIMS.md` can point every number at `metrics.json`. The script d
 add a [bootstrap](../glossary.md#bootstrap) interval for the gap between two setups. `eval_results.json` has none,
 and adding one would be a new result. It becomes a `roadmap` issue.
 
+Update, 2026-12-08: [ADR 0007](0007-headline-on-all-questions-with-the-paired-gap.md)
+adds the paired interval and an [exact test](../glossary.md#exact-test), and changes the headline question set.
+
 ### 8. `has_model` and `has_dataset`
 
 Decision: `has_model: false`, `has_dataset: true`.

@@ -1,6 +1,7 @@
 # 0006: Headline numbers on hand-checked questions only
 
-Date: 2026-09-25. Status: accepted.
+Date: 2026-09-25. Status: accepted, then replaced for the headline by
+[0007](0007-headline-on-all-questions-with-the-paired-gap.md) on 2026-12-08.
 
 I wrote this record on 2026-09-25, from the git history. The decision was made in
 commits `ed9e92a` and `9a98733` on 2026-09-24.
