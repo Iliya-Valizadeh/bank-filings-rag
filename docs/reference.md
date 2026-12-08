@@ -39,6 +39,7 @@ that extra.
 | `retrieve.py` | Dense, [BM25](glossary.md#bm25) keyword, or [hybrid](glossary.md#hybrid-search) search |
 | `pipeline.py` | Wires ingest, [chunk](glossary.md#chunk), retrieve and generate together for `ask.py` |
 | `generate.py` | Calls Gemini with the top pages; refuses if nothing was retrieved |
+| `citations.py` | Reads the page citations out of an answer and checks them against the retrieved pages |
 | `ask.py` | Command-line tool: ask a question, get a cited answer |
 | `demo.py` | Runs `make demo`: BM25 only, on a made-up PDF, no downloads |
 | `config.py` | Shared constants, such as `TOP_K` |

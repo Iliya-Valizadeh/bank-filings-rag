@@ -147,7 +147,11 @@ dense search, [BM25](docs/glossary.md#bm25) keyword search, or both merged by
 1 / (60 + rank) for every list it appears in, so the two very different score scales
 never need to be matched up. `generate.py` hands the top 5 pages to Gemini, told to
 cite pages and never guess; if nothing was retrieved, it refuses without calling the
-model.
+model. After the model answers, `citations.py` reads the page citations back out of the
+text and checks them with plain string matching: each cited page must be one that was
+retrieved, each figure must appear on a cited page, and each sentence with a figure must
+cite a page. The result is returned as `citation_check`. It does not judge whether the
+answer is right.
 
 ### Where the local part stops
 
@@ -165,7 +169,7 @@ one file (`src/bank_filings_rag/generate.py`) and none of the search code.
 ```
 $ python -m bank_filings_rag.ask --pdf data/raw/rbc_2024.pdf "What was RBC's net income in fiscal 2024?"
 ...
-Cited pages: [7, 9, 12, 49, 55] | LLM used: False
+Retrieved pages: [7, 9, 12, 49, 55] | LLM used: False
 ```
 
 This is a run with no Gemini key, so it prints the retrieved pages only. Page 7 does
@@ -191,10 +195,10 @@ largest single cause of the misses I found in
 The full, ranked list, with what I have and have not done about each one, is in
 [docs/whats_weak.md](docs/whats_weak.md). It also covers: no held-out questions, the
 strict score's undercount, the unpinned model revision, un-tuned fusion settings, lost
-table headers, no interval for the gap between two setups, and a test coverage floor
-of 47% for the whole repo, with no test on `eval/evaluate.py`, the code that turns
-search results into these numbers (see [docs/ml_test_score.md](docs/ml_test_score.md)
-for the full self-assessment).
+table headers, no interval for the gap between two setups, written answers that are
+not scored for correctness, and `eval/evaluate.py`, the code that turns search results
+into these numbers, being tested only on toy pages (see
+[docs/ml_test_score.md](docs/ml_test_score.md) for the full self-assessment).
 
 ## Docs
 
