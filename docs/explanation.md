@@ -52,10 +52,12 @@ the fuller record.
   strict score can undercount a real hit if a figure repeats on another page, and the
   lenient score can over-count a coincidence. [ADR 0004](decisions/0004-two-ways-of-scoring-a-hit.md)
   explains why the strict score stays the headline.
-- The headline uses only the 12 questions checked by hand, not all 30, because the 18
-  others were proposed after the first results and confirmed by a script, not by
-  reading. [ADR 0006](decisions/0006-headline-on-hand-checked-questions.md) explains
-  the trade: fewer questions, but each one is trusted more.
+- The headline uses all 30 questions and shows the [paired gap](glossary.md#paired-gap) to the [baseline](glossary.md#baseline). 12 of the
+  30 were checked by hand, and the other 18 were proposed after the first results and
+  confirmed by a script, not by reading. The 12-question result is shown beside the 30.
+  [ADR 0007](decisions/0007-headline-on-all-questions-with-the-paired-gap.md) explains
+  the change from the earlier 12-question headline
+  ([ADR 0006](decisions/0006-headline-on-hand-checked-questions.md)).
 - `docs/eval_plan.md` was written after the results existed, which is weaker than
   writing it first. It says so in its own title, and traces every choice to the
   commit that made it, so a reader can see for themselves what came before the first

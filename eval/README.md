@@ -31,8 +31,8 @@ every run. A quote is not a reading. [hand_check_audit.md](hand_check_audit.md) 
 each quote next to its page, so each can be read and moved to `"verified_by": "hand"`.
 
 The evaluation reports a third group, "hand or quote", next to the hand-checked group
-(the headline) and all questions. The headline group and the choice of best setup do not
-change.
+and all questions. The headline is all questions, with the paired gap to the baseline
+(ADR 0007). The choice of best setup does not change.
 
 `python -m eval.check_gold --pdf data/raw/rbc_2024.pdf` writes
 [gold_check.md](gold_check.md) and [hand_check_audit.md](hand_check_audit.md). It runs two checks on the proposed pages. The first looks
@@ -49,7 +49,10 @@ Pages are 1-based PDF page numbers, the same ones `src/ingest.py` produces.
 ## What gets measured
 
 hit@k is the share of questions where a page from the answer key is in the top k
-results. k = 5. This is the headline number.
+results. k = 5. The headline is this score on all questions, with the paired gap
+between the best setup and the baseline: a 95% bootstrap interval on the per-question
+differences, and an exact McNemar test on the questions where only one setup found the
+page. `python -m eval.summarize` writes both to `reports/metrics.json`.
 
 MRR (mean reciprocal rank) also rewards position: 1 if the right page is first, 0.5
 if second, 0.33 if third, and 0 if it isn't in the top k, averaged over questions.

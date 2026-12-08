@@ -9,6 +9,12 @@ The first results are in commit `5ec3c84` (2026-07-17). That commit holds the se
 code, the scoring code, the first 10 questions and a table of results, all at once. So
 git cannot show that any choice in it came before I saw a number.
 
+Update, 2026-12-08: the headline question set changed after this page was written. It
+is now all 30 questions, with a [paired gap](glossary.md#paired-gap) to the [baseline](glossary.md#baseline), and the hand-checked group
+is reported beside it. The rows below describe the choices as they stood in September.
+[ADR 0007](decisions/0007-headline-on-all-questions-with-the-paired-gap.md) records the
+change and why.
+
 ## Question
 
 How often does the search put the right page of RBC's 2024 Annual Report in its top 5

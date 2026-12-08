@@ -12,6 +12,11 @@ questions and tried three ways of splitting the report. Ten questions were too f
 tell those apart. So in September I grew the key to 30 questions, added two more kinds
 of search, and wrote down every question the best setup still gets wrong, and why.
 
+The result in one line: on 30 questions, the best setup finds the right page in the top
+5 for 0.70 of them and the [baseline](docs/glossary.md#baseline) for 0.50. The gap is 0.20 (0.03 to 0.40), and an
+[exact test](docs/glossary.md#exact-test) cannot tell it from chance (p = 0.109). Why 30, and why 12? I read the pages
+for 12 of the 30 myself, and the other 18 were checked only by a script.
+
 One thing up front: the search runs on my own machine, but writing the final answer
 calls Google's Gemini API, so the pages it finds leave the machine at that point.
 More on this in [How it works](#how-it-works).
@@ -40,25 +45,45 @@ make eval   # regenerates every number in this README
 
 ## Result
 
-On the 12 questions I checked myself by reading the report, splitting the report into
-whole pages and searching with [hybrid search](docs/glossary.md#hybrid-search) puts
-the right page in the top 5 results ([hit@5](docs/glossary.md#hit5)) for 0.58 of them,
-against a 95% [confidence interval](docs/glossary.md#confidence-interval) of 0.33 to
-0.83. The [baseline](docs/glossary.md#baseline) is fixed 180-word
+On all 30 questions in the [answer key](docs/glossary.md#answer-key), splitting the
+report into whole pages and searching with
+[hybrid search](docs/glossary.md#hybrid-search) puts the right page in the top 5
+results ([hit@5](docs/glossary.md#hit5)) for 0.70 of them, against a 95%
+[confidence interval](docs/glossary.md#confidence-interval) of 0.53 to 0.87. The
+[baseline](docs/glossary.md#baseline) is fixed 180-word
 [chunks](docs/glossary.md#chunk) with [dense search](docs/glossary.md#dense-search)
-alone, the weakest setup in the first version's comparison: it scores 0.25 (0.00 to
-0.50). The first version itself answered from whole pages with dense search. That
-setup scores 0.50 (0.25 to 0.75), one question behind the best.
+alone, the weakest setup in the first version's comparison. It scores 0.50 (0.33 to
+0.70).
 
-| Split the report into | Search | hit@5 | 95% interval |
+The [paired gap](docs/glossary.md#paired-gap) between them is 0.20 (0.03 to 0.40). The
+best setup found the page on 8 questions where the baseline missed it, and missed it on
+2 where the baseline found it. An [exact test](docs/glossary.md#exact-test) on those
+questions gives p = 0.109. I can't call that gap different from zero. The paired
+interval stays just above zero, but with so few questions where the two setups
+disagree it is too narrow, so I go by the exact test.
+
+Why 12? The 30 questions are two groups. For 12 of them I read the report page myself.
+The other 18 I proposed after the first results were known, and a script checked them,
+not me. On the 12 alone, the best setup scores 0.58 (0.33 to 0.83) and the baseline
+0.25 (0.00 to 0.50). That gap is 0.33 (0.08 to 0.58): the best setup found 4 pages the
+baseline missed, the baseline found none the best setup missed, and the exact test gives
+p = 0.125. It is the same finding on fewer questions.
+
+| Split the report into | Search | hit@5, all 30 questions | hit@5, the 12 hand-checked |
 |---|---|---|---|
-| Fixed 180-word chunks (baseline) | dense | 0.25 | 0.00 to 0.50 |
-| Whole pages | dense | 0.50 | 0.25 to 0.75 |
-| Whole pages | hybrid | 0.58 | 0.33 to 0.83 |
+| Fixed 180-word chunks (baseline) | dense | 0.50 (0.33 to 0.70) | 0.25 (0.00 to 0.50) |
+| Whole pages | dense | 0.57 (0.40 to 0.73) | 0.50 (0.25 to 0.75) |
+| Whole pages | hybrid | 0.70 (0.53 to 0.87) | 0.58 (0.33 to 0.83) |
 
-With only 12 questions, one more right or wrong answer moves hit@5 by about one in
-twelve <!-- not-a-claim -->, and every interval above overlaps the others. I can't
-claim any one setup beats another on these 12 alone.
+Two things make 0.70 flattering. I picked the best setup out of nine on these same 30
+questions, and the exact test does not account for that choice. And there are no
+[held-out questions](docs/glossary.md#held-out-questions) yet. [docs/heldout_protocol.md](docs/heldout_protocol.md) is the plan
+for a held-out test on a second bank's report. Nothing has been run on it.
+
+The first version answered from whole pages with dense search. That is the middle row.
+With 12 questions, one more right or wrong answer moves hit@5 by about one in
+twelve <!-- not-a-claim -->, so the first version sits one question behind the best
+setup on those 12.
 
 ![hit@5 by chunking and retriever](reports/figures/hit_at_5.png)
 
@@ -87,7 +112,7 @@ local [embeddings](docs/glossary.md#embedding) ([ADR 0002](docs/decisions/0002-l
 whole pages as the unit ([ADR 0003](docs/decisions/0003-whole-pages-as-the-unit.md)),
 the strict and lenient scores ([ADR 0004](docs/decisions/0004-two-ways-of-scoring-a-hit.md)),
 hybrid search ([ADR 0005](docs/decisions/0005-hybrid-search-with-rank-fusion.md)), and
-the 12-question headline ([ADR 0006](docs/decisions/0006-headline-on-hand-checked-questions.md)).
+the headline on all 30 questions ([ADR 0007](docs/decisions/0007-headline-on-all-questions-with-the-paired-gap.md)), which replaced the earlier 12-question headline ([ADR 0006](docs/decisions/0006-headline-on-hand-checked-questions.md)).
 Every miss of the best setup is explained by hand in
 [reports/error_analysis.md](reports/error_analysis.md).
 
@@ -179,10 +204,12 @@ miss as Q1 in [reports/error_analysis.md](reports/error_analysis.md).
 
 ## What's weak
 
-The biggest limit is size: only 12 questions are checked by hand, and the 30-question
-table includes 18 that are checked by script only. One question moves hit@5 by about
-one in twelve, and the top setups' intervals overlap, so a few more questions could
-change which setup looks best.
+The biggest limit is size and selection. The gap between the best setup and the
+baseline is 0.20 on 30 questions, and an exact test cannot tell it from chance. Only 12
+of the 30 questions are checked by hand, I picked the best setup on the same 30, and
+there are no held-out questions yet. One question moves hit@5 by about one in
+thirty <!-- not-a-claim -->, and the top setups' intervals overlap, so a few more
+questions could change which setup looks best.
 
 The next biggest is the [embedding](docs/glossary.md#embedding) model itself:
 `all-MiniLM-L6-v2` reads at most 256
