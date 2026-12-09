@@ -5,23 +5,9 @@ Discussion lives in the README and in reports/error_analysis.md.
 
 RBC 2024 Annual Report, 250 pages. k = 5. Embeddings: `sentence-transformers/all-MiniLM-L6-v2`. Intervals: 95% bootstrap over questions, 1000 resamples. Latency includes encoding the question.
 
-## Headline: the 12 questions I checked by hand
+## Headline: all 30 questions
 
-| Chunking | Pieces | Retriever | hit@5 | 95% CI | MRR | 95% CI | lenient hit@5 | median ms |
-|---|---|---|---|---|---|---|---|---|
-| fixed_words | 1355 | dense | 0.25 | 0.00 to 0.50 | 0.18 | 0.00 to 0.43 | 0.50 | 27.8 |
-| fixed_words | 1355 | bm25 | 0.42 | 0.17 to 0.67 | 0.25 | 0.06 to 0.46 | 0.67 | 11.1 |
-| fixed_words | 1355 | hybrid | 0.50 | 0.25 to 0.75 | 0.33 | 0.10 to 0.58 | 0.58 | 41.4 |
-| paragraph | 1146 | dense | 0.33 | 0.08 to 0.58 | 0.19 | 0.04 to 0.38 | 0.33 | 25.1 |
-| paragraph | 1146 | bm25 | 0.33 | 0.08 to 0.58 | 0.25 | 0.04 to 0.46 | 0.67 | 8.1 |
-| paragraph | 1146 | hybrid | 0.50 | 0.25 to 0.75 | 0.27 | 0.09 to 0.49 | 0.58 | 33.5 |
-| whole_page | 250 | dense | 0.50 | 0.25 to 0.75 | 0.29 | 0.11 to 0.52 | 0.67 | 25.5 |
-| whole_page | 250 | bm25 | 0.42 | 0.17 to 0.67 | 0.31 | 0.08 to 0.56 | 0.75 | 1.9 |
-| whole_page | 250 | hybrid | 0.58 | 0.33 to 0.83 | 0.35 | 0.14 to 0.60 | 0.83 | 28.5 |
-
-## All 30 questions (includes questions not yet checked by hand)
-
-18 of these questions have pages proposed by me and checked only by script (`python -m eval.check_gold`), not yet read by hand.
+12 of these pages I read myself. The other 18 were checked only by script (`python -m eval.check_gold`), and I proposed them after the first results were known. The best setup was picked on these same 30 questions, so its score here is optimistic. There are no held-out questions yet.
 
 | Chunking | Pieces | Retriever | hit@5 | 95% CI | MRR | 95% CI | lenient hit@5 | median ms |
 |---|---|---|---|---|---|---|---|---|
@@ -36,6 +22,29 @@ RBC 2024 Annual Report, 250 pages. k = 5. Embeddings: `sentence-transformers/all
 | whole_page | 250 | hybrid | 0.70 | 0.53 to 0.87 | 0.52 | 0.37 to 0.68 | 0.83 | 28.5 |
 
 Best configuration on all 30 questions (by hit@5, then MRR): **whole_page + hybrid**.
+
+## Gap between whole_page + hybrid and fixed_words + dense, paired by question
+
+Both setups answer the same questions, so the gap is measured per question. The interval is a 95% bootstrap over the per-question differences. The p-value is an exact McNemar test on the questions where only one setup found the page. With so few such questions the bootstrap interval is too narrow; trust the p-value. Also, the headline setup was picked as the best of nine on these questions, and the p-value does not account for that.
+
+| Questions | n | Gap in hit@5 | 95% interval | Only headline found | Only baseline found | Exact p |
+|---|---|---|---|---|---|---|
+| All 30 | 30 | 0.20 | 0.03 to 0.40 | 8 | 2 | 0.109 |
+| 12 hand-checked | 12 | 0.33 | 0.08 to 0.58 | 4 | 0 | 0.125 |
+
+## The 12 questions I checked by hand
+
+| Chunking | Pieces | Retriever | hit@5 | 95% CI | MRR | 95% CI | lenient hit@5 | median ms |
+|---|---|---|---|---|---|---|---|---|
+| fixed_words | 1355 | dense | 0.25 | 0.00 to 0.50 | 0.18 | 0.00 to 0.43 | 0.50 | 27.8 |
+| fixed_words | 1355 | bm25 | 0.42 | 0.17 to 0.67 | 0.25 | 0.06 to 0.46 | 0.67 | 11.1 |
+| fixed_words | 1355 | hybrid | 0.50 | 0.25 to 0.75 | 0.33 | 0.10 to 0.58 | 0.58 | 41.4 |
+| paragraph | 1146 | dense | 0.33 | 0.08 to 0.58 | 0.19 | 0.04 to 0.38 | 0.33 | 25.1 |
+| paragraph | 1146 | bm25 | 0.33 | 0.08 to 0.58 | 0.25 | 0.04 to 0.46 | 0.67 | 8.1 |
+| paragraph | 1146 | hybrid | 0.50 | 0.25 to 0.75 | 0.27 | 0.09 to 0.49 | 0.58 | 33.5 |
+| whole_page | 250 | dense | 0.50 | 0.25 to 0.75 | 0.29 | 0.11 to 0.52 | 0.67 | 25.5 |
+| whole_page | 250 | bm25 | 0.42 | 0.17 to 0.67 | 0.31 | 0.08 to 0.56 | 0.75 | 1.9 |
+| whole_page | 250 | hybrid | 0.58 | 0.33 to 0.83 | 0.35 | 0.14 to 0.60 | 0.83 | 28.5 |
 
 ## Hybrid vs dense, question by question (all 30)
 

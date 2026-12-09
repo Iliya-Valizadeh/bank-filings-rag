@@ -86,6 +86,23 @@ correct page in the results (0 if none of the top results are correct), then ave
 that across all questions. A question answered at rank 1 scores higher than one
 answered at rank 5.
 
+## Held-out questions
+
+Questions written and frozen before any search is run on them, and scored once. They
+show how a setup does on questions it was not tuned on.
+
+## Paired gap
+
+The difference in hit@5 between two setups scored on the same questions, worked out
+question by question. A question both setups get right, or both get wrong, adds nothing.
+
+## Exact test
+
+A significance test that counts every possible outcome instead of using an
+approximation. The one used here (McNemar's) looks only at the questions where one setup
+found the page and the other did not, and asks how likely a split at least as uneven
+would be if each setup were equally likely to win those questions.
+
 ## Answer key
 
 The hand-built list of questions and the page or pages that hold each answer, used to

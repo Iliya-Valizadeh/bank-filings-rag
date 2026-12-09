@@ -11,6 +11,35 @@
   "level": 0.95
  },
  "headline": {
+  "question_set": "all",
+  "metric": "hit_at_k",
+  "model": {
+   "strategy": "whole_page",
+   "retriever": "hybrid",
+   "value": 0.7,
+   "ci_low": 0.5333333333333333,
+   "ci_high": 0.8666666666666667
+  },
+  "baseline": {
+   "strategy": "fixed_words",
+   "retriever": "dense",
+   "value": 0.5,
+   "ci_low": 0.3333333333333333,
+   "ci_high": 0.7
+  },
+  "paired_gap": {
+   "n": 30,
+   "gap": 0.2,
+   "ci_low": 0.03333333333333333,
+   "ci_high": 0.4,
+   "only_model": 8,
+   "only_baseline": 2,
+   "both": 13,
+   "neither": 7,
+   "p_value": 0.109375
+  }
+ },
+ "hand_checked": {
   "question_set": "verified",
   "metric": "hit_at_k",
   "model": {
@@ -26,6 +55,17 @@
    "value": 0.25,
    "ci_low": 0.0,
    "ci_high": 0.5
+  },
+  "paired_gap": {
+   "n": 12,
+   "gap": 0.3333333333333333,
+   "ci_low": 0.08333333333333333,
+   "ci_high": 0.5833333333333334,
+   "only_model": 4,
+   "only_baseline": 0,
+   "both": 3,
+   "neither": 5,
+   "p_value": 0.125
   }
  },
  "results": [

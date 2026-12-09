@@ -1,6 +1,6 @@
 import pytest
 
-from eval.metrics import bootstrap_ci, hit_and_rank, lenient_hit
+from eval.metrics import bootstrap_ci, hit_and_rank, lenient_hit, mcnemar_exact, paired_gap
 
 
 def hits(*pages, text=""):
@@ -52,3 +52,53 @@ def test_label_and_figure_check_needs_them_in_the_same_block():
         )
         is not None
     )
+
+
+@pytest.mark.parametrize(
+    ("only_a", "only_b", "p"),
+    [
+        (4, 0, 2 / 16),  # the 12 hand-checked questions: 4 to 0
+        (8, 2, 2 * 56 / 1024),  # all 30: 8 to 2, tail = 1 + 10 + 45
+        (0, 4, 2 / 16),  # the test is two-sided: swapping sides gives the same p
+        (10, 0, 2 / 1024),
+        (5, 5, 1.0),  # doubled tail would exceed 1, so it is capped
+        (0, 0, 1.0),
+    ],
+)
+def test_mcnemar_exact_matches_the_binomial_tail(only_a, only_b, p):
+    a = [1] * only_a + [0] * only_b + [1, 0]
+    b = [0] * only_a + [1] * only_b + [1, 0]  # the last two pairs agree
+    res = mcnemar_exact(a, b)
+    assert (res["only_a"], res["only_b"], res["both"], res["neither"]) == (only_a, only_b, 1, 1)
+    assert res["p_value"] == pytest.approx(p)
+
+
+def test_mcnemar_ignores_questions_where_both_setups_agree():
+    a = [1, 1, 1, 0, 0, 0] + [1] * 20 + [0] * 20
+    b = [0, 0, 0, 1, 0, 0] + [1] * 20 + [0] * 20
+    assert mcnemar_exact(a, b)["p_value"] == mcnemar_exact(a[:6], b[:6])["p_value"]
+
+
+def test_paired_gap_on_the_hand_checked_pattern():
+    # 4 questions only the headline found, 3 both found, 5 neither: the real 12.
+    a = [1] * 4 + [1] * 3 + [0] * 5
+    b = [0] * 4 + [1] * 3 + [0] * 5
+    res = paired_gap(a, b)
+    assert res["n"] == 12 and res["gap"] == pytest.approx(1 / 3)
+    assert (res["only_model"], res["only_baseline"]) == (4, 0)
+    assert (res["both"], res["neither"]) == (3, 5)
+    assert res["p_value"] == pytest.approx(0.125)
+    assert res["ci_low"] <= res["gap"] <= res["ci_high"]
+
+
+def test_paired_gap_with_identical_setups_is_zero_with_no_interval():
+    res = paired_gap([1, 0, 1, 0], [1, 0, 1, 0])
+    assert res["gap"] == 0 and (res["ci_low"], res["ci_high"]) == (0.0, 0.0)
+    assert res["p_value"] == 1.0
+
+
+def test_paired_gap_is_seeded_and_refuses_mismatched_lengths():
+    a, b = [1, 1, 0, 1, 0, 0, 1, 0], [0, 1, 0, 0, 0, 1, 0, 0]
+    assert paired_gap(a, b) == paired_gap(a, b)
+    with pytest.raises(ValueError):
+        paired_gap([1, 0], [1])

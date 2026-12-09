@@ -8,14 +8,16 @@ For each (chunking strategy, retriever) pair it measures, over the questions:
   - median latency time for one search, including encoding the question
 with 95% bootstrap intervals from resampling the questions 1,000 times.
 
-Headline numbers use only the questions I checked by hand ("verified": true). A second
-table adds the questions that carry a machine-checked evidence quote ("verified_by":
-"quote") to the hand-checked ones, and a third uses every question. The headline group
-does not change until the pages are read by hand.
+Headline numbers use every question, with the paired gap to the baseline beside them
+(docs/decisions/0007). A second table uses only the questions I checked by hand
+("verified": true). A third adds the questions that carry a machine-checked evidence
+quote ("verified_by": "quote") to the hand-checked ones.
 
 Run:  python -m eval.evaluate --pdf data/raw/rbc_2024.pdf
 Writes reports/chunking_comparison.md, reports/eval_results.json and
 reports/figures/hit_at_5.png. Everything in those files comes from this script.
+Rewrite only the Markdown report from a saved run, with no search:
+      python -m eval.evaluate --from-results reports/eval_results.json
 """
 
 from __future__ import annotations
@@ -30,11 +32,16 @@ from bank_filings_rag import chunking, ingest
 from bank_filings_rag.config import EMBED_MODEL, REPORTS, TOP_K
 from bank_filings_rag.embed_index import VectorIndex
 from bank_filings_rag.retrieve import RETRIEVERS, BM25Index, HybridIndex
-from eval.metrics import bootstrap_ci, hit_and_rank, lenient_hit
+from eval.metrics import bootstrap_ci, hit_and_rank, lenient_hit, paired_gap
 
 GOLD = Path(__file__).parent / "gold_qa.jsonl"
 N_BOOT = 1000
 HAND_OR_QUOTE = ("hand", "quote")
+
+# The two setups the headline compares (docs/decisions/0001 and 0007): whole pages with
+# hybrid search against fixed 180-word chunks with dense search.
+HEADLINE = ("whole_page", "hybrid")
+BASELINE = ("fixed_words", "dense")
 
 
 def load_gold(path=GOLD):
@@ -162,15 +169,81 @@ def paired(res, a="hybrid", b="dense"):
     return out
 
 
+def find_result(res, strategy, retriever):
+    for r in res["results"]:
+        if r["strategy"] == strategy and r["retriever"] == retriever:
+            return r
+    raise ValueError(f"No result for strategy={strategy!r} retriever={retriever!r}")
+
+
+def scored_groups(res, gold=None):
+    """Ids of the questions a saved run scored, as (hand-checked, all).
+
+    eval_results.json holds per-question results but not the flags, and the answer key
+    has grown since the saved run. So the flags come from the key, limited to the ids the
+    run scored. The counts must match the run's own, or the key was edited since.
+    """
+    gold = load_gold() if gold is None else gold
+    scored = {q["id"] for q in res["results"][0]["per_question"]}
+    verified = {q["id"] for q in gold if q.get("verified")} & scored
+    if (len(verified), len(scored)) != (res["n_verified"], res["n_all"]):
+        raise ValueError(
+            f"The answer key has {len(verified)} hand-checked of {len(scored)} scored "
+            f"questions; the saved run says {res['n_verified']} of {res['n_all']}."
+        )
+    return verified, scored
+
+
+def paired_gaps(res, gold=None, n_boot=N_BOOT):
+    """The paired gap between the headline setup and the baseline, on the hand-checked
+    questions and on every scored question. The same question order on both sides."""
+    verified, scored = scored_groups(res, gold)
+    head, base = find_result(res, *HEADLINE), find_result(res, *BASELINE)
+    hits_h = {q["id"]: q["hit"] for q in head["per_question"]}
+    hits_b = {q["id"]: q["hit"] for q in base["per_question"]}
+    out = {}
+    for name, ids in (("verified", verified), ("all", scored)):
+        order = sorted(ids)
+        out[name] = paired_gap([hits_h[i] for i in order], [hits_b[i] for i in order], n_boot)
+    return out
+
+
 def best_config(res, key="all"):
     """Highest hit@k, then MRR. Chosen on all 30 questions, since 10 cannot separate them."""
     return max(res["results"], key=lambda r: (r[key]["hit"], r[key]["mrr"]))
 
 
-def write_report(res):
+def _gap_row(label, g):
+    return (
+        f"| {label} | {g['n']} | {g['gap']:.2f} | {g['ci_low']:.2f} to {g['ci_high']:.2f} | "
+        f"{g['only_model']} | {g['only_baseline']} | {g['p_value']:.3f} |"
+    )
+
+
+def _hand_or_quote_section(res, k):
+    """Empty for a saved run from before the third group existed."""
+    if "n_hand_or_quote" not in res:
+        return []
+    return [
+        f"## Hand-checked or evidence-quoted: {res['n_hand_or_quote']} questions",
+        "",
+        f"The {res['n_verified']} hand-checked questions plus "
+        f"{res['n_hand_or_quote'] - res['n_verified']} whose page holds a quote that contains "
+        "the answer, checked by script (`python -m eval.check_gold`). The owner has not read "
+        "those pages yet.",
+        "",
+        *_table(res, "hand_or_quote", k),
+        "",
+    ]
+
+
+def write_report(res, rerender=False):
+    """Write reports/chunking_comparison.md. With rerender=True (from a saved run), leave
+    eval_results.json and the figure alone."""
     k = res["k"]
     REPORTS.mkdir(exist_ok=True)
     best = best_config(res)
+    gaps = paired_gaps(res)
     lines = [
         "# Chunking and retrieval comparison",
         "",
@@ -181,29 +254,40 @@ def write_report(res):
         f"Intervals: 95% bootstrap over questions, {N_BOOT} resamples. Latency includes "
         "encoding the question.",
         "",
-        f"## Headline: the {res['n_verified']} questions I checked by hand",
+        f"## Headline: all {res['n_all']} questions",
         "",
-        *_table(res, "verified", k),
-        "",
-        f"## Hand-checked or evidence-quoted: {res['n_hand_or_quote']} questions",
-        "",
-        f"The {res['n_verified']} hand-checked questions plus "
-        f"{res['n_hand_or_quote'] - res['n_verified']} whose page holds a quote that contains "
-        "the answer, checked by script (`python -m eval.check_gold`). The owner has not read "
-        "those pages yet. The headline above is unchanged.",
-        "",
-        *_table(res, "hand_or_quote", k),
-        "",
-        f"## All {res['n_all']} questions (includes questions not yet checked by hand)",
-        "",
-        f"{res['n_all'] - res['n_verified']} of these questions have pages proposed by me and "
-        "checked only by script (`python -m eval.check_gold`), not yet read by hand.",
+        f"{res['n_verified']} of these pages I read myself. The other "
+        f"{res['n_all'] - res['n_verified']} were checked only by script "
+        "(`python -m eval.check_gold`), and I proposed them after the first results were known. "
+        f"The best setup was picked on these same {res['n_all']} questions, so its score here is "
+        "optimistic. There are no held-out questions yet.",
         "",
         *_table(res, "all", k),
         "",
         f"Best configuration on all {res['n_all']} questions (by hit@{k}, then MRR): "
         f"**{best['strategy']} + {best['retriever']}**.",
         "",
+        f"## Gap between {HEADLINE[0]} + {HEADLINE[1]} and {BASELINE[0]} + {BASELINE[1]}, "
+        "paired by question",
+        "",
+        "Both setups answer the same questions, so the gap is measured per question. The "
+        "interval is a 95% bootstrap over the per-question differences. The p-value is an "
+        "exact McNemar test on the questions where only one setup found the page. With so "
+        "few such questions the bootstrap interval is too narrow; trust the p-value. "
+        "Also, the headline setup was picked as the best of nine on these questions, and "
+        "the p-value does not account for that.",
+        "",
+        "| Questions | n | Gap in hit@5 | 95% interval | Only headline found | "
+        "Only baseline found | Exact p |",
+        "|---|---|---|---|---|---|---|",
+        _gap_row(f"All {res['n_all']}", gaps["all"]),
+        _gap_row(f"{res['n_verified']} hand-checked", gaps["verified"]),
+        "",
+        f"## The {res['n_verified']} questions I checked by hand",
+        "",
+        *_table(res, "verified", k),
+        "",
+        *_hand_or_quote_section(res, k),
         f"## Hybrid vs dense, question by question (all {res['n_all']})",
         "",
         "Both retrievers answer the same questions, so the fairest comparison counts the "
@@ -218,8 +302,9 @@ def write_report(res):
         "",
     ]
     (REPORTS / "chunking_comparison.md").write_text("\n".join(lines), encoding="utf-8")
-    (REPORTS / "eval_results.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
-    plot(res, REPORTS / "figures" / "hit_at_5.png")
+    if not rerender:
+        (REPORTS / "eval_results.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+        plot(res, REPORTS / "figures" / "hit_at_5.png")
     print("\n".join(lines))
 
 
@@ -270,7 +355,18 @@ def plot(res, path):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pdf", required=True)
+    ap.add_argument("--pdf", help="RBC's report. Needed unless --from-results is given.")
+    ap.add_argument(
+        "--from-results",
+        type=Path,
+        help="Rewrite reports/chunking_comparison.md from a saved eval_results.json. "
+        "Runs no search.",
+    )
     ap.add_argument("-k", type=int, default=TOP_K)
     a = ap.parse_args()
-    write_report(evaluate(a.pdf, a.k))
+    if a.from_results:
+        write_report(json.loads(a.from_results.read_text(encoding="utf-8")), rerender=True)
+    elif a.pdf:
+        write_report(evaluate(a.pdf, a.k))
+    else:
+        ap.error("give --pdf, or --from-results with a saved eval_results.json")

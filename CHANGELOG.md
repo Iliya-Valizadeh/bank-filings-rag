@@ -15,8 +15,20 @@ git tag.
 - 2026-12-08: tests for `eval/evaluate.py` on toy pages, and for the shape of the
   [answer key](docs/glossary.md#answer-key). The coverage floor is now 80%.
 
+- 2026-12-08: a [paired gap](docs/glossary.md#paired-gap) between the best setup and the
+  [baseline](docs/glossary.md#baseline), with a [bootstrap](docs/glossary.md#bootstrap) interval and an [exact test](docs/glossary.md#exact-test),
+  in `eval/metrics.py` and `reports/metrics.json`.
+  [docs/heldout_protocol.md](docs/heldout_protocol.md) and `eval/check_heldout.py`: the
+  plan and the file format for a held-out test on a second bank's report. Nothing has
+  been run on a second report.
+
 ### Changed
 
+- 2026-12-08: the headline is now all 30 questions with the paired gap, and the
+  12 hand-checked questions are reported beside it
+  ([ADR 0007](docs/decisions/0007-headline-on-all-questions-with-the-paired-gap.md)).
+  `reports/metrics.json` has a `hand_checked` block next to `headline`, and
+  `python -m eval.evaluate --from-results` rewrites the comparison report from a saved run.
 - 2026-12-08: `ask.py` prints "Retrieved pages" where it printed "Cited pages", since
   those were the pages sent to the model, not the ones the answer cited.
 

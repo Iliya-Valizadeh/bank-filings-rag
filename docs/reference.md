@@ -50,7 +50,8 @@ that extra.
 |---|---|
 | `gold_qa.jsonl` | The 30-question answer key |
 | `check_gold.py` | Two script checks on the answer key's proposed pages |
-| `metrics.py` | hit@k, [MRR](glossary.md#mrr), the lenient score, and [bootstrap](glossary.md#bootstrap) intervals |
+| `metrics.py` | hit@k, [MRR](glossary.md#mrr), the lenient score, [bootstrap](glossary.md#bootstrap) intervals, and the [paired gap](glossary.md#paired-gap) with its [exact test](glossary.md#exact-test) |
+| `check_heldout.py` | Checks the format of a held-out question set (see [heldout_protocol.md](heldout_protocol.md)) |
 | `evaluate.py` | Runs every chunking and retriever combination, writes `reports/` |
 | `summarize.py` | Builds `reports/metrics.json` from `reports/eval_results.json` |
 
