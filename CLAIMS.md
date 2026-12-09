@@ -30,7 +30,7 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | [Embedding](docs/glossary.md#embedding) model's word-piece limit | 256 | `reports/error_analysis.md` | worked out in `notebooks/01_explore.ipynb` |
 | Median word pieces per page (980.5, rounded) | 981 | `reports/error_analysis.md` | worked out in `notebooks/01_explore.ipynb` |
 | Pages longer than the word-piece limit | 96% | `reports/error_analysis.md` | worked out in `notebooks/01_explore.ipynb` |
-| Test coverage floor (`--cov-fail-under`) | 47% | `pyproject.toml` | `grep cov-fail-under pyproject.toml` |
+| Test coverage floor (`--cov-fail-under`) | 80% | `pyproject.toml` | `grep cov-fail-under pyproject.toml` |
 | Q1 answer, net income figure (id 1, `answer_any`) | 16.2 | `eval/gold_qa.jsonl` | hand-authored, checked by `python -m eval.check_gold` |
 | Q1 answer-key page (id 1, `source_pages`) | 23 | `eval/gold_qa.jsonl` | hand-authored, checked by `python -m eval.check_gold` |
 | Pages that mention the net income figure, documented in the module docstring | 13 | `eval/metrics.py` | documented in the source, not regenerated |

@@ -32,7 +32,12 @@ def main():
 
     print("\nQUESTION:", a.question)
     print("\nANSWER:\n" + res["answer"])
-    print("\nCited pages:", res["cited_pages"], "| LLM used:", res["llm"])
+    print("\nRetrieved pages:", res["cited_pages"], "| LLM used:", res["llm"])
+    if res["llm"]:
+        check = res["citation_check"]
+        print("Pages the answer cites:", res["answer_pages"], "| citation check:", check["status"])
+        if check["status"] not in ("ok", "refusal"):
+            print("  Check before trusting the answer:", {k: v for k, v in check.items() if v})
 
 
 if __name__ == "__main__":

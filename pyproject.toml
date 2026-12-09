@@ -46,7 +46,7 @@ packages = ["src/bank_filings_rag"]
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-addopts = "-q --cov=bank_filings_rag --cov=eval --cov-report=term-missing --cov-fail-under=47"
+addopts = "-q --cov=bank_filings_rag --cov=eval --cov-report=term-missing --cov-fail-under=80"
 
 [tool.ruff]
 line-length = 100

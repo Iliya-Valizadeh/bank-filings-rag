@@ -4,6 +4,22 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and each release matches a
 git tag.
 
+## [Unreleased]
+
+### Added
+
+- 2026-12-08: `citations.py` reads the page citations back out of a written answer and
+  checks them against the retrieved pages. `generate.answer` now returns
+  `answer_pages` (what the answer cites) and `citation_check` next to `cited_pages`
+  (what was retrieved). Tested with a fake model, never run on a live answer.
+- 2026-12-08: tests for `eval/evaluate.py` on toy pages, and for the shape of the
+  [answer key](docs/glossary.md#answer-key). The coverage floor is now 80%.
+
+### Changed
+
+- 2026-12-08: `ask.py` prints "Retrieved pages" where it printed "Cited pages", since
+  those were the pages sent to the model, not the ones the answer cited.
+
 ## [1.0.0] - 2026-09-26
 
 ### Added
