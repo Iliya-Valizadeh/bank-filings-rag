@@ -202,6 +202,23 @@ have the answer ("record earnings of $16.2 billion"), but page 23, which has the
 summary table the answer key names, is not in the top 5. That is the same kind of
 miss as Q1 in [reports/error_analysis.md](reports/error_analysis.md).
 
+### An agent loop (experimental)
+
+`src/bank_filings_rag/agent.py` lets a language model look at the first search results and
+decide whether to search again with better words or to answer. It runs on a local model
+through Ollama, so it needs no key and no page leaves the machine. It can search only a
+few times. Every answer goes back through the same citation check as above. An answer that
+cites a page it was not shown, states a figure that is not on a cited page, or cites nothing
+is replaced by the refusal text, and the rejected text is kept in the result.
+
+Run it: `python -m bank_filings_rag.agent "How well capitalised is the bank?"`
+
+What I know: it works end to end on the made up demo filing with a small local model, and
+the tests cover the search, answer and refusal paths with a scripted model. What I do not
+know: whether it finds the right page more often than one search, because I have not scored
+it on the answer key. On the four page demo the first search already returns every page, so
+the model never needed a second one.
+
 ## What's weak
 
 The biggest limit is size and selection. The gap between the best setup and the
