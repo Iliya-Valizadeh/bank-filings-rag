@@ -10,7 +10,7 @@ git tag.
 
 - 2026-12-19: `agent.py`, a small loop where a local model (Ollama) can search again
   before answering. Answers are citation-checked and fail closed. Not yet scored on the
-  answer key.
+  [answer key](docs/glossary.md#answer-key).
 - 2026-12-08: `citations.py` reads the page citations back out of a written answer and
   checks them against the retrieved pages. `generate.answer` now returns
   `answer_pages` (what the answer cites) and `citation_check` next to `cited_pages`
