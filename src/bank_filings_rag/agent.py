@@ -60,6 +60,28 @@ def ollama_llm(
     return call
 
 
+def gemini_llm() -> Callable[[str], str]:
+    """The hosted Gemini model the plain pipeline already uses. Needs GEMINI_API_KEY, and
+    the excerpts in each prompt leave the machine."""
+    from google import genai
+
+    from .config import GEMINI_API_KEY, GEMINI_MODEL
+
+    if not GEMINI_API_KEY:
+        raise RuntimeError("Set GEMINI_API_KEY to use Gemini (free key from Google AI Studio).")
+    client = genai.Client(api_key=GEMINI_API_KEY)
+
+    def call(prompt: str) -> str:
+        resp = client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=prompt,
+            config={"response_mime_type": "application/json", "temperature": 0},
+        )
+        return resp.text or ""
+
+    return call
+
+
 def parse_action(text: str) -> dict:
     """Read the model's JSON reply. Anything that is not a valid action becomes an error."""
     m = re.search(r"\{.*\}", text, re.DOTALL)
