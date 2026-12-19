@@ -219,6 +219,11 @@ know: whether it finds the right page more often than one search, because I have
 it on the answer key. On the four page demo the first search already returns every page, so
 the model never needed a second one.
 
+`python -m eval.agent_eval` scores the loop against a single search on all the questions in the
+answer key, with a paired exact test. On this laptop the local model is too slow for that
+(it needs more memory than the machine has free), so it has not been run yet. With a free
+Gemini key it runs as `AGENT_LLM=gemini python -m eval.agent_eval`.
+
 ## What's weak
 
 The biggest limit is size and selection. The gap between the best setup and the
