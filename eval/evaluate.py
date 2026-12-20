@@ -44,13 +44,22 @@ HEADLINE = ("whole_page", "hybrid")
 BASELINE = ("fixed_words", "dense")
 
 
-def load_gold(path=GOLD):
+def load_gold(path=GOLD, split="test"):
+    """Rows with pages, for one split ("test" or "dev"), or every row with split=None.
+
+    The 30 original questions are the test set and the questions added in December 2026
+    are the dev set (docs/decisions/0008). A row with no `split` counts as test.
+    """
     rows = [
         json.loads(line)
         for line in Path(path).read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
-    return [r for r in rows if r.get("source_pages")]
+    return [
+        r
+        for r in rows
+        if r.get("source_pages") and (split is None or r.get("split", "test") == split)
+    ]
 
 
 def run_questions(index, gold, k):

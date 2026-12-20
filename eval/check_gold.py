@@ -1,6 +1,6 @@
 """Script checks for the answer key. They catch wrong page numbers; they are not a reading.
 
-Three checks, all on the pages each question proposes:
+Four checks, all on the pages each question proposes:
 
 1. Answer text (all questions with `answer_any`): does the page's text contain one of
    the answer strings?
@@ -16,6 +16,11 @@ Three checks, all on the pages each question proposes:
    stated page (`evidence_page`), be 40 to 300 characters long, and contain at least one
    `answer_any` string. This catches a quote that was retyped wrongly or moved to the
    wrong page. It does not read the page: the owner does that.
+
+4. Answer span (questions with `answer_span`, the dev questions 45 and up): a verbatim
+   piece of the page text that holds every answer string. It must be on every listed
+   page, and the row must list every page that has it. The pytest suite repeats this
+   check when the PDF is on disk (tests/test_gold_spans.py).
 
 A question that passes the checks keeps "verified": false and "verified_by": "script" or
 "quote" until the owner reads the page and sets "verified_by": "hand".
@@ -91,6 +96,26 @@ def check_quote(quote: str, page_text: str, answer_any) -> str:
     return "ok"
 
 
+def check_span(span: str, page_texts: dict, answer_any) -> str:
+    """ "ok", or the reason an `answer_span` fails.
+
+    The span is a verbatim piece of the page text (after the whitespace and case
+    normalization in eval.metrics.normalize) and it holds every answer string. It must be
+    on every page the row lists, and the row must list every page that has it, so the
+    answer key does not depend on how a retriever cuts the page into chunks.
+    """
+    ns = normalize(span)
+    if not all(contains_answer(span, [a]) for a in answer_any or []) or not answer_any:
+        return "FAIL: span does not hold every answer string"
+    missing = [p for p, t in page_texts["listed"].items() if ns not in normalize(t)]
+    if missing:
+        return f"FAIL: span is not on page {missing[0]}"
+    extra = [p for p, t in page_texts["all"].items() if p not in page_texts["listed"] and ns in normalize(t)]
+    if extra:
+        return f"FAIL: span is also on page {extra[0]}, which the row does not list"
+    return "ok"
+
+
 def sample_pages(pages, seed: int, min_chars: int, size: int) -> list[int]:
     """The seeded draw of pages that have at least `min_chars` characters of text."""
     eligible = sorted(p["page"] for p in pages if len(p["text"]) >= min_chars)
@@ -113,7 +138,13 @@ def check(pdf_path) -> list[dict]:
     pages = {p["page"]: p for p in ingest.load_pages(pdf_path)}
     out = []
     for r in load_rows():
-        rec = {"id": r["id"], "verified_by": r.get("verified_by"), "pages": {}, "strict": {}}
+        rec = {
+            "id": r["id"],
+            "split": r.get("split", "test"),
+            "verified_by": r.get("verified_by"),
+            "pages": {},
+            "strict": {},
+        }
         if r.get("answer_any"):
             rec["pages"] = {
                 p: contains_answer(pages.get(p, {}).get("text", ""), r["answer_any"])
@@ -131,6 +162,13 @@ def check(pdf_path) -> list[dict]:
                     r["evidence_quote"], pages.get(page, {}).get("text", ""), r.get("answer_any")
                 )
             rec["quote_page"] = page
+        if r.get("answer_span"):
+            listed = {p: pages.get(p, {}).get("text", "") for p in r["source_pages"]}
+            rec["span_status"] = check_span(
+                r["answer_span"],
+                {"listed": listed, "all": {p: v["text"] for p, v in pages.items()}},
+                r.get("answer_any"),
+            )
         if r.get("check_label"):
             gaps = {
                 p: label_figure_gap(
@@ -291,6 +329,16 @@ def main():
             )
     lines += [
         "",
+        "## Check 4: the answer span is verbatim on every listed page, and only there",
+        "",
+        "| id | split | status |",
+        "|---|---|---|",
+    ]
+    for r in res:
+        if "span_status" in r:
+            lines.append(f"| {r['id']} | {r['split']} | {r['span_status']} |")
+    lines += [
+        "",
         f"Seeded page sample (seed {record['seed']}) matches the recorded order: {sample_status}",
     ]
     Path(__file__).with_name("gold_check.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -298,6 +346,7 @@ def main():
     print("\n".join(lines))
     failed = any(r["status"] == "FAIL" for r in res)
     failed |= any(r.get("quote_status", "ok") != "ok" for r in res)
+    failed |= any(r.get("span_status", "ok") != "ok" for r in res)
     failed |= sample_status != "ok"
     if failed:
         raise SystemExit(1)
