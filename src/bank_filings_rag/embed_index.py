@@ -36,7 +36,7 @@ class VectorIndex:
                 [c["text"] for c in chunks],
                 normalize_embeddings=True,
                 show_progress_bar=False,
-                batch_size=64,
+                batch_size=16,
             ),
             dtype="float32",
         )

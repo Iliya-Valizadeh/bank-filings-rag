@@ -39,8 +39,16 @@ class BM25Index:
 
 
 class HybridIndex:
-    def __init__(self, dense, lexical):
+    """Dense and keyword search merged with reciprocal rank fusion.
+
+    `dense_weight` is the share given to the dense list: each list adds
+    weight / (RRF_K + rank). At 0.5 the two lists count the same, which is the setup the
+    first versions used. 1.0 is dense search alone and 0.0 is keyword search alone.
+    """
+
+    def __init__(self, dense, lexical, dense_weight: float = 0.5):
         self.dense, self.lexical = dense, lexical
+        self.dense_weight = dense_weight
 
     def build(self, chunks: list[dict]):
         self.chunks = chunks
@@ -49,24 +57,45 @@ class HybridIndex:
         return self
 
     @classmethod
-    def from_built(cls, dense, lexical):
+    def from_built(cls, dense, lexical, dense_weight: float = 0.5):
         """Fuse two indexes that are already built over the same chunks."""
-        h = cls(dense, lexical)
+        h = cls(dense, lexical, dense_weight)
         h.chunks = dense.chunks
         return h
 
     def search(self, query: str, k=5) -> list[dict]:
         fused: dict[str, float] = {}
         by_id = {}
-        for hits in (
-            self.dense.search(query, FUSION_DEPTH),
-            self.lexical.search(query, FUSION_DEPTH),
+        for weight, hits in (
+            (self.dense_weight, self.dense.search(query, FUSION_DEPTH)),
+            (1.0 - self.dense_weight, self.lexical.search(query, FUSION_DEPTH)),
         ):
             for rank, h in enumerate(hits, start=1):
-                fused[h["chunk_id"]] = fused.get(h["chunk_id"], 0.0) + 1.0 / (RRF_K + rank)
+                fused[h["chunk_id"]] = fused.get(h["chunk_id"], 0.0) + weight / (RRF_K + rank)
                 by_id[h["chunk_id"]] = h
         order = sorted(fused, key=lambda cid: -fused[cid])[:k]
         return [dict(by_id[cid], score=fused[cid]) for cid in order]
+
+
+class PageDedup:
+    """Wrap an index so the top k are the best chunk of k different pages.
+
+    The report is cited by page, so five chunks from one page waste four of the five
+    slots. `pool` is how many chunks to ask the inner index for before collapsing.
+    """
+
+    def __init__(self, index, pool: int = 30):
+        self.index, self.pool = index, pool
+        self.chunks = index.chunks
+
+    def search(self, query: str, k=5) -> list[dict]:
+        seen: set[int] = set()
+        out = []
+        for h in self.index.search(query, max(self.pool, k)):
+            if h["page"] not in seen:
+                seen.add(h["page"])
+                out.append(h)
+        return out[:k]
 
 
 def build_index(kind: str, chunks: list[dict], embed_model: str | None = None, encoder=None):

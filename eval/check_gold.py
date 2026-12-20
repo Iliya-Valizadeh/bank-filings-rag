@@ -110,7 +110,11 @@ def check_span(span: str, page_texts: dict, answer_any) -> str:
     missing = [p for p, t in page_texts["listed"].items() if ns not in normalize(t)]
     if missing:
         return f"FAIL: span is not on page {missing[0]}"
-    extra = [p for p, t in page_texts["all"].items() if p not in page_texts["listed"] and ns in normalize(t)]
+    extra = [
+        p
+        for p, t in page_texts["all"].items()
+        if p not in page_texts["listed"] and ns in normalize(t)
+    ]
     if extra:
         return f"FAIL: span is also on page {extra[0]}, which the row does not list"
     return "ok"

@@ -66,6 +66,8 @@ def test_every_answer_span_is_verbatim_on_exactly_the_pages_listed(rows, source_
     for r in rows:
         if r.get("answer_span"):
             listed = {p: source_pages[p] for p in r["source_pages"]}
-            got = check_span(r["answer_span"], {"listed": listed, "all": source_pages}, r["answer_any"])
+            got = check_span(
+                r["answer_span"], {"listed": listed, "all": source_pages}, r["answer_any"]
+            )
             assert got == "ok", (r["id"], got)
             assert normalize(r["answer_span"]) in normalize(source_pages[r["source_pages"][0]])
