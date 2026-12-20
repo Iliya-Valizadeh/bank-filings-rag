@@ -6,7 +6,7 @@ and then check against them.
 
 ## The answer key (gold_qa.jsonl)
 
-30 questions about RBC's 2024 Annual Report. Each records the page(s) where the answer
+66 questions about RBC's 2024 Annual Report: 30 test questions (ids 1 to 30) and 36 dev questions (ids 31 to 66, the `split` field). Each records the page(s) where the answer
 appears, plus a few answer strings (`answer_any`) used for checking.
 
 Questions 1 to 10 I wrote and checked by reading the report. They are marked
@@ -85,3 +85,11 @@ drift from the code. Discussion lives in the main README and in
 Not measured. The prompt tells the model to cite pages and to say when the pages don't
 cover the question, and it refuses without calling the model when nothing is retrieved.
 Scoring the written answers is future work.
+
+Added on 2026-12-20: a `split` field on every row, a `checked_against_text` note on the 18
+questions that had only a script check (what was found on which page), an `also_on_pages`
+list where the same label and figure sit on other pages, and questions 45 to 66. Those 22
+carry an `answer_span`: a verbatim piece of the page text that holds every answer string.
+`python -m eval.check_gold` and `tests/test_gold_spans.py` check that the span is on every
+listed page and on no other. `python -m eval.tune dev` and `python -m eval.tune test`
+tune on the dev questions and then score the test questions once (docs/decisions/0008).

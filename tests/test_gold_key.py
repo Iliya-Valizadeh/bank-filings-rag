@@ -48,12 +48,33 @@ def test_answer_strings_appear_in_the_answer_or_are_absent_on_purpose(rows):
         assert r["answer_any"] and all(a.strip() for a in r["answer_any"]), r["id"]
 
 
-def test_hand_checked_means_verified_and_everything_else_carries_a_quote(rows):
+def test_hand_checked_means_verified_and_everything_else_carries_a_quote_or_a_span(rows):
     for r in rows:
-        assert r["verified_by"] in ("hand", "quote"), r["id"]
+        assert r["verified_by"] in ("hand", "quote", "span"), r["id"]
         assert r["verified"] is (r["verified_by"] == "hand"), r["id"]
         if r["verified_by"] == "quote":
             assert r["evidence_page"] in r["source_pages"], r["id"]
+        if r["verified_by"] == "span":
+            assert r["answer_span"].strip(), r["id"]
+
+
+def test_the_split_is_the_30_original_questions_as_test_and_the_rest_as_dev(rows):
+    assert [r["id"] for r in rows if r["split"] == "test"] == list(range(1, 31))
+    assert [r["id"] for r in rows if r["split"] == "dev"] == list(range(31, len(rows) + 1))
+    assert {r["split"] for r in rows} == {"test", "dev"}
+
+
+def test_dev_and_test_questions_are_all_different(rows):
+    texts = [r["question"].strip().lower() for r in rows]
+    assert len(set(texts)) == len(texts)
+
+
+def test_the_18_script_checked_questions_record_how_they_were_checked(rows):
+    checked = [r for r in rows if r.get("checked_against_text")]
+    assert [r["id"] for r in checked] == [*range(11, 28), 30]
+    for r in checked:
+        assert r["checked_against_text"].startswith("Checked against the filing text"), r["id"]
+        assert "hand" not in r["checked_against_text"].lower(), r["id"]
 
 
 def test_each_evidence_quote_is_the_right_length_and_holds_an_answer_string(rows):

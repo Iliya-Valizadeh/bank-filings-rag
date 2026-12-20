@@ -45,6 +45,25 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Q1 answer-key page (id 1, `source_pages`) | 23 | `eval/gold_qa.jsonl` | hand-authored, checked by `python -m eval.check_gold` |
 | Pages that mention the net income figure, documented in the module docstring | 13 | `eval/metrics.py` | documented in the source, not regenerated |
 | Stricter-check example figure (id 12, "Net interest margin") | 1.54% | `eval/gold_check.md` | `python -m eval.check_gold` |
+| Test set, current best (whole pages, hybrid): hit@5 with its 95% interval, and [MRR](docs/glossary.md#mrr) with its interval | 0.70 (0.53 to 0.87), MRR 0.52 (0.37 to 0.68) | `reports/ablation_test.json#setups.current` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Test set, baseline (180-word chunks, dense): hit@5 and MRR with intervals | 0.50 (0.33 to 0.70), MRR 0.34 (0.20 to 0.50) | `reports/ablation_test.json#setups.baseline` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Test set, final setup (100-word chunks, hybrid): hit@5 and MRR with intervals | 0.70 (0.53 to 0.87), MRR 0.48 (0.32 to 0.63) | `reports/ablation_test.json#setups.chunking` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Test set, final setup plus reranker: hit@5 and MRR with intervals | 0.70 (0.53 to 0.83), MRR 0.54 (0.40 to 0.70) | `reports/ablation_test.json#setups.reranker` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Paired gap in hit@5, baseline against current, test set, with its interval, and the exact p-value | 0.20 (0.03 to 0.40), p = 0.109 | `reports/ablation_test.json#gaps.baseline.hit` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Paired gap in MRR, baseline against current, test set | 0.18 (0.00 to 0.37) | `reports/ablation_test.json#gaps.baseline` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Paired gap in hit@5, final against current, test set, with its interval, and the exact p-value | 0.00 (0.17 to 0.17), p = 1.000 | `reports/ablation_test.json#gaps.chunking.hit` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Paired gap in MRR, final against current, test set, with its interval | 0.04 (0.23 to 0.12) | `reports/ablation_test.json#gaps.chunking` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Paired gap in hit@5, final plus reranker against current, test set, with its interval | 0.00 (0.20 to 0.17) | `reports/ablation_test.json#gaps.reranker.hit` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Paired gap in MRR, final plus reranker against current, test set, with its interval | 0.02 (0.14 to 0.17) | `reports/ablation_test.json#gaps.reranker` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Dev questions | 36 | `reports/tuning_dev.json#n_dev` | `python -m eval.tune dev --pdf data/raw/rbc_2024.pdf` |
+| Dev hit@5 and MRR, current best (whole pages, hybrid) | 0.89, MRR 0.73 | `eval/frozen_setups.json#setups.1.dev` | `python -m eval.tune dev --pdf data/raw/rbc_2024.pdf` |
+| Dev hit@5 and MRR, final setup (100-word chunks, hybrid) | 0.97, MRR 0.82 | `eval/frozen_setups.json#setups.2.dev` | `python -m eval.tune dev --pdf data/raw/rbc_2024.pdf` |
+| Dev hit@5 and MRR, final setup plus reranker | 0.92, MRR 0.84 | `eval/frozen_setups.json#setups.3.dev` | `python -m eval.tune dev --pdf data/raw/rbc_2024.pdf` |
+| [Chunk](docs/glossary.md#chunk) sizes tried in the tuning grid, in words | 100, 180 and 300 | `eval/tune.py` | source code, `SIZES` |
+| Last question id in the answer key (66 rows, ids 1 to 66) | 66 | `eval/gold_qa.jsonl` | `python -m eval.check_gold --pdf data/raw/rbc_2024.pdf` |
+| First dev question id (ids 31 to 66 are dev) | 31 | `eval/gold_qa.jsonl` | `python -m eval.check_gold --pdf data/raw/rbc_2024.pdf` |
+| Questions drawn from the seeded page sample, ids 31 to 44 | 14 | `eval/gold_qa.jsonl` | `python -m eval.check_gold --pdf data/raw/rbc_2024.pdf` |
+| New dev questions with an `answer_span`, ids 45 to 66 | 22 | `eval/gold_qa.jsonl` | `python -m eval.check_gold --pdf data/raw/rbc_2024.pdf` |
 
 Example row, for the format only:
 `| Test AUC | 0.58 (0.55 to 0.61) | reports/metrics.json#auc | make eval |`
