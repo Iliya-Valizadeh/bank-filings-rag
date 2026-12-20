@@ -15,7 +15,14 @@ of search, and wrote down every question the best setup still gets wrong, and wh
 The result in one line: on 30 questions, the best setup finds the right page in the top
 5 for 0.70 of them and the [baseline](docs/glossary.md#baseline) for 0.50. The gap is 0.20 (0.03 to 0.40), and an
 [exact test](docs/glossary.md#exact-test) cannot tell it from chance (p = 0.109). Why 30, and why 12? I read the pages
-for 12 of the 30 myself, and the other 18 were checked only by a script.
+for 12 of the 30 myself. The other 18 were checked against the filing text, question by
+question, and I have not read those pages myself.
+
+In December I tried to improve the search without fooling myself. I added 36 dev
+questions, tuned on those alone, froze the setups, and then scored the 30 questions once
+per setup. The tuned setup does not help on those 30: [hit@5](docs/glossary.md#hit5)
+stays at 0.70 and [MRR](docs/glossary.md#mrr) falls from 0.52 to 0.48. See
+[Tuning on dev, scoring on test](#tuning-on-dev-scoring-on-test).
 
 One thing up front: the search runs on my own machine, but writing the final answer
 calls Google's Gemini API, so the pages it finds leave the machine at that point.
@@ -95,6 +102,45 @@ chunks is one question behind it (0.67 against 0.70). On all 30, moving from the
 baseline to hybrid search helps more than moving to whole pages does. On the 12, the
 two changes help about equally.
 
+## Tuning on dev, scoring on test
+
+I split the answer key before tuning ([ADR 0008](docs/decisions/0008-dev-and-test-split.md)).
+The 30 questions above are the test set. 36 new questions are the dev set. Of those, 14
+were drawn from a seeded page sample in November and never scored, and the rest I wrote
+from pages picked with a seeded shuffle. Each new answer is a verbatim piece of one
+page, and a test checks that the piece is on that page.
+
+I tuned on dev only. I tried fixed chunks of 100, 180 and 300 words with 0, 40 and 80
+words of overlap, the weight between dense and keyword search, keeping one [chunk](docs/glossary.md#chunk) per
+page, and a small CPU reranker (`cross-encoder/ms-marco-MiniLM-L-6-v2`) on the top 20. A
+change was adopted only if it raised dev hit@5, or kept it level and raised dev MRR. The
+chosen setups went into [eval/frozen_setups.json](eval/frozen_setups.json) in a commit
+before the test set was scored. Each setup was scored once.
+
+On dev, chunks of 100 words with no overlap were best: hit@5 0.97 against 0.89 for
+whole pages with hybrid search. That is 3 questions of 36. The weight stayed at 0.5. The
+reranker did not help on dev (0.92), so it is not in the final setup. I scored it on the
+test set anyway, to show what it does.
+
+| Setup | hit@5 | MRR | hit@5 gap against current | MRR gap against current |
+|---|---|---|---|---|
+| Baseline: 180-word chunks, dense | 0.50 (0.33 to 0.70) | 0.34 (0.20 to 0.50) | -0.20 (-0.40 to -0.03) | -0.18 (-0.37 to 0.00) |
+| Current best: whole pages, hybrid | 0.70 (0.53 to 0.87) | 0.52 (0.37 to 0.68) | none | none |
+| Final: 100-word chunks, hybrid | 0.70 (0.53 to 0.87) | 0.48 (0.32 to 0.63) | 0.00 (-0.17 to 0.17) | -0.04 (-0.23 to 0.12) |
+| Final plus reranker (not chosen on dev) | 0.70 (0.53 to 0.83) | 0.54 (0.40 to 0.70) | 0.00 (-0.20 to 0.17) | 0.02 (-0.14 to 0.17) |
+
+The tuned setup finds the right page on the same share of the 30 test questions as the
+current one. The two disagree on 8 questions, 4 in each direction, and the exact test
+gives p = 1.000. Its MRR is lower, though the interval on that gap includes zero. The
+dev gain did not carry over. The reranker raises MRR a little and leaves hit@5 where it
+was, and its interval also includes zero. All four rows come from [reports/ablation_test.md](reports/ablation_test.md).
+Nothing in this table is a gain I can claim.
+
+Two reasons to expect this. Three dev questions are a small gain to pick from 20 chunking
+setups, so some of it is chance. And the dev questions look easier. <!-- not-a-claim -->
+The current setup scores 0.89 on them and 0.70 on test, so a setup that fits them is not
+fitting the harder test questions.
+
 ## How I worked
 
 I wrote the [evaluation plan](docs/eval_plan.md) after the results existed, not
@@ -128,11 +174,12 @@ because it can also count a page that answers a different question by coincidenc
 
 ### The answer key
 
-Update, November 2026: the answer key now has 44 questions. Q31 to Q44 were drawn from <!-- not-a-claim -->
-seeded page samples, and a script checks that each one's evidence quote appears on its
-answer page. The list to audit is [eval/hand_check_audit.md](eval/hand_check_audit.md).
-The results above are still from the 30-question run. They change only after
-`make eval` runs again on the larger key, which has not happened yet.
+The answer key now has 66 questions. Questions 1 to 30 are the test set. Questions 31 to
+66 are the dev set (see [Tuning on dev, scoring on test](#tuning-on-dev-scoring-on-test)).
+Q31 to Q44 were drawn from a seeded page sample, and a script checks that each one's
+evidence quote appears on its answer page. The list to audit is
+[eval/hand_check_audit.md](eval/hand_check_audit.md). The results in the first sections
+are still from the 30 test questions, and `make eval` still scores only those.
 
 At the time of that run, [eval/gold_qa.jsonl](eval/gold_qa.jsonl) had 30 questions. I wrote and read the first
 10 myself. 20 more were added in September to cover exact terms (PCL, NIM, LCR, NSFR,
@@ -140,8 +187,18 @@ RWA), segment tables, plain facts, and questions whose answer spans two pages.
 Of those 20, I have since read Q28 and Q29 myself, for 12 hand-checked questions in
 total.
 
-[eval/check_gold.py](eval/check_gold.py) runs two script checks on the other 18
-proposed pages. The first looks for the answer text anywhere on the page. 28 of the
+In December I checked the other 18 against the filing text, one question at a time. For
+each I compared the whole answer sentence with the extracted text of the page, figures
+and wording together. No answer needed a change. The file records how each was checked, for
+example "answer text found on page 29 of rbc_2024.pdf" <!-- not-a-claim -->
+in the `checked_against_text`
+field of [eval/gold_qa.jsonl](eval/gold_qa.jsonl). That is a check against the text, not
+a hand check: I have not read those pages myself. The check also found that for 10 of the
+18, the same figure sits on other pages next to the same label, so the strict score
+undercounts them (see `also_on_pages` in the file).
+
+[eval/check_gold.py](eval/check_gold.py) also runs script checks on the proposed
+pages. The first looks for the answer text anywhere on the page. 28 of the
 30 questions pass this check; Q8 and Q10 have no short answer string to search for,
 so the script cannot check them at all. The second check is stricter: for questions
 11 to 30, it looks for the label and the figure (say "Net interest margin" and
@@ -149,7 +206,7 @@ so the script cannot check them at all. The second check is stricter: for questi
 I read both by hand: the pages were right, and I fixed Q29's answer text to match the
 page. Full results are in [eval/gold_check.md](eval/gold_check.md). A script can catch
 a wrong page number, but not a badly worded question, so the other 18 questions stay
-"checked by script only" until I read them myself.
+unread by me until I read them.
 
 ## How it works
 
@@ -228,8 +285,9 @@ Gemini key it runs as `AGENT_LLM=gemini python -m eval.agent_eval`.
 
 The biggest limit is size and selection. The gap between the best setup and the
 baseline is 0.20 on 30 questions, and an exact test cannot tell it from chance. Only 12
-of the 30 questions are checked by hand, I picked the best setup on the same 30, and
-there are no held-out questions yet. One question moves hit@5 by about one in
+of the 30 questions are read by me, I picked the best setup on the same 30, and
+tuning on 36 dev questions found nothing that helps on the test questions. Dev and test
+come from the same report, so there are no questions from a second document yet. One question moves hit@5 by about one in
 thirty <!-- not-a-claim -->, and the top setups' intervals overlap, so a few more
 questions could change which setup looks best.
 

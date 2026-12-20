@@ -15,7 +15,7 @@ Questions 31 to 66 are the dev set. They are the 14 questions drawn from a seede
 sample on 2026-11-16, which no setup has been scored on, and 22 new questions whose answer
 text is a verbatim span of one page (`answer_span` in `eval/gold_qa.jsonl`).
 
-Tuning (chunk size and overlap, the weight between keyword and meaning search, and a
+Tuning ([chunk](../glossary.md#chunk) size and overlap, the weight between keyword and meaning search, and a
 reranker) uses the dev set only. The chosen setups are written to
 `eval/frozen_setups.json` and committed before the test set is scored. Each setup is
 scored on the test set once.

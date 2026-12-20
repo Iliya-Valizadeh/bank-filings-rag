@@ -8,6 +8,11 @@ git tag.
 
 ### Added
 
+- 2026-12-20: a dev and test split of the [answer key](docs/glossary.md#answer-key), 22
+  new questions with a verbatim `answer_span`, a note on how the 18 script-checked
+  questions were checked, `eval/tune.py` (tune on dev, score test once), a weighted
+  [hybrid search](docs/glossary.md#hybrid-search), a page-level [chunk](docs/glossary.md#chunk) collapse and a cross-encoder reranker. Tuning found
+  no gain on the test questions. See `reports/ablation_test.md`.
 - 2026-12-19: `agent.py`, a small loop where a local model (Ollama) can search again
   before answering. Answers are citation-checked and fail closed. Not yet scored on the
   [answer key](docs/glossary.md#answer-key).
