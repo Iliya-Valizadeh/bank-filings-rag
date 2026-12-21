@@ -21,3 +21,6 @@ build/
 *.egg-info/
 .ipynb_checkpoints/
 .env
+
+data/cache/
+index/emb_cache/

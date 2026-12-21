@@ -1,0 +1,3772 @@
+# The verified question bank. Built by `python -m eval.build_verified`.
+# auto_verified: a script found the quote on the stated page. human_reviewed: Iliya
+# checked the answer on the page himself (only the 12 hand-checked questions; he has read
+# all 30 original questions). Neither flag proves the answer is right.
+# See eval/verified.py.
+questions:
+- id: L001
+  source: rbc
+  question: What was RBC's reported net income for fiscal 2024?
+  answer: $16,240 million (a record $16.2 billion), up 11.1% from 2023.
+  answer_type: numeric
+  quote: expense 34,250 30,813 3,437 11.2% Income before income taxes 19,862 18,183 1,679 9.2% Net income
+    $ 16,240 $ 14,612 $ 1,628 11.1% Net income – adjusted (3), (4) $ 17,430 $ 15,829 $ 1,601 10.1% Segments
+    – net income
+  page: 23
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: true
+- id: L002
+  source: rbc
+  question: What was RBC's adjusted net income for fiscal 2024?
+  answer: $17,430 million, up 10.1% from 2023.
+  answer_type: numeric
+  quote: taxes 19,862 18,183 1,679 9.2% Net income $ 16,240 $ 14,612 $ 1,628 11.1% Net income – adjusted
+    (3), (4) $ 17,430 $ 15,829 $ 1,601 10.1% Segments – net income Personal Banking (5) $ 5,921 $ 5,418
+    $ 503 9.3% Commercial
+  page: 23
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: true
+- id: L003
+  source: rbc
+  question: What was RBC's Common Equity Tier 1 (CET1) capital ratio?
+  answer: 13.2%.
+  answer_type: numeric
+  quote: return on common equity(5) $5.60 dividends declared per share, up 5% from 2023; dividend payout
+    ratio of 50% 13.2% robust common equity tier 1 (CET1) ratio(6) Prudent risk management with 28 basis
+    points of provision for
+  page: 21
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: true
+- id: L004
+  source: rbc
+  question: What was RBC's return on equity (ROE) for fiscal 2024?
+  answer: 14.4%.
+  answer_type: numeric
+  quote: RBC’s global footprint In 2024, we generated record earnings of $16.2 billion and a Return on
+    Equity of 14.4 per cent as we continued to deepen client relationships and build new ones across our
+    lines of business. Our share
+  page: 7
+  also_on_pages:
+  - 21
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: true
+- id: L005
+  source: rbc
+  question: What were RBC's total assets at the end of fiscal 2024?
+  answer: $2,171,582 million (about $2.17 trillion), up 8.2% year over year.
+  answer_type: numeric
+  quote: TLAC leverage ratio 8.4% 8.5% n.m. (10) bps Selected balance sheet and other information (10)
+    Total assets $ 2,171,582 $ 2,006,531 $ 165,051 8.2% Securities, net of applicable allowance 439,918
+    409,730 30,188 7.4% Loans, net of
+  page: 23
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: true
+- id: L006
+  source: rbc
+  question: What dividend did RBC declare per common share in 2024?
+  answer: $5.60 per common share, up about 5% from $5.34 in 2023; payout ratio ~50%.
+  answer_type: numeric
+  quote: common shareholders ($15,908 million). $8.1 billion is for common shares 14.4% return on common
+    equity(5) $5.60 dividends declared per share, up 5% from 2023; dividend payout ratio of 50% 13.2%
+    robust common equity tier
+  page: 21
+  also_on_pages:
+  - 23
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: true
+- id: L007
+  source: rbc
+  question: How many employees did RBC report?
+  answer: More than 98,000 employees. That is a headcount (p. 4); the highlights table on p. 23 gives
+    94,838 full-time equivalents (FTE).
+  answer_type: numeric
+  quote: 18+ million clients 98,000+ employees 29 countries Royal Bank of Canada is a global financial
+    institution with a purpose- driven,
+  page: 4
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: true
+- id: L008
+  source: rbc
+  question: What are RBC's reportable business segments?
+  answer: Personal Banking, Commercial Banking, Wealth Management, Insurance, Capital Markets, and Corporate
+    Support. Personal Banking and Commercial Banking were one segment, Personal & Commercial Banking,
+    until the fourth quarter of 2024 (p. 23 footnote 5, p. 24).
+  answer_type: text
+  quote: Personal Banking (5) $ 5,921 $ 5,418 $ 503 9.3% Commercial Banking (5) 2,818 2,582 236 9.1% Wealth
+    Management (5) 3,422 2,693 729 27.1% Insurance 729 549 180 32.8%
+  page: 23
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: true
+- id: L009
+  source: rbc
+  question: How much did RBC return to shareholders in 2024, and how did the share price perform?
+  answer: $8.1 billion returned via common dividends and buybacks; share price rose 52% year over year.
+  answer_type: numeric
+  quote: across our lines of business. Our share price increased by 52 per cent year-over- year, and we
+    returned $8.1 billion to our shareholders through common dividends and share buybacks; all of which
+    enabled RBC to outperform in
+  page: 7
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: true
+- id: L010
+  source: rbc
+  question: Where does RBC discuss its top and emerging risks?
+  answer: In the Enterprise risk management section (Top and emerging risks).
+  answer_type: text
+  quote: An important component of our risk management approach is to seek to ensure that top and emerging
+    risks, as they evolve, are identified, managed and incorporated
+  page: 66
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: true
+- id: L011
+  source: rbc
+  question: What was RBC's provision for credit losses (PCL) in fiscal 2024?
+  answer: $3,232 million, up from $2,468 million in 2023.
+  answer_type: numeric
+  quote: 'Total PCL $ 3,232 $ 2,468 PCL on loans is comprised of: Retail $ 414 $ 295'
+  page: 29
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L012
+  source: rbc
+  question: What was RBC's net interest margin (NIM) in 2024?
+  answer: 1.54% on average earning assets, up 4 bps from 1.50%.
+  answer_type: numeric
+  quote: Net interest margin (NIM) – on average earning assets, net (4) 1.54% 1.50%
+  page: 23
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L013
+  source: rbc
+  question: What was RBC's liquidity coverage ratio (LCR) for the quarter ended October 31, 2024?
+  answer: 128%.
+  answer_type: numeric
+  quote: Total net cash outflows 313,441 Liquidity coverage ratio 128%
+  page: 98
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L014
+  source: rbc
+  question: What was RBC's net stable funding ratio (NSFR) at the end of fiscal 2024?
+  answer: 114%.
+  answer_type: numeric
+  quote: Total RSF $ 965,984 Net Stable Funding Ratio (%) 114%
+  page: 100
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L015
+  source: rbc
+  question: What was RBC's leverage ratio and why did it change from last year?
+  answer: 4.2%, down 10 bps, mainly due to the HSBC Canada transaction and business-driven growth in leverage
+    exposures.
+  answer_type: numeric
+  quote: Our Leverage ratio of 4.2% was down 10 bps, primarily due to the impact of the HSBC Canada transaction
+  page: 119
+  also_on_pages:
+  - 117
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L016
+  source: rbc
+  question: What were RBC's total risk-weighted assets (RWA) at October 31, 2024?
+  answer: $672,282 million.
+  answer_type: numeric
+  quote: Operational risk 89,543 79,883 Total RWA $ 672,282
+  page: 117
+  also_on_pages:
+  - 242
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L017
+  source: rbc
+  question: What was RBC's efficiency ratio in 2024?
+  answer: 59.7% reported (57.1% adjusted), compared with 59.9% in 2023.
+  answer_type: numeric
+  quote: Non-interest expense $ 34,250 $ 30,813 Efficiency ratio (2) 59.7% 59.9%
+  page: 30
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L018
+  source: rbc
+  question: What was RBC's effective income tax rate in 2024?
+  answer: 18.2%, down 140 bps from 19.6%.
+  answer_type: numeric
+  quote: The effective income tax rate of 18.2% decreased 140 bps, primarily due to the impact of the
+    CRD
+  page: 31
+  also_on_pages:
+  - 30
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L019
+  source: rbc
+  question: How much did RBC pay in total to acquire HSBC Canada?
+  answer: Total cash consideration of $15.5 billion, including $13.5 billion for the common shares.
+  answer_type: numeric
+  quote: Total consideration of $15.5 billion in cash included $13.5 billion for 100% of the common shares
+    of HSBC Canada
+  page: 25
+  also_on_pages:
+  - 194
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L020
+  source: rbc
+  question: What was the net interest margin in the Commercial Banking segment?
+  answer: 4.06%, down from 4.39% in 2023.
+  answer_type: numeric
+  quote: Net income $ 2,818 $ 2,582 Key ratios ROE (3) 18.5% 23.7% NIM 4.06% 4.39%
+  page: 44
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L021
+  source: rbc
+  question: What was the efficiency ratio of the Personal Banking segment?
+  answer: 43.2%, down from 44.0% in 2023.
+  answer_type: numeric
+  quote: Key ratios ROE (3) 24.8% 28.9% NIM 2.43% 2.30% Efficiency ratio 43.2% 44.0%
+  page: 40
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L022
+  source: rbc
+  question: How much net income did the Insurance segment earn in 2024?
+  answer: $729 million, up from $549 million.
+  answer_type: numeric
+  quote: Income before income taxes 937 717 Net income $ 729 $ 549
+  page: 54
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L023
+  source: rbc
+  question: How much net income did Capital Markets earn in 2024?
+  answer: $4,573 million, up from $4,139 million.
+  answer_type: numeric
+  quote: Income before income taxes 4,572 3,981 Net income $ 4,573 $ 4,139
+  page: 58
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L024
+  source: rbc
+  question: How many clients does RBC Insurance serve?
+  answer: Approximately 4.9 million clients.
+  answer_type: numeric
+  quote: RBC Insurance® provides insurance advice and protection to approximately 4.9 million clients
+  page: 52
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L025
+  source: rbc
+  question: Who audited RBC's 2024 financial statements, and who was the engagement partner?
+  answer: PricewaterhouseCoopers LLP; the engagement partner was Lona Mathis.
+  answer_type: text
+  quote: The engagement partner on the audit resulting in this independent auditor’s report is Lona Mathis
+  page: 145
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L026
+  source: rbc
+  question: Who is the Chair of RBC's Board of Directors?
+  answer: Jacynthe Côté.
+  answer_type: text
+  quote: A message from the Chair of the Board Jacynthe
+  page: 10
+  also_on_pages:
+  - 11
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L027
+  source: rbc
+  question: When is RBC's 2025 Annual Meeting of Common Shareholders?
+  answer: Thursday, April 10, 2025.
+  answer_type: numeric
+  quote: The Annual Meeting of Common Shareholders will be held on Thursday, April 10, 2025
+  page: 249
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L028
+  source: rbc
+  question: Which institutions are in RBC's global peer group for total shareholder return?
+  answer: 'Nine: BMO, CIBC, Manulife, National Bank, Scotiabank, TD, JPMorgan Chase, Wells Fargo and Westpac.'
+  answer_type: text
+  quote: "Toronto-Dominion Bank. \x81 U.S. banks: JPMorgan Chase & Co. and Wells Fargo & Company. \x81\
+    \ International banks: Westpac Banking Corporation. Medium-term objectives – 3- and 5-year TSR vs.\
+    \ peer group average Table 4 3-year TSR"
+  page: 27
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: true
+- id: L029
+  source: rbc
+  question: What climate commitment has RBC made through the Net-Zero Banking Alliance?
+  answer: As an NZBA member, RBC committed to net-zero emissions in its lending by 2050 and to setting
+    and disclosing interim reduction targets for key high-emitting sectors; it published initial targets
+    for oil and gas, power generation and automotive in October 2022. RBC GAM and RBC Wealth Management
+    are excluded (footnote 3).
+  answer_type: text
+  quote: "advance responsible business practices, including but not limited to the following: \x81 RBC\
+    \ is a member of the Net-Zero Banking Alliance (NZBA), which is a global industry-led initiative to\
+    \ accelerate and support efforts to address climate"
+  page: 113
+  also_on_pages: []
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: true
+- id: L030
+  source: rbc
+  question: How did RBC's CET1 ratio change from 2023 to 2024, and what drove the change?
+  answer: It fell 130 bps to 13.2% from 14.5%, mainly because of the HSBC Canada transaction and RWA growth,
+    partly offset by internal capital generation and DRIP share issuance.
+  answer_type: numeric
+  quote: Our CET1 ratio was 13.2%, down 130 bps from last year, primarily reflecting the impact of the
+    HSBC Canada transaction and RWA growth
+  page: 119
+  also_on_pages:
+  - 117
+  split: dev
+  origin: original_30
+  auto_verified: true
+  human_reviewed: false
+- id: L031
+  source: rbc
+  question: By how much did RBC's total equity increase in fiscal 2024, according to the balance sheet
+    discussion?
+  answer: $12 billion or 10%.
+  answer_type: numeric
+  quote: Total equity increased $12 billion or 10%, reflecting earnings, net of dividends
+  page: 64
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L032
+  source: rbc
+  question: By how much did the notional amount of backstop liquidity facilities RBC provides to multi-seller
+    conduits increase in fiscal 2024?
+  answer: $1,798 million or 3%.
+  answer_type: numeric
+  quote: the notional amount of backstop liquidity facilities we provide increased $1,798 million or 3%
+    from last year
+  page: 65
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L033
+  source: rbc
+  question: What amount of deferred tax assets did RBC recognize for tax losses and tax credits at October
+    31, 2024?
+  answer: '$331 million (October 31, 2023: $261 million).'
+  answer_type: numeric
+  quote: Deferred tax assets of $331 million were recognized at October 31, 2024 (October 31, 2023 – $261
+    million)
+  page: 233
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L034
+  source: rbc
+  question: What short-term debt rating did Fitch Ratings give RBC as at December 3, 2024?
+  answer: F1+.
+  answer_type: numeric
+  quote: As at December 3, 2024 Short-term debt Legacy senior long-term debt (2) Senior long-term debt
+    (3) Outlook Moody’s (4) P-1 Aa1 A1 stable Standard & Poor’s (5) A-1+ AA- A stable Fitch Ratings (6)
+    F1+
+  page: 97
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L035
+  source: rbc
+  question: Who is the Chief Financial Officer named in RBC's management reports dated December 3, 2024?
+  answer: Katherine Gibson.
+  answer_type: text
+  quote: David I. McKay President and Chief Executive Officer Katherine Gibson Chief Financial Officer
+    Toronto, December 3, 2024
+  page: 142
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L036
+  source: rbc
+  question: What were RBC's total unencumbered liquid assets in the liquidity reserve at October 31, 2024?
+  answer: $536,690 million.
+  answer_type: numeric
+  quote: Total liquid assets $ 650,045 $ 511,684 $1,161,729 $ 625,039 $ 536,690
+  page: 93
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L037
+  source: rbc
+  question: After how many days past due does RBC generally write off credit card balances and the related
+    allowance?
+  answer: 180 days past due.
+  answer_type: numeric
+  quote: For credit cards, the balances and related ACL are generally written off when payment is 180
+    days past due
+  page: 160
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L038
+  source: rbc
+  question: What community investment commitment did RBC announce in 2024, and by when?
+  answer: $2 billion in community investments by 2035.
+  answer_type: numeric
+  quote: announced a commitment of $2 billion in community investments(10) by 2035
+  page: 9
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L039
+  source: rbc
+  question: What net amount of assets purchased under reverse repurchase agreements and securities borrowed
+    was presented on RBC's Consolidated Balance Sheets at October 31, 2024?
+  answer: $350,803 million (gross $495,881 million less $145,078 million offset).
+  answer_type: numeric
+  quote: Assets purchased under reverse repurchase agreements and securities borrowed $ 495,881 $ 145,078
+    $ 350,803
+  page: 243
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L040
+  source: rbc
+  question: What was Corporate & Investment Banking revenue in fiscal 2024?
+  answer: $6,399 million, up $806 million or 14%.
+  answer_type: numeric
+  quote: Corporate & Investment Banking revenue of $6,399 million increased $806 million or 14% from last
+    year
+  page: 59
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L041
+  source: rbc
+  question: How did RBC rank among banks by market capitalization as it entered fiscal 2025?
+  answer: A top-10 bank globally and top-five in North America.
+  answer_type: numeric
+  quote: We entered our fiscal 2025 year as a top-10 bank globally and top-five in North America by market
+    capitalization
+  page: 7
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L042
+  source: rbc
+  question: How much did RBC earn in fees from banking services in fiscal 2024?
+  answer: '$6,347 million (2023: $6,112 million).'
+  answer_type: numeric
+  quote: For the year ended October 31, 2024, we earned $6,347 million in fees from banking services
+  page: 173
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L043
+  source: rbc
+  question: What were RBC's income taxes at the Canadian statutory tax rate in fiscal 2024?
+  answer: $5,502 million, at a rate of 27.7%.
+  answer_type: numeric
+  quote: Income taxes at Canadian statutory tax rate $ 5,502 27.7% $ 5,037 27.7%
+  page: 232
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L044
+  source: rbc
+  question: What were the parent company's loans, net of allowance for loan losses, at October 31, 2024
+    (Note 31, condensed balance sheet)?
+  answer: $839,424 million.
+  answer_type: numeric
+  quote: Loans, net of allowance for loan losses 839,424 709,635
+  page: 245
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L045
+  source: rbc
+  question: How many branches and ATMs does RBC have in Personal Banking in Canada?
+  answer: 1,189 branches and 4,042 ATMs.
+  answer_type: numeric
+  quote: with 1,189 branches and 4,042 ATMs
+  page: 41
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L046
+  source: rbc
+  question: In how many offices and countries does RBC Capital Markets operate?
+  answer: 58 offices in 16 countries.
+  answer_type: numeric
+  quote: from 58 offices in 16 countries
+  page: 24
+  also_on_pages:
+  - 55
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L047
+  source: rbc
+  question: What was the weighted average fair value of the stock options RBC granted in fiscal 2024?
+  answer: $13.60 per option.
+  answer_type: numeric
+  quote: was estimated at $13.60
+  page: 230
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L048
+  source: rbc
+  question: What is the maximum annual contribution RBC makes per employee to the RBC Dominion Securities
+    Savings Plan?
+  answer: $4,500 per employee.
+  answer_type: numeric
+  quote: our maximum annual contribution is $4,500 per employee
+  page: 230
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L049
+  source: rbc
+  question: How many common shares can RBC repurchase under the normal course issuer bid it announced
+    on June 10, 2024?
+  answer: Up to 30 million common shares.
+  answer_type: numeric
+  quote: to purchase up to 30 million of our common shares
+  page: 121
+  also_on_pages:
+  - 227
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L050
+  source: rbc
+  question: What was the taxable equivalent basis (teb) adjustment for the year ended October 31, 2024?
+  answer: $294 million.
+  answer_type: numeric
+  quote: The teb adjustment for the year ended October 31, 2024 was $294 million
+  page: 239
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L051
+  source: rbc
+  question: What were total loans to key management personnel, directors and their close family members
+    at October 31, 2024?
+  answer: $16 million.
+  answer_type: numeric
+  quote: total loans to KMP, Directors and their close family members were $16 million
+  page: 238
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L052
+  source: rbc
+  question: How much in covered bonds was recorded as Deposits on RBC's Consolidated Balance Sheets at
+    October 31, 2024?
+  answer: $58 billion.
+  answer_type: numeric
+  quote: $58 billion of covered bonds were recorded as Deposits
+  page: 197
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L053
+  source: rbc
+  question: What amount of unfunded commitments to partnerships did RBC report for the year ended October
+    31, 2024?
+  answer: $1,922 million.
+  answer_type: numeric
+  quote: we have unfunded commitments of $1,922 million
+  page: 235
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L054
+  source: rbc
+  question: Did RBC's CEO and CFO conclude that disclosure controls and procedures were effective as of
+    October 31, 2024?
+  answer: Yes, they concluded the disclosure controls and procedures were effective.
+  answer_type: text
+  quote: disclosure controls and procedures were effective as of October 31, 2024
+  page: 129
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L055
+  source: rbc
+  question: What event in 2023 did RBC say highlighted the potential vulnerability of the financial system
+    to systemic risks?
+  answer: U.S. regional bank failures.
+  answer_type: text
+  quote: In 2023, U.S. regional bank failures highlighted the potential vulnerability of the financial
+    system to systemic risks
+  page: 110
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L056
+  source: rbc
+  question: Which variables does RBC say drive credit losses in its retail portfolios?
+  answer: Canadian unemployment rates, the Canadian housing price index and Canadian GDP.
+  answer_type: text
+  quote: Canadian unemployment rates, Canadian housing price index and Canadian GDP
+  page: 192
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L057
+  source: rbc
+  question: What does RBC's base forecast expect for housing prices over the next 12 months and over the
+    following 2 to 5 years?
+  answer: Housing prices up 0.7% over the next 12 months, then a compound annual growth rate of 3.0% for
+    the following 2 to 5 years.
+  answer_type: numeric
+  quote: we expect housing prices to increase by 0.7% over the next 12 months from calendar Q4 2024, with
+    a compound annual growth rate of 3.0% for the following 2 to 5 years
+  page: 191
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L058
+  source: rbc
+  question: How much did total revenue in Personal Banking in Canada increase, and how much of that reflects
+    HSBC Canada?
+  answer: Up $1,805 million or 13%, of which $609 million reflects the inclusion of HSBC Canada revenue.
+  answer_type: numeric
+  quote: Total revenue increased $1,805 million or 13% compared to last year, of which $609 million reflects
+    the inclusion of HSBC Canada revenue
+  page: 41
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L059
+  source: rbc
+  question: By how much did average residential mortgages grow in Personal Banking in Canada, and what
+    drove it?
+  answer: Up 8%, driven by the inclusion of HSBC Canada residential mortgages and more mortgage originations.
+  answer_type: numeric
+  quote: Average residential mortgages increased 8% compared to last year, primarily driven by the inclusion
+    of HSBC Canada residential mortgages and an increase in mortgage originations
+  page: 41
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L060
+  source: rbc
+  question: What amounts of U.S. federal, state, municipal and agencies debt moved out of Level 1 to Level
+    2 in fiscal 2024?
+  answer: $1,038 million of Investment and $822 million of Trading U.S. federal, state, municipal and
+    agencies debt.
+  answer_type: numeric
+  quote: included Investment U.S. federal, state, municipal and agencies debt of $1,038 million and Trading
+    U.S. federal, state, municipal and agencies debt of $822 million
+  page: 179
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L061
+  source: rbc
+  question: How many common shares has RBC repurchased and cancelled since the start of its current normal
+    course issuer bid, and at what cost?
+  answer: About 889 thousand shares, at a cost of about $140 million.
+  answer_type: numeric
+  quote: approximately 889 thousand, at a cost of approximately $140 million
+  page: 121
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L062
+  source: rbc
+  question: What share of employee contributions between 1% and 6% does RBC match in common shares?
+  answer: 50%.
+  answer_type: numeric
+  quote: For each contribution between 1% and 6%, we will match 50% of the employee contributions in our
+    common shares
+  page: 230
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L063
+  source: rbc
+  question: In the change in net interest income table (Table 72), what was the net change for Canadian
+    retail loans, 2024 versus 2023?
+  answer: $5,801 million (volume 1,853, rate 3,948).
+  answer_type: numeric
+  quote: Retail (2) 1,853 3,948 5,801
+  page: 131
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L064
+  source: rbc
+  question: In Table 72, what was the net change in net interest income from assets purchased under reverse
+    repurchase agreements and securities borrowed, 2024 versus 2023?
+  answer: $4,957 million (volume 770, rate 4,187).
+  answer_type: numeric
+  quote: securities borrowed 770 4,187 4,957
+  page: 131
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L065
+  source: rbc
+  question: What share of RBC's credit exposure is concentrated in Ontario, the largest concentration
+    in Canada?
+  answer: 57%.
+  answer_type: numeric
+  quote: The largest concentrations in Canada are Ontario at 57%
+  page: 241
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: L066
+  source: rbc
+  question: What was the total balance of uncommitted amounts at October 31, 2024 for securities lending
+    indemnifications?
+  answer: $470 billion.
+  answer_type: numeric
+  quote: the total balance of uncommitted amounts was $470 billion
+  page: 235
+  also_on_pages: []
+  split: dev
+  origin: dev_36
+  auto_verified: true
+  human_reviewed: false
+- id: N001
+  source: bmo
+  question: In the J.D. Power 2024 Canada Wealth Management Digital Experience Study, what rank did BMO
+    achieve for satisfaction among Full-Service Investors?
+  answer: '#1'
+  answer_type: numeric
+  quote: 'And BMO was ranked #1 in satisfaction with the Wealth Management Digital Experience among Full-Service
+    Investors'
+  page: 7
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N002
+  source: bmo
+  question: What was BMO's reported Common Equity Tier 1 (CET1) Ratio for the 2024 fiscal year?
+  answer: 13.6%
+  answer_type: numeric
+  quote: Capital ratios that exceed regulatory requirements 13.6% CET1 Ratio4 na
+  page: 8
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N003
+  source: bmo
+  question: What was the total value of goods and services purchased by BMO from suppliers and vendors
+    in Canada and the United States according to the 2024 Annual Report?
+  answer: over $8.05 billion
+  answer_type: numeric
+  quote: BMO purchased over $8.05 billion of goods and services from suppliers and vendors in Canada and
+    the United States
+  page: 11
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N004
+  source: bmo
+  question: As of the 2024 Annual Report, what is the total amount of loans outstanding provided by BMO?
+  answer: $683 billion
+  answer_type: numeric
+  quote: With $683 billion of loans outstanding, BMO provides financing to a wide variety of customers,
+    clients, sectors and industries.
+  page: 11
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N005
+  source: bmo
+  question: How much money did BMO's annual Employee Giving Campaign raise for charities in fiscal year
+    2024?
+  answer: $31 million
+  answer_type: numeric
+  quote: Our industry-leading annual Employee Giving Campaign raised $31 million for charities across
+    Canada and the U.S., with 88% of employees participating.
+  page: 13
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N006
+  source: bmo
+  question: According to the BMO 2024 Annual Report, how many students has the Equity Through Education
+    Program empowered since its inception?
+  answer: close to 5,500 students
+  answer_type: numeric
+  quote: The program has raised over $33 million to date, empowering close to 5,500 students to unlock
+    their potential through scholarships, bursaries, mentoring and development opportunities.
+  page: 13
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N007
+  source: bmo
+  question: What was the reported diluted earnings per share (EPS) for BMO in fiscal year 2024?
+  answer: $9.51
+  answer_type: numeric
+  quote: EPS was $9.51 in fiscal 2024, an increase of $3.75 or 65% from $5.76 in fiscal 2023.
+  page: 19
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N008
+  source: bmo
+  question: What is BMO's medium-term financial objective for its average return on equity (ROE) on an
+    adjusted basis?
+  answer: 15% or more
+  answer_type: numeric
+  quote: Although an ROE of 15% will be challenging to meet in the near term, in an environment where
+    credit losses decline from elevated levels, we believe it to be an appropriate medium-term financial
+    objective
+  page: 19
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N009
+  source: bmo
+  question: What was the total reported revenue for BMO for the fiscal year ended October 31, 2024?
+  answer: $32,795 million
+  answer_type: numeric
+  quote: Reported revenue was $32,795 million, an increase of $3,536 million or 12% from the prior year,
+    and adjusted revenue was $32,412 million
+  page: 29
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N010
+  source: bmo
+  question: In fiscal 2024, BMO recorded a pre-tax net accounting loss on the sale of a recreational vehicle
+    loan portfolio in what amount?
+  answer: $164 million
+  answer_type: numeric
+  quote: A net accounting loss of $136 million ($164 million pre-tax) in the current year on the sale
+    of a $9.6 billion (US$7.2 billion) portfolio of recreationa l vehicle loans
+  page: 29
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N011
+  source: bmo
+  question: What was BMO's reported net interest income for the 2024 fiscal year?
+  answer: $19,468 million
+  answer_type: numeric
+  quote: Reported net interest income was $19,468 million, an increase of $787 million or 4% from the
+    prior year
+  page: 30
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N012
+  source: bmo
+  question: What was BMO's overall reported net interest margin for the 2024 fiscal year?
+  answer: 1.57%
+  answer_type: numeric
+  quote: BMO’s overall reported net interest margin of 1.57% decreased 6 basis points from the prior year.
+  page: 30
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N013
+  source: bmo
+  question: What was the total adjusted non-interest expense for BMO for the fiscal year ended October
+    31, 2024?
+  answer: $18,989 million
+  answer_type: numeric
+  quote: Total adjusted non-interest expense 18,989 18,713
+  page: 33
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N014
+  source: bmo
+  question: How many branches does BMO's Canadian Personal and Commercial Banking segment operate as of
+    the 2024 fiscal year?
+  answer: Nearly 900 branches.
+  answer_type: numeric
+  quote: Personal and Business Banking helps customers make real financial progress through a network
+    of almost 900 branches,
+  page: 37
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N015
+  source: bmo
+  question: How many automated teller machines (ATMs) does BMO's Canadian Personal and Commercial Banking
+    segment have as of the 2024 fiscal year?
+  answer: More than 3,200.
+  answer_type: numeric
+  quote: Personal and Business Banking helps customers make real financial progress through a network
+    of almost 900 branches, contact centres and digital banking platforms, with more than 3,200 automated
+    teller machines.
+  page: 37
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N016
+  source: bmo
+  question: What was BMO's net interest margin on average earning assets for the Canadian P&C segment
+    for the fiscal year ended October 31, 2024?
+  answer: 2.77%
+  answer_type: numeric
+  quote: Net interest margin on average earning assets (%) 2.77 2.72
+  page: 39
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N017
+  source: bmo
+  question: What was the reported net income for BMO Wealth Management for fiscal year 2024?
+  answer: $1,248 million
+  answer_type: numeric
+  quote: Reported net income was $1,248 million, an increase of $102 million or 9% from the prior year.
+  page: 48
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N018
+  source: bmo
+  question: What was the total provision for credit losses for BMO Wealth Management in fiscal year 2024?
+  answer: $31 million
+  answer_type: numeric
+  quote: The total provision for credit losses was $31 million, compared with an $18 million provision
+    in the prior year.
+  page: 48
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N019
+  source: bmo
+  question: How many professionals were employed by BMO Capital Markets in fiscal year 2024?
+  answer: Approximately 2,700 professionals.
+  answer_type: numeric
+  quote: BMO Capital Markets has approximately 2,700 professionals in 30 locations around the world, supporting
+    the growth aspirations of our clients across the enterprise.
+  page: 49
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N020
+  source: bmo
+  question: What was the total value of the largest at-the-market equity issuance program in Canadian
+    history executed by BMO Capital Markets in fiscal year 2024?
+  answer: $2.5 billion.
+  answer_type: numeric
+  quote: Led several market firsts, including the inaugural Canadian tri-party repo trade through the
+    Canadian Collateral Management System and the largest at-the-market equity issuance program in Canadian
+    history at $2.5 billion for Enbridge
+  page: 49
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N021
+  source: bmo
+  question: What was BMO's reported net income for the fourth quarter of fiscal 2024?
+  answer: $2,304 million
+  answer_type: numeric
+  quote: Reported net income was $2,304 million, an increase of $594 million or 35% from the prior year,
+    and adjusted net income was $1,542 million, a decrease of $701 million or 31%.
+  page: 55
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N022
+  source: bmo
+  question: What was BMO's reported revenue for the fourth quarter of fiscal 2024?
+  answer: $8,957 million
+  answer_type: numeric
+  quote: Reported revenue was $8,957 million, an increase of $638 million or 8% from the prior year, due
+    to the reversal of accrued interest on the legal provision in the current year.
+  page: 55
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N023
+  source: bmo
+  question: What was the total amount of deposits held by individuals for BMO as at October 31, 2024?
+  answer: $330,413 million
+  answer_type: numeric
+  quote: TABLE 27 (Canadian $ in millions) As at October 31 2024 2023 Banks 33,266 29,587 Businesses and
+    governments 618,761 575,957 Individuals 330,413 305,335 Total deposits 982,440 910,879
+  page: 60
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N024
+  source: bmo
+  question: What was the total equity for BMO as at October 31, 2024?
+  answer: $84,250 million
+  answer_type: numeric
+  quote: TABLE 28 (Canadian $ in millions) As at October 31 2024 2023 Share capital Preferred shares and
+    other equity instruments 8,087 6,958 Common shares 23,921 22,941 Contributed surplus 354 328 Retained
+    earnings 46,469 44,006 Accumulated other comprehensive income 5,419 1,862 Total equity 84,250 76,095
+  page: 61
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N025
+  source: bmo
+  question: By how much did BMO's total equity increase from October 31, 2023 to October 31, 2024?
+  answer: $8.2 billion
+  answer_type: numeric
+  quote: Total equity increased $8.2 billion from October 31, 2023. Common shares increased $1.0 billion
+    as a result of shares issued under the Shareholder Dividend Reinvestment and Share Purchase Plan (DRIP).
+    Accumulated other comprehensive income increased $3.6 billion
+  page: 61
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N026
+  source: bmo
+  question: What was BMO's Domestic Stability Buffer (DSB) percentage as at October 31, 2024?
+  answer: 3.5%
+  answer_type: numeric
+  quote: Pillar 2 buffers address risks associated with systemic vulnerab ilities and include the domestic
+    stability buffer (DSB), which can range from 0% to 4.0% of risk-weighted assets (RWA) and was 3.5%
+    as at October 31, 2024.
+  page: 62
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N027
+  source: bmo
+  question: What was the minimum TLAC Ratio requirement set by OSFI for BMO as at October 31, 2024?
+  answer: 21.5%
+  answer_type: numeric
+  quote: The minimum TLAC requirements set by OSFI as at October 31, 2024 are a TLAC Ratio of 21.5% of
+    RWA and a TLAC Leverage Ratio of 6.75%.
+  page: 62
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N028
+  source: bmo
+  question: Which specific committee of the Board of Directors is responsible for regularly reviewing
+    BMO's Enterprise-Wide Risk Management Framework (ERMF) during the 2024 fiscal year?
+  answer: The Risk Review Committee (RRC).
+  answer_type: text
+  quote: The ERMF is reviewed on a regular basis by the Risk Review Committee (RRC) of the Board of Directors,
+    in order to exercise oversight and guide risk-taking activities.
+  page: 74
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N029
+  source: bmo
+  question: In the BMO 2024 Annual Report, how frequently is the ERMF reviewed by the Risk Review Committee
+    (RRC)?
+  answer: At least annually.
+  answer_type: text
+  quote: The ERMF is reviewed at least annually by the RRC, and guides risk-taking activities and sets
+    out the bank’s approach to risk management.
+  page: 75
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N030
+  source: bmo
+  question: What are the four guiding principles that form the foundation of BMO's risk culture?
+  answer: Tone from the Top, Accountability, Effective Communication and Challenge, and Incentives.
+  answer_type: text
+  quote: 'BMO’s risk culture is founded on four guiding prin ciples that together reinforce its effectiveness
+    across the bank: Tone f rom the Top, Accountability, Effective Communication and Challenge, and Incentives.'
+  page: 78
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N031
+  source: bmo
+  question: What was the amount of BMO's most significant credit exposure at default to individual consumers
+    as of October 31, 2024?
+  answer: $353,309 million
+  answer_type: numeric
+  quote: On a drawn loans and commitments basis, our most significant credit exposure at default as at
+    October 31, 2024 was to individual consumers, comprising $353,309 million ($344,912 million as at
+    October 31, 2023).
+  page: 80
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N032
+  source: bmo
+  question: What was the total enterprise-wide outstanding credit risk exposure for BMO as at October
+    31, 2024?
+  answer: $1,152.4 billion
+  answer_type: numeric
+  quote: Total enterprise-wide outstanding credit risk exposures were $1,152.4 billion as at October 31,
+    2024, with $568.5 billion recorded in Canada, $535.8 billion in the United States and $48.1 billion
+    in other jurisdictions.
+  page: 83
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N033
+  source: bmo
+  question: What was the total BMO commercial real estate (CRE) portfolio amount as at October 31, 2024?
+  answer: $75.4 billion
+  answer_type: numeric
+  quote: Our CRE portfolio was $75.4 billion as at October 31, 2024 ($69.7 billion as at October 31, 2023)
+    and accounted for 11% of total gross loans and acceptances (10% as at October 31, 2023).
+  page: 83
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N034
+  source: bmo
+  question: What is the estimated pre-tax impact on BMO's 2024 net income from a 50 basis point increase
+    in interest rates, in millions of Canadian dollars?
+  answer: $6 million
+  answer_type: numeric
+  quote: TABLE 47 (Pre-tax Canadian $ in millions) 2024 (1) 2023 50 basis point increase 6 23
+  page: 91
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N035
+  source: bmo
+  question: In fiscal 2024, how much would the Canadian dollar equivalent of BMO's U.S. segment net income
+    before income taxes be expected to increase if the Canadian dollar/U.S. dollar exchange rate rose
+    by one cent?
+  answer: $26 million
+  answer_type: numeric
+  quote: If future results are consistent with results in fiscal 2024, each one cent increase (decrease)
+    in the Canadian dollar/U.S. dollar exchange rate would be expected to increase (decrease) the Canadian
+    dollar equivalent of U.S. segment net income before income taxes for the year by $26 million
+  page: 91
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N036
+  source: bmo
+  question: In the BMO 2024 Annual Report, what was the impact on 'Profit or loss' from a 10% increase
+    in Lapse rates, net of reinsurance, for the fiscal year 2024?
+  answer: '-10'
+  answer_type: numeric
+  quote: Lapse rates (10% increase) (2) (151) (52) (10) (4) (161) (63) (4) (2)
+  page: 92
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N037
+  source: bmo
+  question: When did BMO Insurance terminate the last remaining treaty in the Property and Casualty Reinsurance
+    market?
+  answer: January 2021
+  answer_type: text
+  quote: BMO Insurance has exited the Property and Casualty Reinsurance market, with the last remaining
+    treaty terminated in January 2021, significantly reducing our exposure to catastrophic claims and,
+    in turn, the risks arising from climate change.
+  page: 92
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N038
+  source: bmo
+  question: What was the total value of BMO's customer deposits as at October 31, 2024?
+  answer: $715.3 billion
+  answer_type: numeric
+  quote: Customer deposits totalled $715.3 billion as at October 31, 2024, increasing from $654.3 billion
+    in fiscal 2023, driven by strong underlying deposit growth across all business groups.
+  page: 96
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N039
+  source: bmo
+  question: What was the total value of BMO's unencumbered liquid assets as at October 31, 2024?
+  answer: $396.3 billion
+  answer_type: numeric
+  quote: We maintain a sizeable portfolio of unencumbered liquid assets, totalling $396.3 billion as at
+    October 31, 2024 and $357.9 billion as at October 31, 2023, that can be monetized to meet potential
+    funding requirements, as described in the Unencumbered Liquid Assets section above.
+  page: 96
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N040
+  source: bmo
+  question: In the BMO 2024 Annual Report, what date did the Federal Reserve Board indicate that the proposed
+    rules for the Basel III Endgame would be revised and re-issued?
+  answer: September 10, 2024
+  answer_type: text
+  quote: On September 10, 2024, the Federal Reserve Board indicated that the proposed rules will be revised
+    and re-issued as a new proposal.
+  page: 108
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N041
+  source: bmo
+  question: In the BMO 2024 Annual Report, what was the asset threshold for large banks required to maintain
+    a layer of long-term debt under the U.S. banking agencies' August 2023 rule proposal?
+  answer: $100 billion
+  answer_type: numeric
+  quote: In August 2023, the U.S. banking agencies issued a new rule proposal that would require large
+    banks with total assets of $100 billion or more to maintain a layer of long-term debt
+  page: 108
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N042
+  source: bmo
+  question: Did BMO's management conclude that its disclosure controls and procedures were effective as
+    at October 31, 2024?
+  answer: Yes, management concluded they were effective.
+  answer_type: text
+  quote: Based on this evaluation, the CEO and the CFO have concluded that BMO’s disclosure controls and
+    procedures were effective as at October 31, 2024.
+  page: 118
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N043
+  source: bmo
+  question: What was the total amount of Gross Impaired Loans and acceptances (GIL) for BMO in Canada
+    as of October 31, 2024?
+  answer: $2,513 million
+  answer_type: numeric
+  quote: Total gross impaired loans and acceptances (GIL) 2,513 1,629 3,327 2,331 3 – 5,843 3,960
+  page: 124
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N044
+  source: bmo
+  question: For the fiscal year ended October 31, 2024, what was the total dollar amount of write-offs
+    for BMO's consumer segment?
+  answer: $628 million
+  answer_type: numeric
+  quote: Write-offs (3) Consumer (432) (243) (196) (138) – – (628) (381)
+  page: 124
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N045
+  source: bmo
+  question: In the BMO 2024 Annual Report, how is the Efficiency Ratio (or Expense-to-Revenue Ratio) calculated?
+  answer: It is calculated as non-interest expense divided by total revenue (on a taxable equivalent basis
+    in the operating groups).
+  answer_type: text
+  quote: Efficiency Ratio (or Expense-to-Revenue Ratio) is a measure of productivity. It is a percentage
+    calculated as non-interest expense divided by total revenue (on a taxable equivalent basis in the
+    operating groups).
+  page: 127
+  also_on_pages:
+  - 20
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N046
+  source: bmo
+  question: In the BMO 2024 Annual Report, what is the definition provided for a Basis Point?
+  answer: A Basis Point is one one-hundredth of a percentage point.
+  answer_type: text
+  quote: Basis Point is one one-hundredth of a percentage point.
+  page: 127
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N047
+  source: bmo
+  question: What was the total value of BMO's securities portfolio measured at fair value as at October
+    31, 2024?
+  answer: $281,692 million
+  answer_type: numeric
+  quote: The Bank’s securities portfolio included $281,692 million of securities as at October 31, 2024
+    that are measured at fair value.
+  page: 131
+  also_on_pages:
+  - 134
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N048
+  source: bmo
+  question: As at October 31, 2024, what was the total dollar amount of BMO's insurance-related liabilities?
+  answer: $18,770 million
+  answer_type: numeric
+  quote: The Bank’s insurance-related liabilities as at October 31, 2024 were $18,770 million.
+  page: 131
+  also_on_pages:
+  - 134
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N049
+  source: bmo
+  question: What was BMO's Net Cash Provided by Operating Activities for the fiscal year ended October
+    31, 2024?
+  answer: $29,030 million
+  answer_type: numeric
+  quote: Net Cash Provided by Operating Activities 29,030 9,591
+  page: 140
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N050
+  source: bmo
+  question: How much did BMO pay in cash dividends and distributions during the fiscal year ended October
+    31, 2024?
+  answer: $3,840 million
+  answer_type: numeric
+  quote: Cash dividends and distributions paid (3,840) (2,703)
+  page: 140
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N051
+  source: bmo
+  question: On what date were the BMO 2024 consolidated financial statements authorized for issue by the
+    Board of Directors?
+  answer: December 5, 2024
+  answer_type: text
+  quote: These consolidated financial statements were authorized for issue by the Board of Directors on
+    December 5, 2024.
+  page: 141
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N052
+  source: bmo
+  question: As of what date were the BMO 2024 consolidated financial statements inclusive of the financial
+    statements of the bank's subsidiaries?
+  answer: October 31, 2024
+  answer_type: text
+  quote: These consolidated financial statements are inclusive of the financial statements of our subsidiaries
+    as at October 31, 2024.
+  page: 141
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N053
+  source: bmo
+  question: What was the total decrease in BMO's shareholders' equity as a result of adopting IFRS 17
+    as of November 1, 2022?
+  answer: $1,106 million
+  answer_type: numeric
+  quote: The impact of adopting IFRS 17 as at November 1, 2022 was an increase in assets of $1,075 million,
+    an increase in liabilities of $2,181 million and a decrease in shareholders’ equity of $1,106 million
+    after-tax.
+  page: 146
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N054
+  source: bmo
+  question: What was the total increase in BMO's other assets resulting from the voluntary change in accounting
+    policy for the measurement of investment properties as of November 1, 2022?
+  answer: $132 million
+  answer_type: numeric
+  quote: We applied the change retrospectively, as if we had always accounted for investment properties
+    at fair value. The result was an increase in other assets of $132 million and an increase in shareholders’
+    equity of $132 million after-tax at November 1, 2022.
+  page: 146
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N055
+  source: bmo
+  question: What was the dollar amount increase in BMO's assets and liabilities as at October 31, 2023,
+    resulting from the change in accounting policy for regular way contracts?
+  answer: $52.5 billion
+  answer_type: numeric
+  quote: The change resulted in an increase in both assets and liabilities of $52.5 billion as at October
+    31, 2023.
+  page: 147
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N056
+  source: bmo
+  question: What is the total dollar amount of cash and cash equivalents reported by BMO for the fiscal
+    year 2024?
+  answer: $65,098 million
+  answer_type: numeric
+  quote: (Canadian $ in millions) 2024 2023 Cash and deposits with banks (1) $ 62,823 $ 75,528 Cheques
+    and other items in transit, net 2,275 2,406 Total cash and cash equivalents $ 65,098 $ 77,934
+  page: 147
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N057
+  source: bmo
+  question: What was the carrying value of BMO's securities lent as at October 31, 2024?
+  answer: $12,913 million
+  answer_type: numeric
+  quote: As at October 31, 2024, the carrying values of securities lent and securities sold under repurchase
+    agreements were $12,913 million and $97,878 million, respectively ($13,559 million and $92,549 million,
+    respectively, as at October 31, 2023).
+  page: 159
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N058
+  source: bmo
+  question: For the year ended October 31, 2024, what was the total dollar amount of loans that BMO sold
+    and derecognized regarding mortgage and recreational vehicle loans where it retained servicing rights?
+  answer: $10,249 million
+  answer_type: numeric
+  quote: During the year ended October 31, 2024, we sold and derecognized $10,249 million of these loans
+    ($364 million in 2023) and recognized a loss of $153 million (gain of $10 million in 2023) in non-interest
+    revenue, other.
+  page: 159
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N059
+  source: bmo
+  question: What was the total committed and undrawn amount under liquidity facilities for BMO's customer
+    securitization vehicles as at October 31, 2024?
+  answer: $19,296 million
+  answer_type: numeric
+  quote: The total committed and undrawn amount under these liquidity facilities and the undrawn amount
+    of the BMO funded vehicle as at October 31, 2024 was $19,296 million ($19,775 million as at October
+    31, 2023).
+  page: 161
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N060
+  source: bmo
+  question: What was the fair value of transferred assets that BMO continued to recognize in its Consolidated
+    Balance Sheet in securitization and structured entities' liabilities as at October 31, 2024?
+  answer: $15,223 million
+  answer_type: numeric
+  quote: As at October 31, 2024, these transferred assets were carried at fair value totalling $19,903
+    million ($3,127 million as at October 31, 2023), with $15,223 million ($1,781 million as at October
+    31, 2023) recognized in securitization and structured entities’ liabilities, also carried at fair
+    value.
+  page: 161
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N061
+  source: bmo
+  question: Did BMO provide any financial or non-financial support to consolidated or unconsolidated structured
+    entities when not contractually obligated during the fiscal year ended October 31, 2024?
+  answer: No, BMO did not provide any such support during that period.
+  answer_type: text
+  quote: During the years ended October 31, 2024 and 2023, we did not provide any financial or non-financial
+    support to any consolidated or unconsolidated SEs when we were not contractually obligated to do so.
+  page: 162
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N062
+  source: bmo
+  question: What was the total notional amount of BMO's interest rate contracts for fiscal year 2024?
+  answer: $22,213,397 million
+  answer_type: numeric
+  quote: Total interest rate contracts 1,898,706 20,314,691 22,213,397 1,443,479 9,636,161 11,079,640
+  page: 165
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N063
+  source: bmo
+  question: What was the total notional amount of BMO's commodity contracts in fiscal year 2024?
+  answer: $155,533 million
+  answer_type: numeric
+  quote: Total commodity contracts 125,442 30,091 155,533 97,033 28,111 125,144
+  page: 165
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N064
+  source: bmo
+  question: What was the tax balance related to cash flow hedges accumulated other comprehensive income
+    for BMO as at October 31, 2024?
+  answer: $527 million
+  answer_type: numeric
+  quote: (1) Tax balance related to cash flow hedges accumulated other comprehensive income was $527 million
+    as at October 31, 2024 ($2, 029 million as at October 31, 2023).
+  page: 168
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N065
+  source: bmo
+  question: What was the BMO total net carrying value of premises and equipment as of October 31, 2024?
+  answer: 6,249
+  answer_type: numeric
+  quote: Net Carrying Value Balance at October 31, 2024 $ 317 $ 817 $ 701 $ 402 $ 1,239 $ 2,773 $ 6,249
+  page: 172
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N066
+  source: bmo
+  question: What was the cash purchase price BMO paid for the AIR MILES Reward Program acquisition in
+    fiscal year 2023?
+  answer: 213 million
+  answer_type: numeric
+  quote: On June 1, 2023, we completed the acquisition of the AIR MILES Reward Program (AIR MILES) business
+    of LoyaltyOne Co., a subsidiary of Loyalty Ventures Inc., pursuant to a process under the Companies’
+    Creditors Arrangement Act for a cash purchase price of US$157 million (CAD$213 million).
+  page: 172
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N067
+  source: rbc
+  question: According to the RBC 2024 Annual Report, where did RBC Capital Markets, LLC rank among investment
+    banks in the U.S. based on global investment banking fees for the fiscal year?
+  answer: 9th
+  answer_type: numeric
+  quote: RBC Capital Markets, LLC is the 9th largest investment bank in the U.S.,(6) where we compete
+    against some of the world’s largest players.
+  page: 8
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N068
+  source: rbc
+  question: In the RBC 2024 Annual Report, what is the ranking of the bank's full-service Wealth Management
+    business among publicly traded wealth management advisory firms in the U.S. based on assets under
+    administration?
+  answer: 6th largest
+  answer_type: numeric
+  quote: Our full-service Wealth Management business ranks 6th largest among publicly traded wealth management
+    advisory firms in the U.S.,(7) based on assets under administration
+  page: 8
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N069
+  source: rbc
+  question: Based on global investment banking fees in fiscal year 2024, what was RBC's rank among global
+    investment banks?
+  answer: 10th
+  answer_type: numeric
+  quote: '10th largest global investment bank,(2) #1 in Canada and #1 Canadian investment bank in the
+    U.S.(3)'
+  page: 12
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N070
+  source: rbc
+  question: In how many categories of the 2024 Ipsos Financial Service Excellence Awards was RBC recognized?
+  answer: '11'
+  answer_type: numeric
+  quote: Recognized in all 11 categories of the 2024 Ipsos Financial Service Excellence Awards for the
+    6th time in 7 years
+  page: 12
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N071
+  source: rbc
+  question: What is the RBC 2030 target for overall low-carbon energy lending across RBC Capital Markets
+    and Commercial Banking?
+  answer: $35 billion
+  answer_type: numeric
+  quote: RBC set a goal to triple lending to renewable energy across RBC Capital Markets and Commercial
+    Banking from $5 billion in 2023 to $15 billion and to grow overall low- carbon energy lending to $35
+    billion by 2030(2)
+  page: 18
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N072
+  source: rbc
+  question: How much capital does RBC aim to allocate by 2030 to support the development and scaling of
+    climate solutions?
+  answer: $1 billion
+  answer_type: numeric
+  quote: We set a goal to allocate $1 billion by 2030 to support the development and scaling of climate
+    solutions(3)
+  page: 18
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N073
+  source: rbc
+  question: How much total money has NOMI Find and Save helped RBC Canadian retail banking clients save
+    since its launch in 2017, according to the 2024 Annual Report?
+  answer: more than $7 billion
+  answer_type: numeric
+  quote: NOMI Find and Save® has helped our Canadian retail banking clients put aside more than $7 billion
+    into savings since launching in 2017
+  page: 13
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N074
+  source: rbc
+  question: How many Canadians has RBC connected to a personalized plan through its digital advice platform,
+    MyAdvisor, since 2017?
+  answer: more than 4.52 million
+  answer_type: numeric
+  quote: Connected more than 4.52 million Canadians to a personalized plan through MyAdvisor®, our digital
+    advice platform, since 2017
+  page: 13
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N075
+  source: rbc
+  question: In the 2024 fiscal year, how much money did RBC Race for the Kids raise for local youth charities
+    globally?
+  answer: over $11 million
+  answer_type: numeric
+  quote: In 2024, RBC Race for the Kids™ raised over $11 million for local youth charities across the
+    globe.
+  page: 16
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N076
+  source: rbc
+  question: How many athletes across Canada have participated in the RBC Training Ground program since
+    its inception in 2016 through the 2024 period?
+  answer: over 16,000
+  answer_type: numeric
+  quote: Since its inception in 2016, over 16,000 athletes across Canada have put their athletic skills
+    to the test in hopes of being scouted for Canada’s Olympic teams.
+  page: 16
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N077
+  source: rbc
+  question: How many millions of Canadian dollars did the inclusion of HSBC Canada contribute to RBC's
+    total revenue in fiscal 2024?
+  answer: $1,716 million
+  answer_type: numeric
+  quote: The inclusion of HSBC Canada revenue contributed $1,716 million to total revenue.
+  page: 28
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N078
+  source: rbc
+  question: What was the total Assets Under Management (AUM) for RBC at the end of fiscal year 2024?
+  answer: $1,342,300 million
+  answer_type: numeric
+  quote: AUM, balance at end of year $ 42,600 $ 275,600 $ 175,000 $ 849,100 $ 1,342,300
+  page: 32
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N079
+  source: rbc
+  question: What was the adjusted diluted earnings per share for RBC for the fiscal year 2024?
+  answer: $12.09
+  answer_type: numeric
+  quote: Diluted earnings per share (in dollars) – adjusted $ 12.09 $ 11.19
+  page: 35
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N080
+  source: rbc
+  question: What was the reported total revenue for the RBC Wealth Management segment for the fiscal year
+    2023?
+  answer: $18,161 million
+  answer_type: numeric
+  quote: Wealth Management Table 18 2023 (1), (2) Item excluded (Millions of Canadian dollars, except
+    percentage amounts and as otherwise noted) As reported Specified item (3) Adjusted Total revenue $
+    18,161 $ 242 $ 18,403
+  page: 36
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N081
+  source: rbc
+  question: What was the total revenue for the RBC Personal Banking segment in fiscal 2024?
+  answer: $17.3 billion
+  answer_type: numeric
+  quote: Personal Banking - Canada 7% Caribbean & U.S. Bankin g Total revenue $17.3 billion
+  page: 37
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N082
+  source: rbc
+  question: As of fiscal 2024, how many full-time equivalent (FTE) employees worked in RBC's Personal
+    Banking segment?
+  answer: 38,642
+  answer_type: numeric
+  quote: '~14.7 million #1 38,642 Number of Personal Banking – Canada clients Ranking in market share
+    for all key retail products1 Employees (FTE)2'
+  page: 37
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N083
+  source: rbc
+  question: What was the total Assets under Administration (AUA) for RBC Wealth Management in the 2024
+    fiscal year?
+  answer: $4,686 billion
+  answer_type: numeric
+  quote: Asset under Administration (AUA) Total AUA $4,686 billion 41% Personal 58% Institutional 1% Mutual
+    Funds
+  page: 45
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N084
+  source: rbc
+  question: What was the total Assets under Management (AUM) for RBC Wealth Management in the 2024 fiscal
+    year?
+  answer: $1,332 billion
+  answer_type: numeric
+  quote: Assets under Management (AUM) Total AUM $1,332 billion 51% Personal 25% Mutual Funds 24% Institutional
+  page: 45
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N085
+  source: rbc
+  question: What was the total revenue for RBC's Canadian Wealth Management business segment for the 2024
+    fiscal year?
+  answer: $5,777 million
+  answer_type: numeric
+  quote: Selected highlights Table 27 (Millions of Canadian dollars) 2024 (1) 2023 (2) Total revenue $
+    5,777 $ 5,060
+  page: 49
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N086
+  source: rbc
+  question: In the 2024 fiscal year, by what dollar amount did total revenue for RBC increase compared
+    to the previous year?
+  answer: $1,465 million
+  answer_type: numeric
+  quote: Total revenue increased $1,465 million or 8%, primarily due to higher fee-based client assets
+    reflecting market appreciation and net sales.
+  page: 49
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N087
+  source: rbc
+  question: What was the total value of the J.M. Smucker Co. acquisition of Hostess Brands, Inc. for which
+    RBC acted as lead financial advisor and committed financing in fiscal 2024?
+  answer: US$5.6 billion.
+  answer_type: numeric
+  quote: Lead financial advisor and committed financing to J.M. Smucker Co. on the US$5.6 billion acquisition
+    of Hostess Brands, Inc.
+  page: 56
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N088
+  source: rbc
+  question: What was the value of the GFL Environmental registered block trade of secondary shares for
+    which RBC acted as the sole underwriter in fiscal 2024?
+  answer: US$723 million.
+  answer_type: numeric
+  quote: • Sole underwriter on GFL Environmental US$723 million registered block trade of secondary shares
+  page: 56
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N089
+  source: rbc
+  question: What was the total revenue for the RBC Global Markets segment in fiscal year 2024?
+  answer: $5,879 million
+  answer_type: numeric
+  quote: Global Markets revenue of $5,879 million increased $84 million or 1% from last year.
+  page: 60
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N090
+  source: rbc
+  question: On what specific date did RBC close the HSBC Canada transaction, as noted in the 2024 Annual
+    Report?
+  answer: March 28, 2024.
+  answer_type: text
+  quote: HSBC Canada non-interest expenses have been included since the transaction closed on March 28,
+    2024.
+  page: 63
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N091
+  source: rbc
+  question: What is RBC's goal regarding its risk profile position relative to its peer group in fiscal
+    year 2024?
+  answer: RBC aims to maintain a risk profile in the top half of its peer group.
+  answer_type: text
+  quote: Maintain strong credit ratings and a risk profile in the top half of our peer group.
+  page: 72
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N092
+  source: rbc
+  question: Which specific financial accounting standard for risk disclosures does RBC follow in its 2024
+    Annual Report, according to the MD&A section on page 75?
+  answer: 'IFRS 7, Financial Instruments: Disclosures'
+  answer_type: text
+  quote: 'The shaded text along with the tables specifically marked with an asterisk (*) in the following
+    sections of the MD&A represent our disclosures on credit, market and liquidity and funding risks in
+    accordance with IFRS 7, Financial Instruments: Disclosures'
+  page: 75
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N093
+  source: rbc
+  question: What is the annual revenue threshold RBC uses to define large corporates for the F-IRB Approach
+    in its 2024 Annual Report?
+  answer: $750 million
+  answer_type: numeric
+  quote: The F-IRB Approach is a prescribed regulatory approach that must be used to determine RWA related
+    to our exposures to all banks and large corporates defined as having total consolidated revenues in
+    excess of $750 million annually.
+  page: 76
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N094
+  source: rbc
+  question: In the RBC 2024 Annual Report, what is the PD band range corresponding to 'Low risk' for retail
+    exposures as defined in Table 42?
+  answer: 0.050% – 3.965%
+  answer_type: text
+  quote: 'The following table maps PD bands to various summarized risk levels for retail exposures: Internal
+    ratings map* Table 42 PD bands Description 0.050% – 3.965% Low risk'
+  page: 78
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N095
+  source: rbc
+  question: What was the total amount of residential mortgages in the Atlantic provinces for RBC as at
+    October 31, 2024?
+  answer: $20,380 million.
+  answer_type: numeric
+  quote: Atlantic provinces $ 8,692 43% $ 11,688 57% $ 20,380 $ 1,704
+  page: 82
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N096
+  source: rbc
+  question: As at October 31, 2024, what was the total value of RBC's home equity lines of credit in the
+    Ontario region?
+  answer: $18,173 million.
+  answer_type: numeric
+  quote: Ontario 32,011 14 189,638 86 221,649 18,173
+  page: 82
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N097
+  source: rbc
+  question: What was the average loan-to-value (LTV) ratio for RBC's total Canadian Banking residential
+    mortgages portfolio as of October 31, 2024?
+  answer: 56%
+  answer_type: numeric
+  quote: Total Canadian Banking residential mortgages portfolio (8) 56% 47% 55% 47%
+  page: 83
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N098
+  source: rbc
+  question: What was the notional value of RBC's issued and outstanding long-term debt subject to conversion
+    under the Bail-in regime as at October 31, 2024?
+  answer: $111 billion
+  answer_type: numeric
+  quote: As at October 31, 2024, the notional value of issued and outstanding long-term debt subject to
+    conversion under the Bail-in regime was $111 billion (October 31, 2023 – $106 billion).
+  page: 95
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N099
+  source: rbc
+  question: What was the total amount of unsecured long-term funding RBC issued during the 2024 fiscal
+    year?
+  answer: $38 billion
+  answer_type: numeric
+  quote: During 2024, we continued to experience favourable unsecured wholesale funding access and pricing.
+    We issued, either directly or through our subsidiaries, unsecured long-term funding of $38 billion
+    in various currencies and markets.
+  page: 95
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N100
+  source: rbc
+  question: As at October 31, 2024, what was the total value of RBC's wholesale funding in the form of
+    asset-backed commercial paper in millions of Canadian dollars?
+  answer: 17,544
+  answer_type: numeric
+  quote: Asset-backed commercial paper (5) 4,140 3,951 7,167 2,286 17,544 – – 17,544
+  page: 96
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N101
+  source: rbc
+  question: What was the total value of RBC's unsecured wholesale funding as at October 31, 2024, in millions
+    of Canadian dollars?
+  answer: 261,154
+  answer_type: numeric
+  quote: – Unsecured 22,360 20,389 30,005 56,200 128,954 43,212 88,988 261,154
+  page: 96
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N102
+  source: rbc
+  question: What was the average Liquidity Coverage Ratio (LCR) for RBC for the quarter ended October
+    31, 2024?
+  answer: 128%
+  answer_type: numeric
+  quote: Q4 2024 vs. Q3 2024 The average LCR for the quarter ended October 31, 2024 was 128%, which translates
+    into a surplus of approximately $86 billion, compared to 126% and a surplus of approximately $81 billion
+    in the prior quarter.
+  page: 99
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N103
+  source: rbc
+  question: As of the quarter ended October 31, 2024, what percentage of RBC's total HQLA was represented
+    by Level 1 assets?
+  answer: 87%
+  answer_type: numeric
+  quote: Our Level 1 assets, as calculated according to OSFI LAR and the BCBS LCR requirements, represent
+    87% of total HQLA. These assets consist of cash, placements with central banks and highly rated securities
+    issued or guaranteed by governments, central banks and supranational entities.
+  page: 99
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N104
+  source: rbc
+  question: What was the Net Stable Funding Ratio (NSFR) for RBC as at October 31, 2024?
+  answer: 114%
+  answer_type: numeric
+  quote: The NSFR as at October 31, 2024 was 114%, which translates into a surplus of approximately $137
+    billion, compared to 114% and a surplus of approximately $136 billion in the prior quarter.
+  page: 101
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N105
+  source: rbc
+  question: What was the total carrying value of Loans, net of applicable allowance for RBC as at October
+    31, 2024?
+  answer: $981,380 million
+  answer_type: numeric
+  quote: Loans, net of applicable allowance 40,647 32,131 45,916 52,365 50,309 287,726 288,217 79,694
+    104,375 981,380
+  page: 101
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N106
+  source: rbc
+  question: What was the total dollar value of 'Loans, net of applicable allowance' for RBC as at October
+    31, 2023?
+  answer: $852,773 million
+  answer_type: numeric
+  quote: Loans, net of applicable allowance 30,889 23,026 31,442 37,978 41,285 201,479 320,082 77,460
+    89,132 852,773
+  page: 102
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N107
+  source: rbc
+  question: What was the total value of 'Off-balance sheet items' for RBC reported as at October 31, 2023?
+  answer: $497,803 million
+  answer_type: numeric
+  quote: Total off-balance sheet items $ 22,520 $ 11,534 $ 19,880 $ 20,011 $ 24,751 $ 59,986 $ 213,381
+    $ 24,109 $ 101,631 $ 497,803
+  page: 102
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N108
+  source: rbc
+  question: In the RBC 2024 fiscal year, by what estimated percentage would the bank's effective tax rate
+    have increased if Pillar Two legislation had applied?
+  answer: RBC's effective tax rate would have increased by an estimated 1% to 2% for the fiscal year ended
+    October 31, 2024.
+  answer_type: numeric
+  quote: Had Pillar Two legislation in all relevant jurisdictions applied to the fiscal year ended October
+    31, 2024, RBC’s effective tax rate would have increased by an estimated 1% to 2%.
+  page: 109
+  also_on_pages:
+  - 233
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N109
+  source: rbc
+  question: When does RBC anticipate it will be subject to reporting obligations under the European Union’s
+    Corporate Sustainability Reporting Directive (CSRD)?
+  answer: RBC anticipates being subject to reporting obligations under the CSRD from fiscal 2029 at the
+    consolidated level.
+  answer_type: text
+  quote: We anticipate that we will be subject to reporting obligations under the CSRD from fiscal 2029
+    at the consolidated level, and are currently assessing the impact of these requirements.
+  page: 109
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N110
+  source: rbc
+  question: What was the total amount of income and other tax expense paid by RBC to various levels of
+    governments globally in the 2024 fiscal year?
+  answer: $5 billion
+  answer_type: numeric
+  quote: In 2024, total income and other tax expense, including income taxes in the Consolidated Statements
+    of Comprehensive Income and Changes in Equity, to various levels of governments globally totalled
+    $5 billion (2023 – $5 billion).
+  page: 111
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N111
+  source: rbc
+  question: In how many countries worldwide did RBC operate during the 2024 fiscal year?
+  answer: 29 countries
+  answer_type: numeric
+  quote: We operate in 29 countries worldwide. Our activities in these countries are subject to both Canadian
+    and international tax legislation and other regulations, and are fully disclosed to the relevant tax
+    authorities.
+  page: 111
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N112
+  source: rbc
+  question: In the RBC 2024 Annual Report, what is the definition of Tier 2 capital?
+  answer: Tier 2 capital primarily includes subordinated debentures that meet certain criteria and certain
+    loan loss allowances.
+  answer_type: text
+  quote: Tier 2 capital primarily includes subordinated debentures that meet certain criteria and certain
+    loan loss allowances. Total capital is defined as the sum of Tier 1 and Tier 2 capital.
+  page: 116
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N113
+  source: rbc
+  question: What maturity criteria does RBC 2024 specify for senior bail-in debt to qualify as an external
+    TLAC instrument?
+  answer: It requires an original term to maturity of greater than 400 days and remaining term to maturity
+    of greater than 365 days.
+  answer_type: text
+  quote: External TLAC instruments comprise predominantly senior bail-in debt, which includes eligible
+    senior unsecured debt with an original term to maturity of greater than 400 days and remaining term
+    to maturity of greater than 365 days.
+  page: 116
+  also_on_pages:
+  - 241
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N114
+  source: rbc
+  question: For RBC's 2024 fiscal year, what specific types of benefit programs does the bank sponsor
+    for eligible employees?
+  answer: RBC sponsors registered pension plans, supplemental pension plans, health, dental, disability,
+    and life insurance plans.
+  answer_type: text
+  quote: We sponsor a number of benefit programs for eligible employees, including registered pension
+    plans, supplemental pension plans, health, dental, disability and life insurance plans.
+  page: 127
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N115
+  source: rbc
+  question: What was the Total Provision for Credit Losses (PCL) for RBC for the fiscal year 2024?
+  answer: $3,232 million
+  answer_type: numeric
+  quote: Total PCL on impaired loans $ 2,620 $ 1,836 Total PCL on performing loans 627 660 Total PCL on
+    other financial assets (15) (28) Total PCL $ 3,232 $ 2,468
+  page: 134
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N116
+  source: rbc
+  question: For RBC in the fiscal year 2024, what was the PCL on loans as a percentage of average net
+    loans and acceptances?
+  answer: 0.35%
+  answer_type: numeric
+  quote: PCL on loans as a % of average net loans and acceptances 0.35% 0.29% PCL on impaired loans as
+    a % of average net loans and acceptances (1) 0.26% 0.21%
+  page: 134
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N117
+  source: rbc
+  question: How is the 'ACL on loans ratio' calculated for RBC in the 2024 Annual Report?
+  answer: The ACL on loans ratio is calculated as ACL on loans as a percentage of total loans and acceptances.
+  answer_type: text
+  quote: ACL on loans ratio ACL on loans ratio is calculated as ACL on loans as a percentage of total
+    loans and acceptances.
+  page: 137
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N118
+  source: rbc
+  question: How is the 'Dividend payout ratio' defined for RBC in the 2024 Annual Report?
+  answer: It is defined as common dividends as a percentage of net income available to common shareholders.
+  answer_type: text
+  quote: Dividend payout ratio Common dividends as a percentage of net income available to common shareholders.
+  page: 137
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N119
+  source: rbc
+  question: According to the RBC 2024 Annual Report, after how many days past due are credit card balances
+    directly written off because they are not classified as impaired?
+  answer: 180 days past due.
+  answer_type: numeric
+  quote: Credit card balances are not classified as impaired as they are directly written off after payments
+    are 180 days past due.
+  page: 138
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N120
+  source: rbc
+  question: What was the total allowance for credit losses on loans reported by RBC as of October 31,
+    2024?
+  answer: $6,352 million
+  answer_type: numeric
+  quote: The Bank’s allowance for credit losses on loans was $6,352 million as of October 31, 2024 and
+    represents management’s estimate of expected credit losses on loans as of the balance sheet date,
+    of which a significant portion relates to loans categorized as Stage 1 and Stage 2.
+  page: 143
+  also_on_pages:
+  - 146
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N121
+  source: rbc
+  question: What was the total allowance for credit losses on loans for RBC as of October 31, 2024?
+  answer: $6,352 million
+  answer_type: numeric
+  quote: As described in Notes 2 and 5 to the consolidated financial statements, the Bank’s allowance
+    for credit losses on loans was $6,352 million as of October 31, 2024 and represents management’s estimate
+    of expected credit losses on loans as of the balance sheet date
+  page: 146
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N122
+  source: rbc
+  question: What was the Net income attributable to shareholders of RBC for the fiscal year ended October
+    31, 2024?
+  answer: $16,230 million
+  answer_type: numeric
+  quote: 'Net income attributable to: Shareholders $ 16,230 $ 14,605'
+  page: 149
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N123
+  source: rbc
+  question: What were the total dividends per common share paid by RBC for the fiscal year ended October
+    31, 2024?
+  answer: $5.60
+  answer_type: numeric
+  quote: Dividends per common share (in dollars) 5.60 5.34
+  page: 149
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N124
+  source: rbc
+  question: On what date in fiscal year 2024 did the RBC Board of Directors authorize the Consolidated
+    Financial Statements for issue?
+  answer: December 3, 2024
+  answer_type: numeric
+  quote: On December 3, 2024, the Board of Directors authorized the Consolidated Financial Statements
+    for issue.
+  page: 153
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N125
+  source: rbc
+  question: In the RBC 2024 fiscal year, how frequently is profit and loss decomposition performed for
+    trading portfolios as part of valuation controls?
+  answer: Profit and loss decomposition for trading portfolios is performed on a daily basis.
+  answer_type: text
+  quote: Profit and loss decomposition is a process to explain the fair value changes of certain positions
+    and is performed daily for trading portfolios.
+  page: 156
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N126
+  source: rbc
+  question: In the RBC 2024 fiscal year, where are the changes in Credit Valuation Adjustments (CVA) recorded
+    within the financial statements?
+  answer: CVA changes are recorded in Non-interest income – Trading revenue.
+  answer_type: text
+  quote: CVA is calculated daily and changes are recorded in Non-interest income – Trading revenue.
+  page: 156
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N127
+  source: rbc
+  question: In RBC's 2024 fiscal year, when did the bank adopt the IFRS 17 Insurance Contracts standard,
+    replacing IFRS 4?
+  answer: During the first quarter of 2024.
+  answer_type: text
+  quote: During the first quarter of 2024, we adopted IFRS 17 Insurance Contracts (IFRS 17), replacing
+    IFRS 4 Insurance Contracts (IFRS 4).
+  page: 163
+  also_on_pages:
+  - 125
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N128
+  source: rbc
+  question: When did RBC first apply IFRS 17 retrospectively, adjusting its Consolidated Balance Sheets
+    for the 2024 fiscal year reporting?
+  answer: November 1, 2022
+  answer_type: numeric
+  quote: Upon the adoption of IFRS 17, we applied IFRS 17 retrospectively by adjusting our Consolidated
+    Balance Sheets as at November 1, 2022 and restating the comparative information for the year ended
+    October 31, 2023.
+  page: 164
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N129
+  source: rbc
+  question: What is the global minimum tax rate addressed by the IAS 12 amendments that RBC applied in
+    their 2024 fiscal year reporting?
+  answer: 15%
+  answer_type: numeric
+  quote: The IASB issued amendments to IAS 12 Income Taxes (IAS 12) in May 2023 to address the Pillar
+    Two Model Rules for International Tax Reform, including a global 15% minimum tax.
+  page: 166
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N130
+  source: rbc
+  question: For RBC's 2024 fiscal year, what is the estimated useful life range for computer software
+    amortized on a straight-line basis?
+  answer: 3 to 10 years
+  answer_type: text
+  quote: 'Intangible assets with a finite-life are amortized on a straight-line basis over their estimated
+    useful lives as follows: computer software – 3 to 10 years; and customer list and relationships –
+    7 to 20 years.'
+  page: 167
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N131
+  source: rbc
+  question: What was the total fair value of RBC's Retail loans as at October 31, 2024?
+  answer: $620,815 million
+  answer_type: numeric
+  quote: Loans, net of applicable allowance Retail 915 – 580 – 622,098 619,320 623,593 620,815
+  page: 170
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N132
+  source: rbc
+  question: What was the total carrying amount of RBC's Business and government deposits as at October
+    31, 2024?
+  answer: $839,670 million
+  answer_type: numeric
+  quote: Business and government (2) 191 156,238 683,241 684,748 839,670 841,177
+  page: 170
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N133
+  source: rbc
+  question: As at October 31, 2023, what was the total fair value amount for RBC's retail loans?
+  answer: $542,480 million
+  answer_type: numeric
+  quote: Loans Retail 70,606 – 466,962 4,912 471,874 542,480
+  page: 181
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N134
+  source: rbc
+  question: What was the total fair value of RBC's personal deposits as at October 31, 2023?
+  answer: $412,886 million
+  answer_type: numeric
+  quote: Deposits Personal 252,779 – 159,669 438 160,107 412,886
+  page: 181
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N135
+  source: rbc
+  question: What was the total allowance for credit losses for securities at amortized cost for RBC as
+    at October 31, 2024?
+  answer: $14 million
+  answer_type: numeric
+  quote: Balance at end of period $ 6 $ 8 $ – $ 14 $ 8 $ 15 $ – $ 23
+  page: 186
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N136
+  source: rbc
+  question: What was the total fair value of RBC investment securities at FVOCI (Securities at FVOCI)
+    as at October 31, 2024?
+  answer: $156,360 million
+  answer_type: numeric
+  quote: 154,975 – 143 155,118 127,474 1 149 127,624 Items not subject to impairment (2) 1,242 842 $ 156,360
+    $ 128,466
+  page: 186
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N137
+  source: rbc
+  question: What was the total amount of RBC residential mortgages in Canada as at October 31, 2024?
+  answer: $441,191 million
+  answer_type: numeric
+  quote: Residential mortgages $ 441,191 $ 33,092 $ 3,261 $ 477,544 $ (572) $ 476,972
+  page: 187
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N138
+  source: rbc
+  question: What was the total allowance for loan losses for RBC as at October 31, 2024?
+  answer: $6,037 million
+  answer_type: numeric
+  quote: Total loans $ 757,696 $ 171,124 $ 58,597 $ 987,417 $ (6,037) $ 981,380
+  page: 187
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N139
+  source: rbc
+  question: By how much did the weighting of multiple scenarios increase RBC's allowance for credit losses
+    (ACL) on performing loans as at October 31, 2024, relative to the base scenario?
+  answer: $945 million
+  answer_type: numeric
+  quote: The impact of weighting these multiple scenarios increased our ACL on performing loans, relative
+    to our base scenario, by $945 million as at October 31, 2024 (October 31, 2023 – $868 million).
+  page: 190
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N140
+  source: rbc
+  question: What was the amount of commercial mortgages RBC transferred to a sponsored securitization
+    vehicle during the fiscal year ended October 31, 2024?
+  answer: $nil
+  answer_type: text
+  quote: During the year ended October 31, 2024, we did not transfer any commercial mortgages (October
+    31, 2023 – $nil) to a sponsored securitization vehicle in which we did not have any interests as at
+    the end of the reporting period.
+  page: 200
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N141
+  source: rbc
+  question: What was RBC's total replacement cost of derivative instruments after netting agreements as
+    at October 31, 2024?
+  answer: $32,751 million
+  answer_type: numeric
+  quote: Replacement cost (after netting agreements) $ 12,917 $ 9,938 $ 6,160 $ 3,736 $ 32,751
+  page: 205
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N142
+  source: rbc
+  question: What was the total replacement cost of derivative instruments after netting agreements for
+    RBC as at October 31, 2023?
+  answer: $30,731 million
+  answer_type: numeric
+  quote: Replacement cost (after netting agreements) $ 12,199 $ 9,454 $ 6,191 $ 2,887 $ 30,731
+  page: 205
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N143
+  source: rbc
+  question: What was the carrying amount of fixed rate assets designated as fair value hedges for RBC
+    as at October 31, 2024?
+  answer: $114,354 million
+  answer_type: numeric
+  quote: Fixed rate assets (1) $ 114,354 $ – $ (666) $ –
+  page: 208
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N144
+  source: rbc
+  question: What was the carrying amount of fixed rate liabilities designated as fair value hedges for
+    RBC as at October 31, 2024?
+  answer: $118,116 million
+  answer_type: numeric
+  quote: Fixed rate liabilities (1) – 118,116 – (2,312)
+  page: 208
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N145
+  source: rbc
+  question: What was the maximum exposure to credit losses for RBC regarding financial standby letters
+    of credit as of October 31, 2024?
+  answer: $27,222 million
+  answer_type: numeric
+  quote: Financial standby letters of credit $ 27,222 $ 23,314
+  page: 234
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N146
+  source: rbc
+  question: What was the maximum exposure to credit losses for RBC related to securities lending indemnifications
+    as of October 31, 2024?
+  answer: $81,347 million
+  answer_type: numeric
+  quote: Securities lending indemnifications 81,347 95,055
+  page: 234
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N147
+  source: rbc
+  question: What was the total amount of RBC's Retail loans expected to be recovered or settled within
+    one year as at October 31, 2024?
+  answer: $174,761 million
+  answer_type: numeric
+  quote: Loans Retail 174,761 452,217 626,978 120,247 449,704 569,951
+  page: 244
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N148
+  source: rbc
+  question: As at October 31, 2024, what was the total value of RBC's Deposits expected to be recovered
+    or settled after one year?
+  answer: $264,671 million
+  answer_type: numeric
+  quote: Liabilities Deposits (3) $ 1,144,860 $ 264,671 $ 1,409,531 $ 991,484 $ 240,203 $ 1,231,687
+  page: 244
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N149
+  source: td
+  question: What new leadership position was appointed by TD in fiscal 2024 to oversee U.S. Financial
+    Crime Risk Management and serve as the BSA/AML Officer?
+  answer: U.S. Head of Financial Crime Risk Management and BSA/AML Officer
+  answer_type: text
+  quote: Appointed a new U.S. Head of Financial Crime Risk Management and BSA/AML Officer with deep experience
+    and subject matter expertise.
+  page: 7
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N150
+  source: td
+  question: In the 2024 Canada’s Choice Awards, how many credit card categories were TD Credit Cards voted
+    for by Rewards Canada readers?
+  answer: 4 of 7
+  answer_type: numeric
+  quote: In the 2024 edition of the Canada’s Choice Awards, Rewards Canada readers voted for TD Credit
+    Cards in 4 of 7 credit card categories.
+  page: 10
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N151
+  source: td
+  question: How many community impact projects did TD support through the Jays Care Foundation’s Field
+    of Dreams program in Canada during fiscal 2024?
+  answer: '14'
+  answer_type: numeric
+  quote: Drove community impact with 14 projects across Canada through the Jays Care Foundation’s Field
+    of Dreams program.
+  page: 11
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N152
+  source: td
+  question: Which national sports organization did TD become the official bank of in fiscal 2024?
+  answer: Cricket Canada
+  answer_type: text
+  quote: TD became the official bank of Cricket Canada’s national teams.
+  page: 11
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N153
+  source: td
+  question: What is TD's target for affordable housing financing in Canada and the U.S. for the period
+    from 2023 to 2030?
+  answer: $12 billion
+  answer_type: numeric
+  quote: We set a new target to provide $12 billion in affordable housing financing from 2023 to 2030
+    to assist in improving supply and refurbishment
+  page: 13
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N154
+  source: td
+  question: How much home lending is TD targeting for low- and moderate-income or minority borrowers and
+    geographies in the U.S. from 2024 to 2026?
+  answer: US$10 billion
+  answer_type: numeric
+  quote: We are targeting US$10 billion in home lending to low- and moderate-income and/or minority borrowers
+    and geographies in the U.S. from 2024 to 2026
+  page: 13
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N155
+  source: td
+  question: What was the total dollar amount contributed by TD in 2024 toward its $1 billion TD Ready
+    Commitment community giving target?
+  answer: $169 million
+  answer_type: numeric
+  quote: In 2024, we contributed > $169 million 1 towards this target. Here are two of the initiatives
+    that TD supported th is year
+  page: 14
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N156
+  source: td
+  question: What was the total amount awarded by the TD Charitable Foundation through its 18th annual
+    Housing for Everyone grant program in 2024?
+  answer: US$7 million
+  answer_type: numeric
+  quote: TD Charitable Foundation, the giving arm of TD AMCB, awarded a total of US$7 million to 37 non-profits
+    across the bank’s Maine to Florida footprint
+  page: 14
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N157
+  source: td
+  question: Which pages of the TD 2024 Annual Report contain the EDTF disclosures describing the bank's
+    risk culture and procedures applied to support it?
+  answer: 94-95
+  answer_type: text
+  quote: 6 Description of the bank’s risk culture and procedures applied to support the culture. 94-95
+  page: 19
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N158
+  source: td
+  question: What was TD's adjusted return on equity in fiscal 2024?
+  answer: 13.6%
+  answer_type: numeric
+  quote: a 16%+ return on equity (the Bank’s fiscal 2024 adjusted return on equity was 13.6%), and a positive
+    operating leverage2 (the Bank’s fiscal 2024 adjusted revenue, net of insurance service expense, and
+    adjusted expense growth were 7.1% and 10.5%, respectively).
+  page: 29
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N159
+  source: td
+  question: How much in restructuring charges did TD incur for the fiscal year ended October 31, 2024?
+  answer: $566 million
+  answer_type: numeric
+  quote: In connection with these measures, the Bank incurred $566 million of restructuring charges for
+    the year ended October 31, 2024
+  page: 30
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N160
+  source: td
+  question: How many common shares of The Charles Schwab Corporation did TD sell on August 21, 2024?
+  answer: 40.5 million
+  answer_type: numeric
+  quote: On August 21, 2024, the Bank sold 40.5 million shares of common stock of The Charles Schwab Corporation
+    (“Schwab”) for proceeds of approximately $3.4 billion
+  page: 30
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N161
+  source: td
+  question: What was the reported revenue for TD in fiscal year 2024?
+  answer: $57,223 million
+  answer_type: numeric
+  quote: Reported revenue was $57,223 million, an increase of $6,533 million, or 13%, compared with last
+    year.
+  page: 36
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N162
+  source: td
+  question: What was the TD net interest margin for the 2024 fiscal year?
+  answer: 1.72%
+  answer_type: numeric
+  quote: Net interest margin decreased by 2 basis points (bps) during the year to 1.72%, compared with
+    1.74% last year, primarily due to the impact of maintaining elevated liquidity levels.
+  page: 36
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N163
+  source: td
+  question: What was the Provision for Credit Losses (PCL) for TD for the 2024 fiscal year?
+  answer: $4,253 million
+  answer_type: numeric
+  quote: FINANCIAL RESULTS OVERVIEW Provision for Credit Losses PCL for the year was $4,253 million, an
+    increase of $1,320 million compared with last year.
+  page: 37
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N164
+  source: td
+  question: What was TD's reported effective income tax rate for the 2024 fiscal year?
+  answer: 24.8%
+  answer_type: numeric
+  quote: The Bank’s reported effective income tax rate was 24.8% for 2024, compared with 24.2% last year.
+  page: 39
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N165
+  source: td
+  question: What were TD's Assets under Management (AUM) in US dollars as at October 31, 2024?
+  answer: US$8 billion
+  answer_type: numeric
+  quote: • Assets under Management (AUM) were US$8 billion as at October 31, 2024, an increase of US$2
+    billion, or 33%, compared with the fourth quarter last year, reflecting net asset growth
+  page: 50
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N166
+  source: td
+  question: By what percentage did TD grow new accounts for their Cards Franchise for fiscal 2024 compared
+    to the previous year?
+  answer: 7%
+  answer_type: numeric
+  quote: has resonated with customers and deepened relationships, helping to grow new accounts for fiscal
+    2024 by 7% year-over-year and increase balances for fiscal 2024 by 13% year-over-year
+  page: 50
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N167
+  source: td
+  question: How much does TD expect to spend on U.S. BSA/AML remediation and related governance and control
+    investments in fiscal 2025?
+  answer: Approximately US$500 million pre-tax.
+  answer_type: numeric
+  quote: The Bank expects U.S. BSA/AML remediation and related governance and control investments of approximately
+    US$500 million pre-tax in fiscal 202523 .
+  page: 51
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N168
+  source: td
+  question: What were the U.S. Bank's assets as of October 31, 2024, following the Bank's use of proceeds
+    from investment maturities and cash to pay down short-term borrowings?
+  answer: US$431 billion.
+  answer_type: numeric
+  quote: Accordingly, as of October 31, 2024, the U.S. Bank’s assets were US$431 billion.
+  page: 51
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N169
+  source: td
+  question: What was the reported U.S. Retail net income for TD for fiscal 2024?
+  answer: $75 million
+  answer_type: numeric
+  quote: U.S. Retail reported net income for the year was $75 million (US$79 million), a decrease of $5,489
+    million (US$4,048 million), or 99% (98% in U.S. dollars), compared with last year.
+  page: 53
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N170
+  source: td
+  question: What was the TD U.S. Retail Bank reported net loss for fiscal 2024?
+  answer: $634 million
+  answer_type: numeric
+  quote: U.S. Retail Bank reported net loss for the year was $634 million (US$444 million), compared with
+    reported net income of $4,625 million (US$3,432 million) last year
+  page: 53
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N171
+  source: td
+  question: What was the reported net income for TD's Wholesale Banking segment for the 2024 fiscal year?
+  answer: $1,118 million
+  answer_type: numeric
+  quote: Wholesale Banking reported net income for the year was $1,118 million, an increase of $348 million,
+    or 45%, compared with the prior year,
+  page: 61
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N172
+  source: td
+  question: What was the reported non-interest expense for TD's Wholesale Banking segment for the 2024
+    fiscal year?
+  answer: $5,576 million
+  answer_type: numeric
+  quote: Reported non-interest expenses for the period, including TD Cowen, were $5,576 million, an increase
+    of $816 million, or 17%, compared with the prior year,
+  page: 61
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N173
+  source: td
+  question: What was TD's reported net loss for the Corporate segment for fiscal year 2024?
+  answer: $1,525 million
+  answer_type: numeric
+  quote: Corporate segment’s reported net loss for the year was $1,525 million, compared with a net loss
+    of $4,389 million last year.
+  page: 62
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N174
+  source: td
+  question: For fiscal year 2023, what was the reported diluted EPS for TD?
+  answer: $5.52
+  answer_type: numeric
+  quote: Reported diluted EPS for the year was $5.52, a decrease of 42%, compared with $9.47 prior year.
+  page: 62
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N175
+  source: td
+  question: What was the total amount of TD liabilities as at October 31, 2024?
+  answer: $1,947 billion
+  answer_type: numeric
+  quote: Total liabilities were $1,947 billion as at October 31, 2024, an increase of $104 billion fr
+    om October 31, 2023.
+  page: 64
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N176
+  source: td
+  question: What was the total equity of TD as at October 31, 2024?
+  answer: $115 billion
+  answer_type: numeric
+  quote: Equity was $115 billion as at October 31, 2024, an increase of $3 billion fr om October 31, 2023.
+  page: 64
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N177
+  source: td
+  question: What was the TD Bank Group performing allowance (Stage 1 and 2) as at October 31, 2024?
+  answer: $7,584 million
+  answer_type: numeric
+  quote: As at October 31, 2024, the performing allowance was $7,584 million, up from $7,149 million as
+    at October 31, 2023. The increase this year largely reflected credit conditions, including credit
+    migration, volume growth, and the impact of foreign exchange.
+  page: 73
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N178
+  source: td
+  question: What was the CET1 Capital amount for TD as at October 31, 2024?
+  answer: $82.7 billion
+  answer_type: numeric
+  quote: CET1 Capital was $82.7 billion as at October 31, 2024.
+  page: 79
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N179
+  source: td
+  question: What was TD’s leverage ratio as at October 31, 2024?
+  answer: 4.2%
+  answer_type: numeric
+  quote: As at October 31, 2024, the Bank’s leverage ratio was 4.2%.
+  page: 79
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N180
+  source: td
+  question: What was the amount of termination fees paid by Schwab to TD under the Schwab IDA Agreement
+    for the year ended October 31, 2024?
+  answer: $32 million
+  answer_type: numeric
+  quote: During the year ended October 31, 2024, Schwab exercised its option to buy down the remaining
+    $0.7 billion (US$0.5 billion) of the US$5 billion FROA permitted and paid $32 million (US$23 million)
+    in termination fees to the Bank in accordance with the 2023 Schwab IDA Agreement.
+  page: 85
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N181
+  source: td
+  question: What amount did TD pay to Symcor for services during the year ended October 31, 2024?
+  answer: $88 million
+  answer_type: numeric
+  quote: During the year ended October 31, 2024, the Bank paid $88 million (October 31, 2023 – $81 million)
+    for these services.
+  page: 85
+  also_on_pages:
+  - 232
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N182
+  source: td
+  question: Which specific business segment within TD Bank Group in 2024 utilizes separate and distinct
+    Boards of Directors, including fully independent Board Risk and Audit Committees, for its risk and
+    control oversight?
+  answer: The U.S. Retail business segment.
+  answer_type: text
+  quote: Within the U.S. Retail business segment, risk and control oversight is provided by separate and
+    distinct Boards of Directors which includes fully independent Board Risk and Audit Committees.
+  page: 97
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N183
+  source: td
+  question: Which specific TD Bank Group officer oversees the Enterprise Strategy group, which is responsible
+    for developing the Bank’s long-term strategy and strategic objectives in the 2024 fiscal year?
+  answer: The CFO
+  answer_type: text
+  quote: The Enterprise Strategy group, under the leadership of the CFO, is charged with developing the
+    Bank’s long-term strategy and shorter-term strategic objectives and priorities with input and support
+    from senior executives across the Bank.
+  page: 102
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N184
+  source: td
+  question: What is the delinquency period that TD defines as 'default' for the majority of its retail
+    credit portfolios in its 2024 fiscal year?
+  answer: 90 days or more
+  answer_type: text
+  quote: Consistent with the AIRB approach, the Bank defines default for exposures as delinquency of 90
+    days or more for the majority of retail credit portfolios.
+  page: 104
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N185
+  source: td
+  question: What was the average Interest rate risk in millions of Canadian dollars for TD in fiscal year
+    2024?
+  answer: $16.8 million
+  answer_type: numeric
+  quote: T ABLE 44 PORTFOLIO MARKET RISK MEASURES | (millions of Canadian dollars) 2024 2023 As at Average
+    High Low As at Average High Low Interest rate risk $ 8.4 $ 16.8 $ 27.7 $ 5.1 $ 21.1 $ 24.9 $ 44.2
+    $ 12.2
+  page: 110
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N186
+  source: td
+  question: What was the total one-day Value-at-Risk (VaR) for TD at the end of fiscal year 2024 in millions
+    of Canadian dollars?
+  answer: $25.6 million
+  answer_type: numeric
+  quote: Total Value-at-Risk (one-day) 25.6 31.5 44.9 21.8 34.6 44.8 69.6 30.1
+  page: 110
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N187
+  source: td
+  question: What was the total amount of unencumbered liquid assets held by TD Bank Group as at October
+    31, 2024?
+  answer: $574,957 million.
+  answer_type: numeric
+  quote: Total $ 634,089 $ 289,268 $ 923,357 $ 348,400 $ 574,957
+  page: 117
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N188
+  source: td
+  question: What was the total amount of unencumbered liquid assets held specifically by The Toronto-Dominion
+    Bank (Parent) as at October 31, 2024?
+  answer: $227,435 million.
+  answer_type: numeric
+  quote: T ABLE 47 SUMMARY OF UNENCUMBERED LIQUID ASSETS BY BANK, SUBSIDIARIES, AND BRANCHES | (millions
+    of Canadian dollars) As at October 31 2024 October 31 2023 The Toronto-Dominion Bank (Parent) $ 227,435
+    $ 205,408
+  page: 117
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N189
+  source: td
+  question: What was the after-tax increase to TD's retained earnings resulting from IFRS 17 transition
+    adjustments on November 1, 2022?
+  answer: $112 million
+  answer_type: numeric
+  quote: On November 1, 2022, IFRS 17 transition adjustments resulted in a decrease to the Bank’s deferred
+    tax assets of $60 million and an after-tax increase to retained earnings of $112 million.
+  page: 135
+  also_on_pages:
+  - 174
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N190
+  source: td
+  question: What was the total fair value of TD's Canadian government federal debt securities as of October
+    31, 2024?
+  answer: $18,139 million
+  answer_type: numeric
+  quote: Canadian government debt Federal Fair value $ 4,587 $ 1,070 $ 3,447 $ 8,651 $ 384 $ – $ 18,139
+    $ 18,210
+  page: 137
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N191
+  source: td
+  question: What was the total fair value of all TD securities at fair value through other comprehensive
+    income as of October 31, 2024?
+  answer: $93,667 million
+  answer_type: numeric
+  quote: Total securities at fair value through other compr ehensive income Fair value $ 29,490 $ 11,439
+    $ 14,056 $ 28,752 $ 5,515 $ 4,415 $ 93,667 $ 69,444
+  page: 137
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N192
+  source: td
+  question: What was the total dollar amount of write-offs against the portfolio for TD Bank Group for
+    the 2024 fiscal year?
+  answer: $3,984 million
+  answer_type: numeric
+  quote: Total write-offs against portfolio 3,984 2,846
+  page: 140
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N193
+  source: td
+  question: What was TD's average rate on residential mortgage loans in Canada for the 2024 fiscal year?
+  answer: 4.44%
+  answer_type: numeric
+  quote: Residential mortgages4 Canada 287,609 12,772 4.44
+  page: 143
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N194
+  source: td
+  question: What was the average balance of TD's U.S. credit card loans during the 2024 fiscal year?
+  answer: $18,953 million
+  answer_type: numeric
+  quote: Credit card Canada 20,581 2,712 13.18 18,683 2,393 12.81 U.S. 18,953 3,652 19.27 18,226 3,384
+    18.57
+  page: 143
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N195
+  source: td
+  question: What was the total amount of Residential mortgages held by TD as at October 31, 2024?
+  answer: $331,649 million
+  answer_type: numeric
+  quote: Loans (Notes 5, 8) Residential mortgages 331,649 320,341
+  page: 156
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N196
+  source: td
+  question: On what date were the TD 2024 Consolidated Financial Statements approved and authorized for
+    issue by the Bank's Board of Directors?
+  answer: December 4, 2024
+  answer_type: numeric
+  quote: The accompanying Consolidated Financial Statements of the Bank wer e approved and authorized
+    for issue by the Bank’s Board of Directors, in accordance with a recommendation of the Audit Committee,
+    on December 4, 2024.
+  page: 161
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N197
+  source: td
+  question: According to the TD 2024 Annual Report, on what date was the Bank formed through the amalgamation
+    of The Bank of Toronto and The Dominion Bank?
+  answer: February 1, 1955
+  answer_type: numeric
+  quote: The Bank was formed through the amalgamation on February 1, 1955, of The Bank of Toronto (chartered
+    in 1855) and The Dominion Bank (chartered in 1869).
+  page: 161
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N198
+  source: td
+  question: What was the total value of TD's trading securities as at October 31, 2024?
+  answer: $137,786 million
+  answer_type: numeric
+  quote: Total trading securities $ 22,751 $ 15,987 $ 8,476 $ 8,684 $ 13,159 $ 68,729 $ 137,786 $ 126,418
+  page: 184
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N199
+  source: td
+  question: As at October 31, 2024, what was the total value of TD's financial assets designated at fair
+    value through profit or loss?
+  answer: $6,417 million
+  answer_type: numeric
+  quote: Total financial assets designated at fair value through pr ofit or loss $ 2,009 $ 2,266 $ 743
+    $ 1,265 $ 116 $ 18 $ 6,417 $ 5,818
+  page: 184
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N200
+  source: td
+  question: What was the total net realized loss on debt securities for TD in the fiscal year ended October
+    31, 2024?
+  answer: $358 million
+  answer_type: numeric
+  quote: Debt Securities Net Realized Gains (Losses) (millions of Canadian dollars) For the years ended
+    October 31 2024 October 31 2023 Debt securities at amortized cost1 $ (381) $ (57) Debt securities
+    at fair value through other comprehensive income 23 9 T otal $ (358) $ (48)
+  page: 187
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N201
+  source: td
+  question: As of October 31, 2024, what was the total allowance for loan losses for TD?
+  answer: $8,094 million
+  answer_type: numeric
+  quote: Total loans and acceptances 957,873 921,073 Total allowance for loan losses 8,094 7,136 Total
+    loans and acceptances, net of allowance $ 949,779 $ 913,937
+  page: 187
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N202
+  source: td
+  question: What was the total allowance for credit losses for TD Bank Group for the fiscal year ended
+    October 31, 2024?
+  answer: $9,141 million
+  answer_type: numeric
+  quote: Total allowance for cr edit losses $ 8,189 $ 4,253 $ (3,277) $ (24) $ 9,141 $ 7,366 $ 2,933 $
+    (2,211) $ 101 $ 8,189
+  page: 190
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N203
+  source: td
+  question: For the fiscal year ended October 31, 2024, what was the balance of the allowance for off-balance
+    sheet instruments at TD Bank Group?
+  answer: $1,049 million
+  answer_type: numeric
+  quote: Allowance for off-balance sheet instruments 1,049 1,043 931 1,049
+  page: 190
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N204
+  source: td
+  question: As of October 31, 2024, what was the total negative fair value of TD's derivatives held or
+    issued for trading purposes?
+  answer: $63,053 million
+  answer_type: numeric
+  quote: Total other contracts 10,607 12,181 6,458 4,956 Fair value – trading 67,971 63,053 76,777 63,293
+    Derivatives held or issued for non-trading purposes
+  page: 199
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N205
+  source: td
+  question: What was the total notional amount of TD's non-trading interest rate derivatives as at October
+    31, 2024?
+  answer: $1,711,069 million
+  answer_type: numeric
+  quote: As at October 31, 2024 Derivatives in qualifying hedging relationships Derivatives not in qualifying
+    hedging relationships Total Fair value Cash flow1 Net Investment1 Interest rate contracts $ 395,687
+    $ 340,741 $ – $ 974,641 $ 1,711,069
+  page: 204
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N206
+  source: td
+  question: As at October 31, 2024, what was the total notional principal amount of TD's credit derivative
+    contracts categorized as credit default swaps – protection sold?
+  answer: $1,893 million
+  answer_type: numeric
+  quote: Credit derivative contracts Credit default swaps – protection purchased 1,675 7,406 6,423 15,504
+    12,156 Credit default swaps – protection sold 431 781 681 1,893 2,535 Total credit derivative contracts
+    2,106 8,187 7,104 17,397 14,691
+  page: 204
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N207
+  source: td
+  question: How much cash did TD receive from disposals for the year ended October 31, 2024?
+  answer: $22 million
+  answer_type: numeric
+  quote: 1 Cash received from disposals was $22 million for the year ended October 31, 2024 (October 31,
+    2023 – $57 million).
+  page: 211
+  also_on_pages:
+  - 210
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N208
+  source: td
+  question: What was the total provision for income taxes reported by TD in its Consolidated Statement
+    of Income for the fiscal year ended October 31, 2024?
+  answer: $2,691 million
+  answer_type: numeric
+  quote: Total provision for (recovery of) income taxes – Consolidated Statement of Income2 2,691 3,118
+  page: 226
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N209
+  source: td
+  question: What was TD's effective income tax rate for the fiscal year ended October 31, 2024?
+  answer: 24.8%
+  answer_type: numeric
+  quote: Provision for income taxes and effective income tax rate1 $ 2,691 24.8% $ 3,118 24.2%
+  page: 226
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N210
+  source: td
+  question: What were the total assets of the U.S. Retail segment of TD Bank Group as at October 31, 2024?
+  answer: $606,572 million
+  answer_type: numeric
+  quote: Total assets $ 584,468 $ 606,572 $ 23,217 $ 686,795 $ 160,699 $ 2,061,751 As at October 31, 2023
+    Total assets $ 560,303 $ 561,350 $ 22,293 $ 673,398 $ 137,795 $ 1,955,139
+  page: 234
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N211
+  source: td
+  question: What was the total revenue reported by TD Bank Group for Canada for the year ended October
+    31, 2024?
+  answer: $31,453 million
+  answer_type: numeric
+  quote: Results by Geography1 (millions of Canadian dollars) For the years ended October 3 1 As at October
+    3 1 2024 2024 Total revenue Total assets Canada $ 31,453 $ 1,146,243
+  page: 234
+  also_on_pages: []
+  split: test
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false
+- id: N212
+  source: td
+  question: What was the total interest expense measured at amortized cost for TD Bank Group for the fiscal
+    year ended October 31, 2024?
+  answer: $50,382 million
+  answer_type: numeric
+  quote: Interest Expense (millions of Canadian dollars) For the years ended October 31 2024 2023 Measured
+    at amortized cost1,2 $ 50,382 $ 41,059
+  page: 235
+  also_on_pages: []
+  split: dev
+  origin: drafted
+  auto_verified: true
+  human_reviewed: false

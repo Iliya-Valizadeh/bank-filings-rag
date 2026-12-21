@@ -1,0 +1,258 @@
+{
+ "rule": "Adopt a change only if dev hit@5 rises, or stays equal and dev MRR rises by at least 0.01.",
+ "dev_ids": [
+  "L001",
+  "L002",
+  "L003",
+  "L004",
+  "L005",
+  "L006",
+  "L007",
+  "L008",
+  "L009",
+  "L010",
+  "L011",
+  "L012",
+  "L013",
+  "L014",
+  "L015",
+  "L016",
+  "L017",
+  "L018",
+  "L019",
+  "L020",
+  "L021",
+  "L022",
+  "L023",
+  "L024",
+  "L025",
+  "L026",
+  "L027",
+  "L028",
+  "L029",
+  "L030",
+  "L031",
+  "L032",
+  "L033",
+  "L034",
+  "L035",
+  "L036",
+  "L037",
+  "L038",
+  "L039",
+  "L040",
+  "L041",
+  "L042",
+  "L043",
+  "L044",
+  "L045",
+  "L046",
+  "L047",
+  "L048",
+  "L049",
+  "L050",
+  "L051",
+  "L052",
+  "L053",
+  "L054",
+  "L055",
+  "L056",
+  "L057",
+  "L058",
+  "L059",
+  "L060",
+  "L061",
+  "L062",
+  "L063",
+  "L064",
+  "L065",
+  "L066",
+  "N003",
+  "N006",
+  "N008",
+  "N011",
+  "N013",
+  "N014",
+  "N017",
+  "N018",
+  "N020",
+  "N021",
+  "N025",
+  "N026",
+  "N027",
+  "N031",
+  "N033",
+  "N038",
+  "N040",
+  "N043",
+  "N046",
+  "N047",
+  "N048",
+  "N049",
+  "N051",
+  "N053",
+  "N057",
+  "N060",
+  "N061",
+  "N066",
+  "N071",
+  "N072",
+  "N076",
+  "N077",
+  "N080",
+  "N081",
+  "N086",
+  "N090",
+  "N091",
+  "N092",
+  "N093",
+  "N094",
+  "N097",
+  "N099",
+  "N104",
+  "N105",
+  "N106",
+  "N108",
+  "N109",
+  "N111",
+  "N112",
+  "N118",
+  "N120",
+  "N122",
+  "N124",
+  "N126",
+  "N131",
+  "N134",
+  "N135",
+  "N136",
+  "N142",
+  "N144",
+  "N149",
+  "N150",
+  "N156",
+  "N157",
+  "N160",
+  "N164",
+  "N169",
+  "N171",
+  "N172",
+  "N173",
+  "N178",
+  "N180",
+  "N181",
+  "N188",
+  "N191",
+  "N197",
+  "N198",
+  "N202",
+  "N205",
+  "N208",
+  "N212"
+ ],
+ "k": 5,
+ "setups": [
+  {
+   "name": "baseline",
+   "spec": {
+    "embed": "minilm",
+    "chunk": "fixed_w180_o40",
+    "weight": null,
+    "dedupe": false
+   },
+   "dev": {
+    "spec": {
+     "embed": "minilm",
+     "chunk": "fixed_w180_o40",
+     "weight": null,
+     "dedupe": false
+    },
+    "hit": 0.6054421768707483,
+    "mrr": 0.44648526077097506
+   }
+  },
+  {
+   "name": "current",
+   "spec": {
+    "embed": "minilm",
+    "chunk": "whole_page",
+    "weight": 0.5,
+    "dedupe": false
+   },
+   "dev": {
+    "spec": {
+     "embed": "minilm",
+     "chunk": "whole_page",
+     "weight": 0.5,
+     "dedupe": false
+    },
+    "hit": 0.6938775510204082,
+    "mrr": 0.5396825396825397
+   }
+  },
+  {
+   "name": "dense_and_chunks",
+   "spec": {
+    "embed": "minilm",
+    "chunk": "fixed_w100_o0",
+    "weight": 0.5,
+    "dedupe": true
+   },
+   "dev": {
+    "spec": {
+     "embed": "minilm",
+     "chunk": "fixed_w100_o0",
+     "weight": 0.5,
+     "dedupe": true
+    },
+    "hit": 0.7687074829931972,
+    "mrr": 0.6098639455782313
+   }
+  },
+  {
+   "name": "hybrid",
+   "spec": {
+    "embed": "minilm",
+    "chunk": "fixed_w100_o0",
+    "weight": 0.35,
+    "dedupe": true
+   },
+   "dev": {
+    "spec": {
+     "embed": "minilm",
+     "chunk": "fixed_w100_o0",
+     "weight": 0.35,
+     "dedupe": true
+    },
+    "hit": 0.7959183673469388,
+    "mrr": 0.6233560090702948
+   }
+  },
+  {
+   "name": "final",
+   "spec": {
+    "embed": "minilm",
+    "chunk": "fixed_w100_o0",
+    "weight": 0.35,
+    "dedupe": true,
+    "rerank": {
+     "model": "minilm-l6",
+     "depth": 20
+    }
+   },
+   "dev": {
+    "spec": {
+     "embed": "minilm",
+     "chunk": "fixed_w100_o0",
+     "weight": 0.35,
+     "dedupe": true,
+     "rerank": {
+      "model": "minilm-l6",
+      "depth": 20
+     }
+    },
+    "hit": 0.8503401360544217,
+    "mrr": 0.6961451247165533
+   }
+  }
+ ]
+}

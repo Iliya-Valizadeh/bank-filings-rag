@@ -16,7 +16,7 @@ system's output, so no chunking strategy could be tuned to match them.
 Questions 11 to 30 I drafted to cover exact terms, segment tables, plain facts and
 answers that span two pages. I have read Q28 and Q29, which are marked
 `"verified": true, "verified_by": "hand"`. The other 18 are marked
-`"verified": false, "verified_by": "script"` until I read each page myself. Each also names a label and a figure (`check_label`,
+`"verified": false, "verified_by": "script"` until I check each answer on its page myself. Each also names a label and a figure (`check_label`,
 `check_figure`) for the stricter check below.
 
 Added on 2026-11-16: questions 31 to 44, plus a quote for each of questions 11 to 27
@@ -93,3 +93,24 @@ carry an `answer_span`: a verbatim piece of the page text that holds every answe
 `python -m eval.check_gold` and `tests/test_gold_spans.py` check that the span is on every
 listed page and on no other. `python -m eval.tune dev` and `python -m eval.tune test`
 tune on the dev questions and then score the test questions once (docs/decisions/0008).
+
+## The verified bank (December 2026)
+
+`verified_questions.yaml` is the newer answer key: 278 questions with an exact quote, a page
+and a source report. Built by `python -m eval.build_verified` from the 66 questions above and
+the drafts in `drafts/`. Checked by `python -m eval.verified check`. Split and probes:
+`router_probes.jsonl`. Frozen choices: `frozen_setups_v2.json` (retrieval) and
+`frozen_router.json` (router). Steps, in order:
+
+```
+python -m eval.sources fetch            # download the three reports, check their hashes
+python -m eval.draft_questions ...      # draft candidates (needs a Gemini key)
+python -m eval.build_verified           # keep only quotes found on the page, split
+python -m eval.make_probes              # paraphrases, near-misses, out-of-scope questions
+python -m eval.retrieval_v2 dev         # tune retrieval on dev, freeze
+python -m eval.route_eval dev           # tune router thresholds on dev probes, freeze
+python -m eval.retrieval_v2 test        # score test once
+python -m eval.route_eval test          # score test probes once
+python -m eval.route_eval answers       # written answers for unverified test questions
+```
+

@@ -1,0 +1,31 @@
+{
+ "n_answered": 64,
+ "n_numeric": 57,
+ "numeric_correct": 41,
+ "cited_gold_page": 43,
+ "citation_check_ok": 47,
+ "refused": 10,
+ "intervals": {
+  "numeric_correct": [
+   0.5845710818499816,
+   0.830270824562561
+  ],
+  "cited_gold_page": [
+   0.5431232132214403,
+   0.7841280011062752
+  ],
+  "citation_check_ok": [
+   0.6091238708465891,
+   0.8370239485314892
+  ],
+  "refused": [
+   0.0775573318001232,
+   0.2686342442662569
+  ]
+ },
+ "rates": {
+  "numeric_correct": 0.7192982456140351,
+  "cited_gold_page": 0.671875,
+  "citation_check_ok": 0.734375
+ }
+}

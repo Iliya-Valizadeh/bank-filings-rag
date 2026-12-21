@@ -16,7 +16,7 @@ import numpy as np
 
 
 class VectorIndex:
-    def __init__(self, embed_model: str | None = None, encoder=None):
+    def __init__(self, embed_model: str | None = None, encoder=None, query_prefix: str = ""):
         """Pass either a sentence-transformers model name or any object with an
         `encode(texts, normalize_embeddings=True, **kw)` method (the tests use a fake)."""
         if encoder is None:
@@ -24,6 +24,8 @@ class VectorIndex:
 
             encoder = SentenceTransformer(embed_model)
         self.model = encoder
+        # Some models (bge) are trained to see an instruction before a search query.
+        self.query_prefix = query_prefix
         self.chunks: list[dict] = []
         self._index: Any = None
 
@@ -46,7 +48,10 @@ class VectorIndex:
 
     def search(self, query: str, k=5) -> list[dict]:
         k = min(k, len(self.chunks))
-        q = np.asarray(self.model.encode([query], normalize_embeddings=True), dtype="float32")
+        q = np.asarray(
+            self.model.encode([self.query_prefix + query], normalize_embeddings=True),
+            dtype="float32",
+        )
         scores, idx = self._index.search(q, k)
         hits = []
         for score, i in zip(scores[0], idx[0], strict=True):

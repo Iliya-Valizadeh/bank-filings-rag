@@ -8,6 +8,11 @@ git tag.
 
 ### Added
 
+- 2026-12-21: `eval/verified_questions.yaml` (278 questions with quotes, from RBC, TD and BMO reports),
+  a quote-on-page check and test, a trusted router (Verified, Unverified or Not found),
+  router probes, a larger dev/test split frozen before tuning, and a retrieval upgrade
+  (100-word chunks, [hybrid search](docs/glossary.md#hybrid-search), small cross-encoder reranker). See `reports/router_test.md`
+  and `reports/retrieval_test_v2.md`.
 - 2026-12-20: a dev and test split of the [answer key](docs/glossary.md#answer-key), 22
   new questions with a verbatim `answer_span`, a note on how the 18 script-checked
   questions were checked, `eval/tune.py` (tune on dev, score test once), a weighted

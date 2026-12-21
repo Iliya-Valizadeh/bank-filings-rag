@@ -1,0 +1,25 @@
+# The official reports the questions come from. Each is downloaded from the bank's own
+# investor relations site and is not committed. `python -m eval.sources fetch` downloads
+# any that are missing and checks the SHA-256 and page count.
+sources:
+  rbc:
+    bank: RBC
+    title: RBC 2024 Annual Report
+    file: data/raw/rbc_2024.pdf
+    url: https://www.rbc.com/investor-relations/_assets-custom/pdf/ar_2024_e.pdf
+    sha256: c61ff9620a166aa8f3f3cb41efd87cc22e3161927dc7f09d0b6ce884dddd47a3
+    pages: 250
+  td:
+    bank: TD
+    title: TD Bank Group 2024 Annual Report
+    file: data/raw/td_2024.pdf
+    url: https://www.td.com/content/dam/tdcom/canada/about-td/pdf/quarterly-results/2024/q4/2024-annual-report-en.pdf
+    sha256: b1497b66502e4d7a16605ef4507989eb9a0ce42e7857f8be59fc423cf6e15a4c
+    pages: 244
+  bmo:
+    bank: BMO
+    title: BMO 2024 Annual Report to Shareholders
+    file: data/raw/bmo_2024.pdf
+    url: https://www.bmo.com/ir/archive/en/bmo_ar2024.pdf
+    sha256: 62240a6f0630067c7f70f2c707e2dc6d17782d09f6711d02869457346178a87e
+    pages: 211
