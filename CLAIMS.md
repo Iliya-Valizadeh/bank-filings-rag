@@ -51,10 +51,10 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Test set, final setup plus reranker: hit@5 and MRR with intervals | 0.70 (0.53 to 0.83), MRR 0.54 (0.40 to 0.70) | `reports/ablation_test.json#setups.reranker` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
 | Paired gap in hit@5, baseline against current, test set, with its interval, and the exact p-value | 0.20 (0.03 to 0.40), p = 0.109 | `reports/ablation_test.json#gaps.baseline.hit` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
 | Paired gap in MRR, baseline against current, test set | 0.18 (0.00 to 0.37) | `reports/ablation_test.json#gaps.baseline` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
-| Paired gap in hit@5, final against current, test set, with its interval, and the exact p-value | 0.00 (0.17 to 0.17), p = 1.000 | `reports/ablation_test.json#gaps.chunking.hit` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
-| Paired gap in MRR, final against current, test set, with its interval | 0.04 (0.23 to 0.12) | `reports/ablation_test.json#gaps.chunking` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
-| Paired gap in hit@5, final plus reranker against current, test set, with its interval | 0.00 (0.20 to 0.17) | `reports/ablation_test.json#gaps.reranker.hit` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
-| Paired gap in MRR, final plus reranker against current, test set, with its interval | 0.02 (0.14 to 0.17) | `reports/ablation_test.json#gaps.reranker` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Paired gap in hit@5, final against current, test set, with its interval, and the exact p-value | 0.00 (-0.17 to 0.17), p = 1.000 | `reports/ablation_test.json#gaps.chunking.hit` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Paired gap in MRR, final against current, test set, with its interval | -0.04 (-0.23 to 0.12) | `reports/ablation_test.json#gaps.chunking` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Paired gap in hit@5, final plus reranker against current, test set, with its interval | 0.00 (-0.20 to 0.17) | `reports/ablation_test.json#gaps.reranker.hit` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
+| Paired gap in MRR, final plus reranker against current, test set, with its interval | 0.02 (-0.14 to 0.17) | `reports/ablation_test.json#gaps.reranker` | `python -m eval.tune test --pdf data/raw/rbc_2024.pdf` |
 | Dev questions | 36 | `reports/tuning_dev.json#n_dev` | `python -m eval.tune dev --pdf data/raw/rbc_2024.pdf` |
 | Dev hit@5 and MRR, current best (whole pages, hybrid) | 0.89, MRR 0.73 | `eval/frozen_setups.json#setups.1.dev` | `python -m eval.tune dev --pdf data/raw/rbc_2024.pdf` |
 | Dev hit@5 and MRR, final setup (100-word chunks, hybrid) | 0.97, MRR 0.82 | `eval/frozen_setups.json#setups.2.dev` | `python -m eval.tune dev --pdf data/raw/rbc_2024.pdf` |
