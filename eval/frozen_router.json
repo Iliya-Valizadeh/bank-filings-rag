@@ -1,0 +1,32 @@
+{
+ "rule": "Most correct Verified answers on dev paraphrases with zero false Verified answers on dev near-misses, unseen and out-of-scope probes; then the abstain threshold with the best Youden J on dev.",
+ "router": {
+  "sim_threshold": 0.875,
+  "use_slots": false,
+  "min_overlap": 0.0,
+  "nli_threshold": 0.99,
+  "abstain_below": 2.967694640159607,
+  "bank_guard": true
+ },
+ "sim_only_best": null,
+ "dev_summary": {
+  "n_probes": 460,
+  "n_paraphrase": 140,
+  "n_near_miss": 140,
+  "n_unseen": 77,
+  "n_out_of_scope": 103,
+  "verified_total": 45,
+  "verified_correct": 45,
+  "false_verified_near_miss": 0,
+  "false_verified_unseen": 0,
+  "false_verified_oos": 0,
+  "false_verified_all": 0,
+  "abstained": 145,
+  "abstained_correct": 101,
+  "oos_abstained": 101,
+  "false_abstain": 44,
+  "n_in_scope": 357,
+  "unseen_answered": 71,
+  "unseen_cited_right": 64
+ }
+}

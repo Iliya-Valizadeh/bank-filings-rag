@@ -1,0 +1,163 @@
+"""The trusted router: slots, verified matching, abstaining and the bank guard."""
+
+import numpy as np
+import pytest
+
+from bank_filings_rag import router
+from bank_filings_rag.router import NOT_FOUND, Router, RouterConfig, slots
+
+BANK = [
+    {
+        "id": "v1",
+        "question": "What was RBC's CET1 ratio at October 31, 2024?",
+        "answer": "13.2%",
+        "quote": "CET1 ratio of 13.2%",
+        "page": 21,
+    },
+    {
+        "id": "v2",
+        "question": "What was Wealth Management net income in fiscal 2024?",
+        "answer": "$3,422 million",
+        "quote": "Wealth Management 3,422",
+        "page": 23,
+    },
+]
+
+
+class FakeIndex:
+    def __init__(self, hits):
+        self.hits = hits
+        self.calls = 0
+
+    def search(self, query, k=5):
+        self.calls += 1
+        return self.hits[:k]
+
+
+HITS = [{"page": 23, "text": "net income table"}, {"page": 21, "text": "capital"}]
+
+
+def make(encoder, **cfg):
+    conf = lambda q, h: 5.0 if "net income" in h["text"] else -5.0  # noqa: E731
+    index = FakeIndex(HITS)
+    r = Router(
+        "rbc",
+        BANK,
+        encoder,
+        index,
+        confidence=conf,
+        generate=lambda q, h: "written answer",
+        config=RouterConfig(**{"sim_threshold": 0.6, "abstain_below": 0.0, **cfg}),
+    )
+    return r, index
+
+
+def test_slots_keep_numbers_acronyms_and_names_but_not_the_first_word_or_bank():
+    s = slots("What was RBC's CET1 ratio at October 31, 2024 in Capital Markets?")
+    assert {"cet1", "october", "31", "2024", "capital", "markets"} <= s
+    assert "what" not in s and "rbc" not in s
+
+
+def test_exact_question_is_verified_with_its_quote_and_page(encoder):
+    r, index = make(encoder)
+    res = r.route(BANK[0]["question"])
+    assert (res.route, res.answer, res.pages, res.quote) == (
+        "verified",
+        "13.2%",
+        [21],
+        "CET1 ratio of 13.2%",
+    )
+    assert index.calls == 0  # a verified answer needs no retrieval
+
+
+def test_a_different_year_is_not_verified(encoder):
+    r, _ = make(encoder)
+    res = r.route("What was RBC's CET1 ratio at October 31, 2023?")
+    assert res.route == "unverified"
+
+
+def test_without_the_slot_rule_the_same_question_is_verified(encoder):
+    r, _ = make(encoder, use_slots=False)
+    assert r.route("What was RBC's CET1 ratio at October 31, 2023?").route == "verified"
+
+
+def test_a_different_segment_is_not_verified(encoder):
+    r, _ = make(encoder)
+    res = r.route("What was Capital Markets net income in fiscal 2024?")
+    assert res.route != "verified"
+
+
+def test_unverified_route_returns_pages_as_citations_and_written_answer(encoder):
+    r, _ = make(encoder)
+    res = r.route("How is net income reported by segment?")
+    assert res.route == "unverified"
+    assert res.pages == [21, 23] and res.answer == "written answer"
+    assert res.hits and res.confidence == 5.0
+
+
+def test_low_confidence_abstains_with_not_found(encoder):
+    r, _ = make(encoder, abstain_below=10.0)
+    res = r.route("How is net income reported by segment?")
+    assert (res.route, res.answer) == ("abstain", NOT_FOUND)
+
+
+def test_no_hits_abstains(encoder):
+    r = Router("rbc", BANK, encoder, FakeIndex([]))
+    assert r.route("anything at all").route == "abstain"
+
+
+def test_question_naming_another_bank_abstains_unless_the_guard_is_off(encoder):
+    r, index = make(encoder)
+    res = r.route("What was TD's CET1 ratio at October 31, 2024?")
+    assert res.route == "abstain" and "another bank" in res.reason and index.calls == 0
+    r2, _ = make(encoder, bank_guard=False)
+    assert r2.route("What was TD's CET1 ratio at October 31, 2024?").route != "abstain"
+
+
+def test_min_overlap_blocks_a_loose_match(encoder):
+    r, _ = make(encoder, min_overlap=0.99, use_slots=False)
+    assert r.route("RBC CET1 ratio October 31, 2024 what was").route == "unverified"
+
+
+def test_empty_bank_goes_straight_to_retrieval(encoder):
+    r = Router("rbc", [], encoder, FakeIndex(HITS))
+    assert r.route("What was the CET1 ratio?").route == "unverified"
+
+
+def test_banks_named_and_helpers():
+    assert router.banks_named("What did Royal Bank earn, and TD?") == {"rbc", "td"}
+    assert router.banks_named("What is the CET1 ratio?") == set()
+    assert router.jaccard(frozenset(), frozenset()) == 1.0
+    assert router.content_words("What was the net income?") == {"net", "income"}
+
+
+def test_match_verified_reports_best_similarity_when_nothing_passes(encoder):
+    cfg = RouterConfig(sim_threshold=0.99)
+    vecs = np.asarray(encoder.encode([b["question"] for b in BANK]), "float32")
+    q = np.asarray(encoder.encode(["unrelated words only"]), "float32")[0]
+    entry, sim = router.match_verified("unrelated words only", q, BANK, vecs, cfg)
+    assert entry is None and 0.0 <= sim < 0.99
+    assert router.match_verified("x", q, [], np.zeros((0, 1), "float32"), cfg) == (None, 0.0)
+
+
+@pytest.mark.parametrize("text", ["", "?", "2024"])
+def test_slots_handles_odd_input(text):
+    assert isinstance(slots(text), frozenset)
+
+
+def test_same_meaning_check_can_block_a_close_match(encoder):
+    q = "What was RBC's CET1 ratio at October 31, 2024?"
+    r, _ = make(encoder, nli_threshold=0.9)
+    r.same_meaning = lambda a, b: 0.2
+    assert r.route(q).route == "unverified"
+    r.same_meaning = lambda a, b: 0.99
+    assert r.route(q).route == "verified"
+
+
+def test_make_same_meaning_takes_the_weaker_direction():
+    class Model:
+        def predict(self, pairs):
+            return [[0.0, 5.0, 0.0], [0.0, 0.0, 5.0]]  # entails one way, neutral the other
+
+    score = router.make_same_meaning(Model())
+    assert 0.0 < score("a", "b") < 0.1

@@ -203,6 +203,7 @@ def _prepped(kind, text, qvec, report="rbc", conf=1.0, target=None):
         "conf": conf,
         "target": target,
         "gold_pages": [1],
+        "nli": {"What was the CET1 ratio in 2024?": 0.95 if kind == "paraphrase" else 0.1},
     }
 
 
@@ -249,3 +250,28 @@ def test_sha256_of_and_fetch_report_a_mismatch(tmp_path):
         assert sources.fetch(src) == ["x: SHA-256 differs from eval/sources.yaml"]
     finally:
         mod.pdf_path = orig
+
+
+def test_format_result_labels_each_route():
+    from bank_filings_rag.router import RouteResult
+    from eval import ask_trusted
+
+    v = RouteResult("verified", "13.2%", pages=[21], quote="CET1 ratio of 13.2%")
+    assert ask_trusted.format_result(v).startswith("[VERIFIED] 13.2%")
+    assert "Page: 21" in ask_trusted.format_result(v)
+    u = RouteResult("unverified", "", pages=[3], hits=[{"page": 3, "text": "abc"}])
+    assert "nobody has checked" in ask_trusted.format_result(u)
+    a = RouteResult("abstain", "Not found in the report.", reason="low confidence")
+    assert ask_trusted.format_result(a).startswith("[NOT FOUND]")
+    cfg = ask_trusted.config_from(
+        {
+            "router": {
+                "sim_threshold": 0.8,
+                "use_slots": True,
+                "min_overlap": 0.2,
+                "abstain_below": -1.0,
+                "bank_guard": True,
+            }
+        }
+    )
+    assert cfg.sim_threshold == 0.8 and cfg.abstain_below == -1.0
