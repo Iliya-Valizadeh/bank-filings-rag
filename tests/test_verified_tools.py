@@ -275,3 +275,31 @@ def test_format_result_labels_each_route():
         }
     )
     assert cfg.sim_threshold == 0.8 and cfg.abstain_below == -1.0
+
+
+def test_counts_group_by_split_report_and_probe_kind(tmp_path):
+    from eval import verified
+
+    es = [
+        {
+            "source": "rbc",
+            "split": "dev",
+            "auto_verified": True,
+            "human_reviewed": True,
+            "answer_type": "numeric",
+            "origin": "original_30",
+        },
+        {
+            "source": "td",
+            "split": "test",
+            "auto_verified": True,
+            "human_reviewed": False,
+            "answer_type": "text",
+            "origin": "drafted",
+        },
+    ]
+    p = tmp_path / "p.jsonl"
+    p.write_text(json.dumps({"split": "dev", "kind": "unseen"}) + "\n", encoding="utf-8")
+    c = verified.counts(es, p)
+    assert (c["all"], c["dev"], c["test"], c["human_reviewed"], c["numeric"]) == (2, 1, 1, 1, 1)
+    assert c["by_report_split"] == {"rbc/dev": 1, "td/test": 1} and c["probes"] == {"dev/unseen": 1}

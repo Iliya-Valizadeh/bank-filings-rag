@@ -14,3 +14,11 @@ Then:
 python -m src.ingest data/raw/rbc_2024.pdf     # sanity-check page extraction
 python -m eval.evaluate --pdf data/raw/rbc_2024.pdf
 ```
+
+## The other two reports
+
+The verified bank also uses TD's and BMO's 2024 annual reports, downloaded from each
+bank's own investor relations site. `python -m eval.sources fetch` downloads them to
+`data/raw/td_2024.pdf` and `data/raw/bmo_2024.pdf` and checks the SHA-256 hashes in
+`eval/sources.yaml`.
+

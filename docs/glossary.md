@@ -107,3 +107,22 @@ would be if each setup were equally likely to win those questions.
 
 The hand-built list of questions and the page or pages that hold each answer, used to
 score search results.
+
+## Verified question bank
+
+A list of questions whose answer, quote and page were checked against the report before
+anyone asks. Banks keep similar lists for their text-to-SQL tools. Here each entry has an
+`auto_verified` flag (a script found the quote on the page) and a `human_reviewed` flag
+(I checked the answer on the page myself).
+
+## Near-miss
+
+A question that looks almost the same as a verified one but asks about a different year,
+metric or segment, so the stored answer would be wrong. Returning the stored answer for
+one is a false Verified answer, the worst failure for this tool.
+
+## Abstain
+
+To answer "not found in the report" instead of guessing, when the best page scores below
+a threshold or the question names a different bank.
+

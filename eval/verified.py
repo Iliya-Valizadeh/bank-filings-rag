@@ -103,6 +103,33 @@ def refresh(entries: list[dict]) -> list[dict]:
     return entries
 
 
+def counts(entries: list[dict], probes_path: Path | None = None) -> dict:
+    """Question counts by split, report and flag, and probe counts by split and kind."""
+    import json
+    from collections import Counter
+
+    out: dict = {
+        "all": len(entries),
+        "auto_verified": sum(e["auto_verified"] for e in entries),
+        "human_reviewed": sum(e["human_reviewed"] for e in entries),
+        "numeric": sum(e["answer_type"] == "numeric" for e in entries),
+        "dev": sum(e["split"] == "dev" for e in entries),
+        "test": sum(e["split"] == "test" for e in entries),
+        "drafted": sum(e["origin"] == "drafted" for e in entries),
+        "by_report_split": {
+            f"{s}/{p}": n
+            for (s, p), n in sorted(Counter((e["source"], e["split"]) for e in entries).items())
+        },
+    }
+    if probes_path and Path(probes_path).exists():
+        rows = [json.loads(x) for x in Path(probes_path).read_text("utf-8").splitlines() if x]
+        out["probes"] = {
+            f"{s}/{k}": n
+            for (s, k), n in sorted(Counter((r["split"], r["kind"]) for r in rows).items())
+        }
+    return out
+
+
 def gold_pages(entry: dict) -> list[int]:
     return sorted({entry["page"], *entry.get("also_on_pages", [])})
 
@@ -125,5 +152,13 @@ if __name__ == "__main__":
         head = "".join(line + "\n" for line in text.splitlines() if line.startswith("#"))
         save(qs, header=head)
         print("refreshed", sum(e["auto_verified"] for e in qs), "of", len(qs))
+    elif cmd == "counts":
+        import json
+
+        from eval.make_probes import PROBES
+
+        out = Path(__file__).resolve().parents[1] / "reports" / "question_counts.json"
+        out.write_text(json.dumps(counts(load(), PROBES), indent=1), encoding="utf-8")
+        print(out)
     else:
         print(__doc__)

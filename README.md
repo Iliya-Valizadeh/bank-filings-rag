@@ -14,9 +14,9 @@ of search, and wrote down every question the best setup still gets wrong, and wh
 
 The result in one line: on 30 questions, the best setup finds the right page in the top
 5 for 0.70 of them and the [baseline](docs/glossary.md#baseline) for 0.50. The gap is 0.20 (0.03 to 0.40), and an
-[exact test](docs/glossary.md#exact-test) cannot tell it from chance (p = 0.109). Why 30, and why 12? I read the pages
-for 12 of the 30 myself. The other 18 were checked against the filing text, question by
-question, and I have not read those pages myself.
+[exact test](docs/glossary.md#exact-test) cannot tell it from chance (p = 0.109). Why 30, and why 12? I have read all 30
+questions. For 12 of them I also checked the answer on the report page myself. The other 18
+were checked against the filing text by a script, question by question.
 
 In December I tried to improve the search without fooling myself. I added 36 dev
 questions, tuned on those alone, froze the setups, and then scored the 30 questions once
@@ -27,6 +27,87 @@ stays at 0.70 and [MRR](docs/glossary.md#mrr) falls from 0.52 to 0.48. See
 One thing up front: the search runs on my own machine, but writing the final answer
 calls Google's Gemini API, so the pages it finds leave the machine at that point.
 More on this in [How it works](#how-it-works).
+
+## Verified answers first (December 2026)
+
+A bank that lets staff ask questions of its own reports wants three things. Answers that
+were checked beforehand come first. A question the report cannot answer gets "not found"
+instead of a guess. And the test is big enough that the numbers mean something. So I
+added a [verified question bank](docs/glossary.md#verified-question-bank), a router that
+uses it, and a larger test set.
+
+The bank is [eval/verified_questions.yaml](eval/verified_questions.yaml). It has 278
+questions from three annual reports: RBC's, TD's and BMO's, each downloaded from the
+bank's own investor relations site. Every entry has the answer, an exact quote, the page
+and two flags. `auto_verified` means a script found the quote on that page, and a test
+fails if one is missing. All 278 pass. `human_reviewed` is true for 12, the answers I
+checked on the page myself.
+
+How the questions were made: 66 come from the older answer key. The other 212 were
+drafted by a language model (Gemini 3 Flash, then Flash-Lite when the free
+tier ran out) from pages picked with a seeded shuffle. A script kept a question only if
+its quote is verbatim on the page. The model never decides what is correct. A script
+finding the quote does not prove the question is good, and I have not read the 212.
+
+I split the questions before tuning anything and committed the split. The 66 older
+questions are all dev, because earlier setups were already chosen on them. The 212 new
+ones went to test or dev by a hash of their id. That gives 147 dev and 131 test
+questions, and no test question was seen by any earlier choice.
+
+The router has three outcomes. If the question matches a verified one, it returns the
+stored answer, the page and the quote, labelled Verified. Otherwise it searches and
+returns pages labelled Unverified. If the best page scores too low, or the question
+names a different bank, it says "Not found in the report." A match needs a close
+[embedding](docs/glossary.md#embedding) and a small language-inference model that
+agrees the two questions mean the same thing. I tuned both thresholds on dev only, with
+one rule: no false Verified answer on dev. The router was scored once on test.
+
+To test it I made probes, also drafted by a model and labelled by how they were made:
+paraphrases of bank questions, [near-misses](docs/glossary.md#near-miss) that change the
+year, metric or segment, questions not in the bank, and questions the report does not
+answer. On test there are 126 paraphrases, 126 near-misses, 68 unseen questions and 107
+out-of-scope questions. Nobody has read the probes one by one.
+
+| Measure, on test | Result |
+|---|---|
+| Search hit@5, old best setup (whole pages, hybrid), 131 questions | 0.61 (0.53 to 0.69) |
+| Search hit@5, new setup (100-word chunks, hybrid, reranker) | 0.83 (0.76 to 0.89) |
+| Search MRR, old best, then new | 0.48 (0.41 to 0.55), then 0.67 (0.60 to 0.74) |
+| Gap in hit@5, new minus old | 0.22 (0.13 to 0.31), p = 0.000002 |
+| Verified answers that were right | 1.00 (34 of 34; 0.90 to 1.00) |
+| Paraphrases answered as Verified (coverage) | 0.27 (34 of 126; 0.19 to 0.36) |
+| Near-misses wrongly answered as Verified | 0.00 (0 of 126; 0.00 to 0.03) |
+| Abstentions that were right | 0.75 (105 of 140; 0.67 to 0.82) |
+| Out-of-scope questions that got "not found" | 0.98 (105 of 107; 0.93 to 1.00) |
+| In-scope questions wrongly told "not found" | 0.11 (35 of 320; 0.08 to 0.15) |
+| Unverified answers citing a right page, unseen questions | 0.86 (55 of 64; 0.75 to 0.93) |
+| Written answers with the right headline figure, numeric questions | 0.72 (41 of 57; 0.58 to 0.83) |
+| Written answers that cite a right page | 0.67 (43 of 64; 0.54 to 0.78) |
+| Written answers that pass the citation check | 0.73 (47 of 64; 0.61 to 0.84) |
+
+The last three rows come from [reports/answers_summary.json](reports/answers_summary.json):
+a model wrote an answer for each of the 64 unseen test questions that took the Unverified
+route, from the top 5 pages. The figure check looks only for the first number of the
+gold answer. The model refused 10 of the 64.
+
+Intervals are 95%: [bootstrap](docs/glossary.md#bootstrap) over questions for search, exact for the router counts. The
+search gain is real on this test: the new setup found 34 pages the old one missed and
+missed 5 the old one found. The router is cautious. It never gave a wrong Verified
+answer, but it only answered about a quarter of the paraphrases as Verified, because a
+paraphrase has to pass a strict meaning check. A similarity threshold alone does not
+work: at the router's threshold with no meaning check, 83% of near-misses (105 of 126)
+came back as Verified. The "not found" gate costs 11% false abstentions, and without the bank-name
+rule only 70% of out-of-scope questions (75 of 107) are caught. See
+[reports/router_test.md](reports/router_test.md) and
+[reports/retrieval_test_v2.md](reports/retrieval_test_v2.md).
+
+Everything above was scored on the 131 test questions and the test probes, each setup
+once, after the setups were frozen in [eval/frozen_setups_v2.json](eval/frozen_setups_v2.json)
+and [eval/frozen_router.json](eval/frozen_router.json). The sections below are the
+earlier 30-question work and stay as written.
+
+Try the router: `python -m eval.sources fetch`, then
+`python -m eval.ask_trusted --source rbc "What was RBC's CET1 ratio at October 31, 2024?"`.
 
 ## Try it
 
@@ -69,9 +150,9 @@ questions gives p = 0.109. I can't call that gap different from zero. The paired
 interval stays just above zero, but with so few questions where the two setups
 disagree it is too narrow, so I go by the exact test.
 
-Why 12? The 30 questions are two groups. For 12 of them I read the report page myself.
-The other 18 I proposed after the first results were known, and a script checked them,
-not me. On the 12 alone, the best setup scores 0.58 (0.33 to 0.83) and the baseline
+Why 12? The 30 questions are two groups. For 12 of them I checked the answer on the report page myself.
+The other 18 I proposed after the first results were known. I read those questions, but a
+script checked their pages, not me. On the 12 alone, the best setup scores 0.58 (0.33 to 0.83) and the baseline
 0.25 (0.00 to 0.50). That gap is 0.33 (0.08 to 0.58): the best setup found 4 pages the
 baseline missed, the baseline found none the best setup missed, and the exact test gives
 p = 0.125. It is the same finding on fewer questions.
@@ -174,7 +255,8 @@ because it can also count a page that answers a different question by coincidenc
 
 ### The answer key
 
-The answer key now has 66 questions. Questions 1 to 30 are the test set. Questions 31 to
+The older answer key in `gold_qa.jsonl` has 66 questions. The newer verified bank has 278
+(see the section near the top). Questions 1 to 30 are the test set. Questions 31 to
 66 are the dev set (see [Tuning on dev, scoring on test](#tuning-on-dev-scoring-on-test)).
 Q31 to Q44 were drawn from a seeded page sample, and a script checks that each one's
 evidence quote appears on its answer page. The list to audit is
@@ -193,7 +275,7 @@ and wording together. No answer needed a change. The file records how each was c
 example "answer text found on page 29 of rbc_2024.pdf" <!-- not-a-claim -->
 in the `checked_against_text`
 field of [eval/gold_qa.jsonl](eval/gold_qa.jsonl). That is a check against the text, not
-a hand check: I have not read those pages myself. The check also found that for 10 of the
+a hand check: I read these 18 questions, but I did not check their answers on the pages myself. The check also found that for 10 of the
 18, the same figure sits on other pages next to the same label, so the strict score
 undercounts them (see `also_on_pages` in the file).
 
@@ -206,7 +288,7 @@ so the script cannot check them at all. The second check is stricter: for questi
 I read both by hand: the pages were right, and I fixed Q29's answer text to match the
 page. Full results are in [eval/gold_check.md](eval/gold_check.md). A script can catch
 a wrong page number, but not a badly worded question, so the other 18 questions stay
-unread by me until I read them.
+checked by script only, not on the page by me.
 
 ## How it works
 
@@ -285,7 +367,7 @@ Gemini key it runs as `AGENT_LLM=gemini python -m eval.agent_eval`.
 
 The biggest limit is size and selection. The gap between the best setup and the
 baseline is 0.20 on 30 questions, and an exact test cannot tell it from chance. Only 12
-of the 30 questions are read by me, I picked the best setup on the same 30, and
+of the 30 answers are checked on the page by me, I picked the best setup on the same 30, and
 tuning on 36 dev questions found nothing that helps on the test questions. Dev and test
 come from the same report, so there are no questions from a second document yet. One question moves hit@5 by about one in
 thirty <!-- not-a-claim -->, and the top setups' intervals overlap, so a few more

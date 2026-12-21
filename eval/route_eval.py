@@ -243,11 +243,11 @@ def attach_gold(probes: list[dict], entries: dict[str, dict]) -> None:
         p["gold_pages"] = verified.gold_pages(e) if e else []
 
 
-def setup(split: str):
+def setup(split: str, kinds: tuple[str, ...] | None = None):
     frozen = json.loads(FROZEN.read_text(encoding="utf-8"))
     spec = next(s["spec"] for s in frozen["setups"] if s["name"] == "final")
     entries = [e for e in verified.load() if e["auto_verified"]]
-    probes = load_probes(split)
+    probes = [p for p in load_probes(split) if kinds is None or p["kind"] in kinds]
     attach_gold(probes, {e["id"]: e for e in entries})
     builder = Builder()
     from sentence_transformers import CrossEncoder
@@ -388,28 +388,80 @@ def answers() -> None:
     os.environ["GEMINI_API_KEY"] = llm.api_key()
     os.environ["GEMINI_MODEL"] = llm.MODEL
     from bank_filings_rag import generate
+
+    generate.GEMINI_API_KEY = llm.api_key()
+    generate.GEMINI_MODEL = llm.MODEL
     from eval.answer_scoring import score_answer
 
     fr = json.loads(FROZEN_ROUTER.read_text(encoding="utf-8"))
     r = fr["router"]
     cfg = cfg_from(r)
     entries = {e["id"]: e for e in verified.load()}
-    prepped, banks, builder, spec = setup("test")
+    prepped, banks, builder, spec = setup("test", kinds=("unseen",))
     rows = run_config(prepped, banks, cfg)
     todo = [x for x in rows if x["probe"]["kind"] == "unseen" and x["result"].route == "unverified"]
-    out = []
+    partial = REPORTS / "answers_test.partial.jsonl"
+    out = (
+        [json.loads(x) for x in partial.read_text("utf-8").splitlines() if x]
+        if partial.exists()
+        else []
+    )
+    done = {o["id"] for o in out}
     indexes = {}
     for x in todo:
+        if entries[x["probe"]["target"]]["id"] in done:
+            continue
         p = x["probe"]
         e = entries[p["target"]]
         if p["report"] not in indexes:
             indexes[p["report"]] = builder.index(p["report"], spec)
         hits = indexes[p["report"]].search(p["text"], k=5)
-        res = generate.answer(p["text"], hits)
+        res = _answer_with_retry(generate, p["text"], hits)
         out.append({"id": e["id"], "type": e["answer_type"], **score_answer(e, res)})
+        with partial.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(out[-1]) + "\n")
         print(len(out), "/", len(todo), flush=True)
     (REPORTS / "answers_test.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
-    print(json.dumps(summarize_answers(out)))
+    summary = summarize_answers(out)
+    summary["rates"] = {
+        k: summary[k] / n
+        for k, n in (
+            ("numeric_correct", summary["n_numeric"]),
+            ("cited_gold_page", summary["n_answered"]),
+            ("citation_check_ok", summary["n_answered"]),
+        )
+    }
+    summary["intervals"] = {
+        k: list(clopper_pearson(summary[k], n))
+        for k, n in (
+            ("numeric_correct", summary["n_numeric"]),
+            ("cited_gold_page", summary["n_answered"]),
+            ("citation_check_ok", summary["n_answered"]),
+            ("refused", summary["n_answered"]),
+        )
+    }
+    (REPORTS / "answers_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    print(json.dumps(summary))
+
+
+def _answer_with_retry(generate, question: str, hits: list[dict], tries: int = 6) -> dict:
+    """generate.answer, paced for the free tier (15 requests a minute) and retried on errors."""
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    for attempt in range(tries):
+        pool = ThreadPoolExecutor(max_workers=1)
+        try:
+            res = pool.submit(generate.answer, question, hits).result(timeout=90)
+            time.sleep(5)
+            return res
+        except Exception:  # rate limit, timeout or a busy server: wait and try again
+            if attempt == tries - 1:
+                raise
+            time.sleep(10 * (attempt + 1))
+        finally:
+            pool.shutdown(wait=False)
+    raise RuntimeError("unreachable")
 
 
 def summarize_answers(rows: list[dict]) -> dict:

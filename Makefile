@@ -5,7 +5,7 @@ PKG := bank_filings_rag
 RUN := uv run
 DOCS := README.md CLAIMS.md CHANGELOG.md $(wildcard MODEL_CARD.md DATASHEET.md) docs
 
-.PHONY: setup lint test eval demo check-docs all
+.PHONY: setup lint test eval demo check-docs verify-questions all
 
 setup:
 	uv sync
@@ -25,6 +25,10 @@ eval:
 	}
 	$(RUN) --extra embed python -m eval.evaluate --pdf data/raw/rbc_2024.pdf
 	$(RUN) python -m eval.summarize
+
+verify-questions:
+	$(RUN) python -m eval.sources fetch
+	$(RUN) python -m eval.verified check
 
 demo:
 	$(RUN) python -m $(PKG).demo

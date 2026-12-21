@@ -1,0 +1,27 @@
+{
+ "all": 278,
+ "auto_verified": 278,
+ "human_reviewed": 12,
+ "numeric": 236,
+ "dev": 147,
+ "test": 131,
+ "drafted": 212,
+ "by_report_split": {
+  "bmo/dev": 28,
+  "bmo/test": 38,
+  "rbc/dev": 98,
+  "rbc/test": 50,
+  "td/dev": 21,
+  "td/test": 43
+ },
+ "probes": {
+  "dev/near_miss": 140,
+  "dev/out_of_scope": 103,
+  "dev/paraphrase": 140,
+  "dev/unseen": 77,
+  "test/near_miss": 126,
+  "test/out_of_scope": 107,
+  "test/paraphrase": 126,
+  "test/unseen": 68
+ }
+}
