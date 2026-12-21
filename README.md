@@ -128,8 +128,10 @@ To run the real evaluation, you also need RBC's report (see
 just the retrieved pages, a Gemini API key in `.env`:
 
 ```bash
-make eval   # regenerates every number in this README
+make eval   # reruns the first test (30 questions, one report)
 ```
+
+[CLAIMS.md](CLAIMS.md) lists the command behind every other number.
 
 ## Result
 
