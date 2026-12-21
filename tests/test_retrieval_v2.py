@@ -72,6 +72,7 @@ def test_tune_freezes_five_setups_then_test_scores_each_once(rig):
         "current",
         "dense_and_chunks",
         "hybrid",
+        "previous_final",
         "final",
     ]
     assert frozen["dev_ids"] == ["a", "b"]
@@ -96,11 +97,11 @@ def test_describe_names_every_part():
         "chunk": "fixed_w100_o0",
         "weight": 0.5,
         "dedupe": True,
-        "rerank": {"model": "minilm-l6", "depth": 20},
+        "rerank": {"model": "minilm-l6", "depth": 20, "header": True, "blend": 0.75},
     }
     text = rv.describe(spec)
     assert "bge-small" in text and "hybrid" in text and "one chunk per page" in text
-    assert "minilm-l6 on top 20" in text
+    assert "minilm-l6 on top 20 (page headers, blend 0.75)" in text
     assert "dense" in rv.describe(rv.BASELINE)
 
 

@@ -54,6 +54,13 @@ WEIGHTS = (0.35, 0.5, 0.65, 0.8)
 
 BASELINE = {"embed": "minilm", "chunk": "fixed_w180_o40", "weight": None, "dedupe": False}
 CURRENT = {"embed": "minilm", "chunk": "whole_page", "weight": 0.5, "dedupe": False}
+PREVIOUS_FINAL = {
+    "embed": "minilm",
+    "chunk": "fixed_w100_o0",
+    "weight": 0.35,
+    "dedupe": True,
+    "rerank": {"model": "minilm-l6", "depth": 20},
+}
 
 
 class CachedEncoder:
@@ -86,7 +93,9 @@ def make_chunks(name: str, pages):
     if name == "whole_page":
         return chunking.whole_page(pages)
     size, overlap = (int(x[1:]) for x in name.split("_")[1:])
-    return chunking.fixed_words(pages, size=size, overlap=overlap)
+    return chunking.with_page_headers(
+        chunking.fixed_words(pages, size=size, overlap=overlap), pages
+    )
 
 
 def to_pages(texts: dict[int, str]) -> list[dict]:
@@ -125,7 +134,7 @@ class Builder:
         if name not in self.cross:
             from bank_filings_rag.rerank import load_cross_encoder
 
-            self.cross[name] = load_cross_encoder(RERANKERS[name])
+            self.cross[name] = load_cross_encoder(RERANKERS[name], max_length=256)
         return self.cross[name]
 
     def index(self, sid: str, spec: dict):
@@ -139,7 +148,10 @@ class Builder:
                 idx,
                 self.cross_encoder(r["model"]),
                 depth=r["depth"],
+                batch_size=16,
                 cache=self.rerank_cache.setdefault(r["model"], {}),
+                text_field="context_text" if r.get("header") else "text",
+                blend=r.get("blend", 1.0),
             )
         if spec["dedupe"]:
             idx = PageDedup(idx, pool=30)
@@ -201,12 +213,20 @@ def tune() -> None:
     s2, sc2 = stage("weight", [{**s1, "weight": w} for w in WEIGHTS], s1, sc1)
     rr_specs = [{**s2, "rerank": {"model": m, "depth": d}} for m in RERANKERS for d in (20, 30)]
     s3, sc3 = stage("reranker", rr_specs, s2, sc2)
+    hb_specs = [
+        {**s3, "rerank": {**s3["rerank"], "header": hdr, "blend": bl}}
+        for hdr in (False, True)
+        for bl in (1.0, 0.75)
+        if s3.get("rerank") and (hdr or bl < 1.0)
+    ]
+    s4, sc4 = stage("header_and_blend", hb_specs, s3, sc3) if hb_specs else (s3, sc3)
     setups = [
         {"name": "baseline", "spec": BASELINE, "dev": _brief(BASELINE, base)},
         {"name": "current", "spec": CURRENT, "dev": _brief(CURRENT, current)},
         {"name": "dense_and_chunks", "spec": s1, "dev": _brief(s1, sc1)},
         {"name": "hybrid", "spec": s2, "dev": _brief(s2, sc2)},
-        {"name": "final", "spec": s3, "dev": _brief(s3, sc3)},
+        {"name": "previous_final", "spec": s3, "dev": _brief(s3, sc3)},
+        {"name": "final", "spec": s4, "dev": _brief(s4, sc4)},
     ]
     frozen = {
         "rule": "Adopt a change only if dev hit@5 rises, or stays equal and dev MRR rises "
@@ -252,6 +272,16 @@ def test() -> None:
         gap = paired_gap([x["hit"] for x in rows], [y["hit"] for y in cur], N_BOOT)
         mrr_d = [x["rr"] - y["rr"] for x, y in zip(rows, cur, strict=True)]
         gaps[name] = {"hit": gap, "mrr": statistics.mean(mrr_d), "mrr_ci": _ci(mrr_d)}
+    vs_prev = {}
+    if "previous_final" in results and "final" in results:
+        prev = results["previous_final"]["per_question"]
+        fin = results["final"]["per_question"]
+        mrr_p = [x["rr"] - y["rr"] for x, y in zip(fin, prev, strict=True)]
+        vs_prev = {
+            "hit": paired_gap([x["hit"] for x in fin], [y["hit"] for y in prev], N_BOOT),
+            "mrr": statistics.mean(mrr_p),
+            "mrr_ci": _ci(mrr_p),
+        }
     by_source = {}
     for sid in sorted({q["source"] for q in qs}):
         for name in ("current", "final"):
@@ -261,7 +291,13 @@ def test() -> None:
                 "hit": statistics.mean(x["hit"] for x in rows),
                 "mrr": statistics.mean(x["rr"] for x in rows),
             }
-    out = {"n_test": len(qs), "setups": results, "gaps": gaps, "by_source": by_source}
+    out = {
+        "n_test": len(qs),
+        "setups": results,
+        "gaps": gaps,
+        "vs_previous_final": vs_prev,
+        "by_source": by_source,
+    }
     (REPORTS / "retrieval_test_v2.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     (REPORTS / "retrieval_test_v2.md").write_text(render(out, frozen), encoding="utf-8")
     print(render(out, frozen))
@@ -273,7 +309,14 @@ def describe(spec: dict) -> str:
     if spec["dedupe"]:
         parts.append("one chunk per page")
     if spec.get("rerank"):
-        parts.append(f"{spec['rerank']['model']} on top {spec['rerank']['depth']}")
+        r = spec["rerank"]
+        extra = []
+        if r.get("header"):
+            extra.append("page headers")
+        if r.get("blend", 1.0) < 1.0:
+            extra.append(f"blend {r['blend']}")
+        suffix = f" ({', '.join(extra)})" if extra else ""
+        parts.append(f"{r['model']} on top {r['depth']}{suffix}")
     return ", ".join(parts)
 
 
@@ -327,6 +370,18 @@ def render(res: dict, frozen: dict) -> str:
     ]
     for st in frozen["setups"]:
         lines.append(f"| {st['name']} | {st['dev']['hit']:.2f} | {st['dev']['mrr']:.3f} |")
+    vp = res.get("vs_previous_final")
+    if vp:
+        h = vp["hit"]
+        lines += [
+            "",
+            "## Paired comparison: final against previous_final (test)",
+            "",
+            f"- hit@5 gap: {h['gap']:+.3f} ({h['ci_low']:+.3f} to {h['ci_high']:+.3f}), "
+            f"only final {h['only_model']}, only previous_final {h['only_baseline']}, "
+            f"exact p = {h['p_value']:.3f}",
+            f"- MRR gap: {vp['mrr']:+.3f} ({vp['mrr_ci'][0]:+.3f} to {vp['mrr_ci'][1]:+.3f})",
+        ]
     return "\n".join(lines) + "\n"
 
 

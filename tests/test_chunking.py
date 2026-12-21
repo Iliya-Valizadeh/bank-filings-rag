@@ -37,3 +37,12 @@ def test_paragraph_splits_on_blocks_not_blank_lines(pages):
 def test_paragraph_refuses_pages_without_blocks(pages):
     with pytest.raises(ValueError):
         chunking.paragraph([{"page": 1, "text": "no blocks here"}])
+
+
+def test_with_page_headers_prepends_top_heading_without_mutating_text(pages):
+    chunks = chunking.fixed_words(pages, size=6, overlap=0)
+    enriched = chunking.with_page_headers(chunks, pages, max_words=4)
+    assert len(enriched) == len(chunks)
+    assert all(c["text"] == orig["text"] for c, orig in zip(enriched, chunks, strict=True))
+    later = [c for c in enriched if not c["text"].startswith(c["header"][:20])]
+    assert later and all(" | " in c["context_text"] for c in later)
