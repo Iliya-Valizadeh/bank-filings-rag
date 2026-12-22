@@ -161,3 +161,56 @@ def test_make_same_meaning_takes_the_weaker_direction():
 
     score = router.make_same_meaning(Model())
     assert 0.0 < score("a", "b") < 0.1
+
+
+def test_structured_slots_canonicalize_acronyms_and_catch_metric_or_year_swaps():
+    a = "What was RBC's Common Equity Tier 1 ratio for fiscal year 2024?"
+    b = "What was RBC's CET1 ratio in FY24?"
+    assert router.structured_slots(a) == router.structured_slots(b)
+    assert router.structured_slots(a) != router.structured_slots(
+        "What was RBC's CET1 ratio in FY23?"
+    )
+    assert router.structured_slots(
+        "What was RBC's total revenue in 2024?"
+    ) != router.structured_slots("What was RBC's total profit in 2024?")
+    assert router.structured_slots(
+        "What was BMO's net interest margin in 2024?"
+    ) != router.structured_slots("What was BMO's net interest income in 2024?")
+
+
+def test_has_negation_clash_catches_prefix_antonyms():
+    assert router.has_negation_clash(
+        "What were RBC's unencumbered liquid assets?",
+        "What were RBC's encumbered liquid assets?",
+    )
+    assert not router.has_negation_clash(
+        "What was RBC's net income in 2024?",
+        "How much net income did RBC report in 2024?",
+    )
+
+
+def test_structured_slots_config_blocks_metric_swap_even_with_high_nli(encoder):
+    bank = [
+        {
+            "id": "v1",
+            "question": "What was RBC's total revenue in fiscal 2024?",
+            "answer": "$57B",
+            "quote": "revenue $57B",
+            "page": 23,
+        }
+    ]
+    r = Router(
+        "rbc",
+        bank,
+        encoder,
+        FakeIndex(HITS),
+        config=RouterConfig(
+            sim_threshold=0.0,
+            use_slots=False,
+            use_structured_slots=True,
+            nli_threshold=0.5,
+        ),
+        same_meaning=lambda a, b: 0.99,
+    )
+    assert r.route("What was RBC's total profit in fiscal 2024?").route == "unverified"
+    assert r.route("What was RBC's total revenue in FY24?").route == "verified"

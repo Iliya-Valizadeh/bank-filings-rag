@@ -54,7 +54,8 @@ def test_dev_then_test_write_frozen_thresholds_and_a_report(rig):
     assert set(fr["router"]) >= {"sim_threshold", "nli_threshold", "abstain_below", "bank_guard"}
     route_eval.test()
     out = json.loads((rig / "router_test.json").read_text(encoding="utf-8"))
-    assert {"router", "no_nli", "no_bank_guard", "never_abstain"} <= set(out)
+    assert {"router", "previous_router", "no_nli", "no_bank_guard", "never_abstain"} <= set(out)
+    assert "verified_coverage" in out["paired_vs_previous"]
     assert out["router"]["metrics"]["false_verified_near_miss"]["k"] == 0
     md = (rig / "router_test.md").read_text(encoding="utf-8")
     assert "verified_precision" in md and "Clopper-Pearson" in md
@@ -71,13 +72,19 @@ def test_cfg_from_reads_every_frozen_field():
         {
             "sim_threshold": 0.9,
             "use_slots": True,
+            "use_structured_slots": True,
             "min_overlap": 0.3,
             "abstain_below": 1.5,
             "bank_guard": False,
             "nli_threshold": 0.97,
         }
     )
-    assert (cfg.sim_threshold, cfg.nli_threshold, cfg.bank_guard) == (0.9, 0.97, False)
+    assert (cfg.sim_threshold, cfg.nli_threshold, cfg.bank_guard, cfg.use_structured_slots) == (
+        0.9,
+        0.97,
+        False,
+        True,
+    )
 
 
 class FakeBuilder:
