@@ -1,31 +1,69 @@
 {
- "n_answered": 64,
- "n_numeric": 57,
- "numeric_correct": 41,
- "cited_gold_page": 43,
- "citation_check_ok": 47,
- "refused": 10,
+ "n_answered": 68,
+ "n_numeric": 61,
+ "numeric_correct": 52,
+ "cited_gold_page": 48,
+ "citation_check_ok": 62,
+ "refused": 3,
+ "repaired": 7,
+ "rates": {
+  "numeric_correct": 0.8524590163934426,
+  "cited_gold_page": 0.7058823529411765,
+  "citation_check_ok": 0.9117647058823529
+ },
  "intervals": {
   "numeric_correct": [
-   0.5845710818499816,
-   0.830270824562561
+   0.7383119119980481,
+   0.9302477020274413
   ],
   "cited_gold_page": [
-   0.5431232132214403,
-   0.7841280011062752
+   0.5829263946909709,
+   0.8102131440829528
   ],
   "citation_check_ok": [
-   0.6091238708465891,
-   0.8370239485314892
+   0.8177768013320659,
+   0.9669275191103401
   ],
   "refused": [
-   0.0775573318001232,
-   0.2686342442662569
+   0.009192195202787412,
+   0.12356262433177884
   ]
  },
- "rates": {
-  "numeric_correct": 0.7192982456140351,
-  "cited_gold_page": 0.671875,
-  "citation_check_ok": 0.734375
+ "paired_vs_previous": {
+  "n_shared": 64,
+  "n_shared_numeric": 57,
+  "numeric_correct": {
+   "n": 57,
+   "gap": 0.14035087719298245,
+   "ci_low": 0.017543859649122806,
+   "ci_high": 0.2807017543859649,
+   "only_model": 12,
+   "only_baseline": 4,
+   "both": 37,
+   "neither": 4,
+   "p_value": 0.076812744140625
+  },
+  "cited_gold_page": {
+   "n": 64,
+   "gap": 0.046875,
+   "ci_low": -0.09375,
+   "ci_high": 0.1875,
+   "only_model": 12,
+   "only_baseline": 9,
+   "both": 34,
+   "neither": 9,
+   "p_value": 0.6636238098144531
+  },
+  "citation_check_ok": {
+   "n": 64,
+   "gap": 0.1875,
+   "ci_low": 0.0625,
+   "ci_high": 0.3125,
+   "only_model": 15,
+   "only_baseline": 3,
+   "both": 44,
+   "neither": 2,
+   "p_value": 0.007537841796875
+  }
  }
 }
