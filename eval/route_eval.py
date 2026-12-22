@@ -689,8 +689,27 @@ def render(out: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def answers() -> None:
-    """Generate answers for unverified test probes and score numeric accuracy and citations."""
+MAX_ANSWER_PAGE_CHARS = 8000
+
+
+def expand_pages(
+    hits: list[dict], pages: list[dict], max_chars: int = MAX_ANSWER_PAGE_CHARS
+) -> list[dict]:
+    """Turn retrieved chunk hits into full-page excerpts so tables keep their headers and units."""
+    by_page = {p["page"]: p["text"] for p in pages}
+    seen: set[int] = set()
+    out: list[dict] = []
+    for h in hits:
+        pg = h["page"]
+        if pg in seen or pg not in by_page:
+            continue
+        seen.add(pg)
+        out.append({"page": pg, "text": by_page[pg][:max_chars]})
+    return out
+
+
+def answers(split: str = "test", limit: int | None = None) -> None:
+    """Write answers for unverified probes and score numeric accuracy and citations."""
     import os
 
     from eval import llm
@@ -707,34 +726,44 @@ def answers() -> None:
     r = fr["router"]
     cfg = cfg_from(r)
     entries = {e["id"]: e for e in verified.load()}
-    prepped, banks, builder, spec = setup("test", kinds=("unseen",))
+    prepped, banks, builder, _ = setup(split)
     rows = run_config(prepped, banks, cfg)
     todo = [x for x in rows if x["probe"]["kind"] == "unseen" and x["result"].route == "unverified"]
-    partial = REPORTS / "answers_test.partial.jsonl"
+    if limit is not None:
+        todo = todo[:limit]
+    stem = "answers_test" if split == "test" else "answers_dev"
+    partial = REPORTS / f"{stem}.partial.jsonl"
     out = (
         [json.loads(x) for x in partial.read_text("utf-8").splitlines() if x]
         if partial.exists()
         else []
     )
     done = {o["id"] for o in out}
-    indexes = {}
     for x in todo:
-        if entries[x["probe"]["target"]]["id"] in done:
-            continue
         p = x["probe"]
         e = entries[p["target"]]
-        if p["report"] not in indexes:
-            indexes[p["report"]] = builder.index(p["report"], spec)
-        hits = indexes[p["report"]].search(p["text"], k=5)
-        res = _answer_with_retry(generate, p["text"], hits)
-        out.append({"id": e["id"], "type": e["answer_type"], **score_answer(e, res)})
+        if e["id"] in done:
+            continue
+        page_hits = expand_pages(x["result"].hits, builder.pages[p["report"]])
+        res = _answer_with_retry(generate, p["text"], page_hits, max_repairs=1)
+        out.append(
+            {
+                "id": e["id"],
+                "type": e["answer_type"],
+                "repaired": bool(res.get("repaired", False)),
+                **score_answer(e, res),
+            }
+        )
         with partial.open("a", encoding="utf-8") as f:
             f.write(json.dumps(out[-1]) + "\n")
         print(len(out), "/", len(todo), flush=True)
-    (REPORTS / "answers_test.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    prev_path = REPORTS / f"{stem}.json"
+    prev_rows = json.loads(prev_path.read_text("utf-8")) if prev_path.exists() else []
+    (REPORTS / f"{stem}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     summary = summarize_answers(out)
+    summary["repaired"] = sum(bool(r.get("repaired")) for r in out)
     summary["rates"] = {
-        k: summary[k] / n
+        k: summary[k] / n if n else None
         for k, n in (
             ("numeric_correct", summary["n_numeric"]),
             ("cited_gold_page", summary["n_answered"]),
@@ -750,11 +779,48 @@ def answers() -> None:
             ("refused", summary["n_answered"]),
         )
     }
-    (REPORTS / "answers_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    if prev_rows:
+        prev_by_id = {r["id"]: r for r in prev_rows}
+        shared = [(r, prev_by_id[r["id"]]) for r in out if r["id"] in prev_by_id]
+        shared_num = [(a, b) for a, b in shared if a["type"] == "numeric"]
+        summary["paired_vs_previous"] = {
+            "n_shared": len(shared),
+            "n_shared_numeric": len(shared_num),
+            "numeric_correct": (
+                paired_gap(
+                    [int(a["correct"]) for a, _ in shared_num],
+                    [int(b["correct"]) for _, b in shared_num],
+                )
+                if shared_num
+                else {}
+            ),
+            "cited_gold_page": (
+                paired_gap(
+                    [int(a["cites_gold_page"]) for a, _ in shared],
+                    [int(b["cites_gold_page"]) for _, b in shared],
+                )
+                if shared
+                else {}
+            ),
+            "citation_check_ok": (
+                paired_gap(
+                    [int(a["citation_ok"]) for a, _ in shared],
+                    [int(b["citation_ok"]) for _, b in shared],
+                )
+                if shared
+                else {}
+            ),
+        }
+    out_summary = REPORTS / (
+        "answers_summary.json" if split == "test" else "answers_dev_summary.json"
+    )
+    out_summary.write_text(json.dumps(summary, indent=1), encoding="utf-8")
     print(json.dumps(summary))
 
 
-def _answer_with_retry(generate, question: str, hits: list[dict], tries: int = 6) -> dict:
+def _answer_with_retry(
+    generate, question: str, hits: list[dict], tries: int = 6, max_repairs: int = 0
+) -> dict:
     """generate.answer, paced for the free tier (15 requests a minute) and retried on errors."""
     import time
     from concurrent.futures import ThreadPoolExecutor
@@ -762,7 +828,12 @@ def _answer_with_retry(generate, question: str, hits: list[dict], tries: int = 6
     for attempt in range(tries):
         pool = ThreadPoolExecutor(max_workers=1)
         try:
-            res = pool.submit(generate.answer, question, hits).result(timeout=90)
+            call = (
+                (lambda: generate.answer(question, hits, max_repairs=max_repairs))
+                if max_repairs > 0
+                else (lambda: generate.answer(question, hits))
+            )
+            res = pool.submit(call).result(timeout=90)
             time.sleep(5)
             return res
         except Exception:  # rate limit, timeout or a busy server: wait and try again
@@ -789,8 +860,13 @@ def summarize_answers(rows: list[dict]) -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=("dev", "test", "answers"))
+    ap.add_argument("--split", choices=("dev", "test"), default="test")
+    ap.add_argument("--limit", type=int, default=None)
     a = ap.parse_args()
     import torch
 
     torch.set_num_threads(4)
-    {"dev": tune, "test": test, "answers": answers}[a.step]()
+    if a.step == "answers":
+        answers(split=a.split, limit=a.limit)
+    else:
+        {"dev": tune, "test": test}[a.step]()

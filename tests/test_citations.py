@@ -116,3 +116,11 @@ def test_a_refusal_phrase_next_to_a_citation_is_still_checked():
 def test_a_page_split_into_several_chunks_is_pooled():
     chunks = [{"page": 5, "text": "Net income 16,240"}, {"page": 5, "text": "ROE 14.4%"}]
     assert check_citations("Net income 16,240 and ROE 14.4% (p. 5).", chunks)["status"] == "ok"
+
+
+def test_a_figure_must_appear_on_the_page_cited_in_its_own_sentence():
+    # 13.2 is on page 21, not page 23; citing page 21 in another sentence must not hide that.
+    answer = "Net income was $13.2 million (p. 23). The CET1 ratio was 13.2% (p. 21)."
+    res = check_citations(answer, CHUNKS)
+    assert res["status"] == "bad_figure"
+    assert res["bad_figures"] == ["13.2"]

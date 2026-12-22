@@ -262,3 +262,10 @@ def test_page_texts_extracts_once_then_reads_the_cache(monkeypatch, tmp_path):
 
 def test_make_probes_in_bank_hash_matches_the_build_salt():
     assert make_probes.SALT == build_verified.SALT
+
+
+def test_expand_pages_dedupes_and_caps_full_page_text():
+    hits = [{"page": 2, "text": "snippet"}, {"page": 2, "text": "dup"}, {"page": 5, "text": "s"}]
+    pages = [{"page": 2, "text": "A" * 50}, {"page": 5, "text": "B" * 10}]
+    out = route_eval.expand_pages(hits, pages, max_chars=20)
+    assert out == [{"page": 2, "text": "A" * 20}, {"page": 5, "text": "B" * 10}]
