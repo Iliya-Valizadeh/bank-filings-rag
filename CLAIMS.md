@@ -83,7 +83,7 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Router: Verified answers that were right, with exact interval | 1.00 (83 of 83; 0.96 to 1.00) | `reports/router_test.json#router.metrics.verified_precision` | `python -m eval.route_eval test` |
 | Router: coverage on paraphrases | 0.66 (83 of 126; 0.57 to 0.74) | `reports/router_test.json#router.metrics.verified_coverage` | `python -m eval.route_eval test` |
 | Previous router: coverage on paraphrases | 0.27 (34 of 126; 0.19 to 0.36) | `reports/router_test.json#previous_router.metrics.verified_coverage` | `python -m eval.route_eval test` |
-| Paired gap in paraphrase coverage, new minus previous router | 0.39 (0.31 to 0.48), 50 and 1, p = 0.000 | `reports/router_test.json#paired_vs_previous.verified_coverage` | `python -m eval.route_eval test` |
+| Paired gap in paraphrase coverage, new minus previous router | 0.39 (0.31 to 0.48), 50 and 1 | `reports/router_test.json#paired_vs_previous.verified_coverage` | `python -m eval.route_eval test` |
 | Router: near-misses wrongly Verified | 0.00 (0 of 126; 0.00 to 0.03) | `reports/router_test.json#router.metrics.false_verified_near_miss` | `python -m eval.route_eval test` |
 | Router: abstention precision | 0.97 (92 of 95; 0.91 to 0.99) | `reports/router_test.json#router.metrics.abstention_precision` | `python -m eval.route_eval test` |
 | Router: out-of-scope questions that got not found | 0.86 (92 of 107; 0.78 to 0.92) | `reports/router_test.json#router.metrics.abstention_recall` | `python -m eval.route_eval test` |
@@ -91,13 +91,17 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Paired gap in out-of-scope recall, new minus previous router | -0.13 (-0.21 to -0.07), p = 0.0001 | `reports/router_test.json#paired_vs_previous.abstention_recall` | `python -m eval.route_eval test` |
 | Router: in-scope questions wrongly told not found | 0.009 (3 of 320; 0.002 to 0.027) | `reports/router_test.json#router.metrics.false_abstention` | `python -m eval.route_eval test` |
 | Previous router: in-scope questions wrongly told not found | 0.12 (37 of 320; 0.08 to 0.16) | `reports/router_test.json#previous_router.metrics.false_abstention` | `python -m eval.route_eval test` |
-| Paired gap in wrong refusals, new minus previous router | -0.11 (-0.14 to -0.08), 34 fewer, p = 0.000 | `reports/router_test.json#paired_vs_previous.false_abstention` | `python -m eval.route_eval test` |
+| Paired gap in wrong refusals, new minus previous router | -0.11 (-0.14 to -0.08), 34 fewer | `reports/router_test.json#paired_vs_previous.false_abstention` | `python -m eval.route_eval test` |
 | Router: unverified answers citing a right page on unseen questions | 0.82 (56 of 68; 0.71 to 0.91) | `reports/router_test.json#router.metrics.unseen_cited_right` | `python -m eval.route_eval test` |
 | Similarity threshold alone (no slot rule, no meaning check): near-misses wrongly Verified | 0.88 (111 of 126) | `reports/router_test.json#no_slot_rule_no_nli.metrics.false_verified_near_miss` | `python -m eval.route_eval test` |
 | Structured slot rule without meaning check: near-misses wrongly Verified | 0.12 (15 of 126) | `reports/router_test.json#no_nli.metrics.false_verified_near_miss` | `python -m eval.route_eval test` |
 | Without the bank-name rule: out-of-scope questions caught | 0.38 (41 of 107) | `reports/router_test.json#no_bank_guard.metrics.abstention_recall` | `python -m eval.route_eval test` |
 | Dense weight in the final retrieval setup | 0.35 | `eval/frozen_setups_v2.json#setups.5.spec.weight` | `python -m eval.retrieval_v2 dev` |
 | Rank blend weight for the reranker in the final retrieval setup | 0.75 | `eval/frozen_setups_v2.json#setups.5.spec.rerank.blend` | `python -m eval.retrieval_v2 dev` |
+| Search hit@5, old whole-page setup and new setup, percent wording | 61%, 84% | `reports/retrieval_test_v2.json#setups` | `python -m eval.retrieval_v2 test` |
+| Previous router coverage, percent wording | 27% | `reports/router_test.json#previous_router.metrics.verified_coverage` | `python -m eval.route_eval test` |
+| Written answers with the right main number, percent wording | 85% | `reports/answers_summary.json` | `python -m eval.route_eval answers` |
+| Out-of-scope questions that got pages instead of not found (107 minus the 92 caught) | 15 of 107 | `reports/router_test.json` | `python -m eval.route_eval test` |
 | Router coverage and wrong refusal rate, percent wording | 66% (83 of 126), 0.9% (3 of 320) | `reports/router_test.json#router.metrics` | `python -m eval.route_eval test` |
 | Similarity-only and slot-only [near-miss](docs/glossary.md#near-miss) error rates, percent wording | 88%, 12% | `reports/router_test.json` | `python -m eval.route_eval test` |
 | Without bank-name rule recall, percent wording | 38% (41 of 107) | `reports/router_test.json#no_bank_guard.metrics.abstention_recall` | `python -m eval.route_eval test` |
