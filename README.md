@@ -442,7 +442,6 @@ into these numbers, being tested only on toy pages (see
 | `data/` | Small data files, or scripts that download the data |
 | `docs/` | Evaluation plan, decisions, glossary and the four kinds of docs |
 | `eval/` | The answer key, the scripts that score it, and the scoring code |
-| `index/` | TODO: describe |
 | `Makefile` | One command for each step: setup, lint, test, eval, demo |
 | `notebooks/` | Exploration notebooks (not used to make the reported numbers) |
 | `reports/` | Generated results, including `metrics.json` and the error analysis |
