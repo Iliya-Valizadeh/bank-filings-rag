@@ -89,3 +89,51 @@ def test_refusal_and_no_key_paths_carry_a_citation_check(monkeypatch):
     assert generate.answer("q", [])["citation_check"]["status"] == "refusal"
     res = generate.answer("q", CHUNKS)
     assert res["citation_check"]["status"] == "not_checked" and res["answer_pages"] == []
+
+
+def test_repair_rewrites_a_bad_figure_answer_when_enabled(monkeypatch):
+    import google.genai
+
+    replies = iter(
+        [
+            "Net income was $17,000 million (p. 23).",
+            "Net income was $16,240 million (p. 23).",
+        ]
+    )
+
+    class _SeqClient:
+        calls = 0
+
+        def __init__(self, **_):
+            self.models = self
+
+        def generate_content(self, model, contents):
+            type(self).calls += 1
+            nxt = next(replies)
+
+            class Resp:
+                text = nxt
+
+            return Resp()
+
+    monkeypatch.setattr(generate, "GEMINI_API_KEY", "fake-key")
+    monkeypatch.setattr(google.genai, "Client", _SeqClient)
+    res = generate.answer("What was net income?", CHUNKS, max_repairs=1)
+    assert _SeqClient.calls == 2 and res["repaired"] is True
+    assert res["citation_check"]["status"] == "ok"
+    assert "16,240" in res["answer"]
+
+
+def test_build_repair_prompt_describes_each_citation_problem():
+    p = generate.build_repair_prompt(
+        "q",
+        CHUNKS,
+        "draft",
+        {
+            "status": "no_citation",
+            "bad_pages": [99],
+            "bad_figures": ["17,000"],
+            "uncited_sentences": ["Net income was 17,000."],
+        },
+    )
+    assert "99" in p and "17,000" in p and "no (p. N) citation" in p and "missing" in p

@@ -54,7 +54,8 @@ def test_dev_then_test_write_frozen_thresholds_and_a_report(rig):
     assert set(fr["router"]) >= {"sim_threshold", "nli_threshold", "abstain_below", "bank_guard"}
     route_eval.test()
     out = json.loads((rig / "router_test.json").read_text(encoding="utf-8"))
-    assert {"router", "no_nli", "no_bank_guard", "never_abstain"} <= set(out)
+    assert {"router", "previous_router", "no_nli", "no_bank_guard", "never_abstain"} <= set(out)
+    assert "verified_coverage" in out["paired_vs_previous"]
     assert out["router"]["metrics"]["false_verified_near_miss"]["k"] == 0
     md = (rig / "router_test.md").read_text(encoding="utf-8")
     assert "verified_precision" in md and "Clopper-Pearson" in md
@@ -71,13 +72,19 @@ def test_cfg_from_reads_every_frozen_field():
         {
             "sim_threshold": 0.9,
             "use_slots": True,
+            "use_structured_slots": True,
             "min_overlap": 0.3,
             "abstain_below": 1.5,
             "bank_guard": False,
             "nli_threshold": 0.97,
         }
     )
-    assert (cfg.sim_threshold, cfg.nli_threshold, cfg.bank_guard) == (0.9, 0.97, False)
+    assert (cfg.sim_threshold, cfg.nli_threshold, cfg.bank_guard, cfg.use_structured_slots) == (
+        0.9,
+        0.97,
+        False,
+        True,
+    )
 
 
 class FakeBuilder:
@@ -255,3 +262,70 @@ def test_page_texts_extracts_once_then_reads_the_cache(monkeypatch, tmp_path):
 
 def test_make_probes_in_bank_hash_matches_the_build_salt():
     assert make_probes.SALT == build_verified.SALT
+
+
+def test_expand_pages_dedupes_and_caps_full_page_text():
+    hits = [{"page": 2, "text": "snippet"}, {"page": 2, "text": "dup"}, {"page": 5, "text": "s"}]
+    pages = [{"page": 2, "text": "A" * 50}, {"page": 5, "text": "B" * 10}]
+    out = route_eval.expand_pages(hits, pages, max_chars=20)
+    assert out == [{"page": 2, "text": "A" * 20}, {"page": 5, "text": "B" * 10}]
+
+
+def test_prepare_sequential_runs_all_three_stages_and_caches(monkeypatch, tmp_path, encoder):
+    import sys
+    import types
+
+    class _FakeCross:
+        def __init__(self, name, **kw):
+            self.name = name
+
+        def predict(self, pairs, **kw):
+            if "nli" in self.name:
+                return [[0.0, 5.0, 0.0] for _ in pairs]
+            return [1.5 for _ in pairs]
+
+    fake_st = types.ModuleType("sentence_transformers")
+    fake_st.CrossEncoder = _FakeCross  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "sentence_transformers", fake_st)
+    monkeypatch.setattr(route_eval, "CACHE", tmp_path)
+    monkeypatch.setattr(route_eval, "in_bank", lambda _id: True)
+
+    class _SeqBuilder:
+        def __init__(self):
+            self.pages = {
+                "rbc": [
+                    {"page": 1, "text": "CET1 ratio was 13.2% in fiscal 2024 at year end."},
+                    {"page": 2, "text": "Total assets were 2,171,582 million in fiscal 2024."},
+                ]
+            }
+            self.encoders = {"minilm": encoder}
+            self.built = {}
+
+        def encoder(self, name):
+            return encoder
+
+    entries = [{**BANK[0], "source": "rbc", "split": "dev", "auto_verified": True}]
+    probes = [
+        {
+            "id": "p1",
+            "split": "dev",
+            "report": "rbc",
+            "kind": "paraphrase",
+            "text": Q,
+            "target": "e1",
+            "gold_pages": [1],
+        }
+    ]
+    spec = {
+        "embed": "minilm",
+        "chunk": "fixed_w6_o0",
+        "weight": 0.35,
+        "dedupe": True,
+        "rerank": {"model": "minilm-l6", "depth": 5, "header": True, "blend": 0.75},
+    }
+    prepped, banks = route_eval._prepare_sequential(probes, spec, _SeqBuilder(), entries, "dev")
+    assert len(prepped) == 1 and prepped[0]["conf"] == 1.5
+    assert prepped[0]["nli"][Q] > 0.9 and "rbc" in banks
+    # Second call reads the disk cache without calling CrossEncoder again.
+    prepped2, _ = route_eval._prepare_sequential(probes, spec, _SeqBuilder(), entries, "dev")
+    assert prepped2[0]["conf"] == 1.5 and prepped2[0]["hits"] == prepped[0]["hits"]

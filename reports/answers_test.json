@@ -2,78 +2,87 @@
  {
   "id": "N002",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": false,
   "citation_ok": true,
-  "answer": "BMO's reported Common Equity Tier 1 (CET1) Ratio was 13.6% as at October 31, 2024 (p. 21)."
+  "answer": "BMO's reported Common Equity Tier 1 (CET1) Ratio was 13.6% for the 2024 fiscal year (p. 21, p. 65)."
  },
  {
   "id": "N004",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "As of October 31, 2024, BMO\u2019s gross loans and acceptances totaled $682.7 billion (p. 83). The report also notes $683 billion of loans outstanding (p. 11)."
+  "answer": "As at October 31, 2024, BMO had $682.7 billion in gross loans and acceptances outstanding (p. 83). The annual report also notes that BMO provides financing with $683 billion of loans outstanding (p. 11)."
  },
  {
   "id": "N005",
   "type": "numeric",
-  "refused": true,
-  "correct": false,
-  "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not contain information regarding how much money BMO's annual Employee Giving Campaign raised in fiscal year 2024."
+  "repaired": false,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": true,
+  "citation_ok": true,
+  "answer": "BMO's annual Employee Giving Campaign raised $31 million for charities across Canada and the U.S. in fiscal year 2024 (p. 13)."
  },
  {
   "id": "N007",
   "type": "numeric",
+  "repaired": true,
   "refused": false,
   "correct": true,
-  "cites_gold_page": true,
+  "cites_gold_page": false,
   "citation_ok": true,
-  "answer": "The reported diluted earnings per share (EPS) for BMO in fiscal year 2024 was $9.51 (p. 19, p. 120, p. 136)."
+  "answer": "The reported diluted earnings per share (EPS) for BMO in fiscal year 2024 was $9.51 (p. 136)."
  },
  {
   "id": "N019",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "BMO Capital Markets has approximately 2,700 professionals (p. 49, p. 204)."
+  "answer": "BMO Capital Markets has approximately 2,700 professionals in 30 locations around the world (p. 49)."
  },
  {
   "id": "N024",
   "type": "numeric",
+  "repaired": false,
   "refused": true,
   "correct": false,
   "cites_gold_page": false,
   "citation_ok": false,
-  "answer": "The provided excerpts do not contain information regarding the total equity for BMO as at October 31, 2024."
+  "answer": "The provided excerpts do not contain the total equity for BMO as at October 31, 2024."
  },
  {
   "id": "N029",
   "type": "text",
+  "repaired": false,
   "refused": false,
   "correct": false,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The ERMF is reviewed by the Risk Review Committee (RRC) at least annually (p. 75)."
+  "answer": "The Enterprise-Wide Risk Management Framework (ERMF) is reviewed at least annually by the Risk Review Committee (RRC) (p. 75)."
  },
  {
   "id": "N030",
   "type": "text",
+  "repaired": false,
   "refused": false,
   "correct": false,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The four guiding principles that form the foundation of BMO\u2019s risk culture are Tone from the Top, Accountability, Effective Communication and Challenge, and Incentives (p. 78)."
+  "answer": "BMO\u2019s risk culture is founded on the following four guiding principles: Tone from the Top, Accountability, Effective Communication and Challenge, and Incentives (p. 78)."
  },
  {
   "id": "N032",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
@@ -83,69 +92,77 @@
  {
   "id": "N034",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The estimated pre-tax impact on BMO's 2024 net income from a 50 basis point increase in interest rates is $6 million (p. 91)."
+  "answer": "The estimated pre-tax impact on BMO's 2024 net income from a 50 basis point increase in interest rates is 6 million Canadian dollars (p. 91)."
  },
  {
   "id": "N039",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The total value of BMO's unencumbered liquid assets as at October 31, 2024, was $396.3 billion (p. 94, p. 96). According to the breakdown by legal entity, the specific total was $396,338 million (p. 95)."
+  "answer": "BMO's net unencumbered liquid assets totalled $396.3 billion as at October 31, 2024 (p. 94, p. 96)."
  },
  {
   "id": "N042",
   "type": "text",
+  "repaired": false,
   "refused": false,
   "correct": false,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "Yes, BMO's CEO and CFO concluded that the bank's disclosure controls and procedures were effective as at October 31, 2024 (p. 118)."
+  "answer": "Yes, based on their evaluation as at October 31, 2024, the CEO and the CFO concluded that BMO\u2019s disclosure controls and procedures were effective (p. 118)."
  },
  {
   "id": "N044",
   "type": "numeric",
-  "refused": true,
+  "repaired": false,
+  "refused": false,
   "correct": false,
   "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not contain the total dollar amount of write-offs for BMO's consumer segment."
+  "citation_ok": true,
+  "answer": "For the fiscal year ended October 31, 2024, the total dollar amount of write-offs for the \"Loans: Consumer instalment and other personal\" segment was $623 million (p. 153)."
  },
  {
   "id": "N045",
   "type": "text",
+  "repaired": false,
   "refused": false,
   "correct": false,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The Efficiency Ratio (or expense-to-revenue ratio) is a percentage calculated as non-interest expense divided by total revenue (on a taxable equivalent basis in the operating groups) (p. 20, p. 127)."
+  "answer": "The efficiency ratio (or expense-to-revenue ratio) is a percentage calculated as non-interest expense divided by total revenue (on a taxable equivalent basis in the operating groups) (p. 20, p. 127)."
  },
  {
   "id": "N050",
   "type": "numeric",
-  "refused": false,
-  "correct": false,
-  "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not contain the total amount paid in cash dividends and distributions for the fiscal year ended October 31, 2024. The excerpts state that dividends declared per common share totaled $6.12 for fiscal 2024 (p. 21), but do not provide the total dollar amount paid."
- },
- {
-  "id": "N054",
-  "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The total increase in BMO's other assets resulting from the voluntary change in accounting policy for the measurement of investment properties was $132 million as of November 1, 2022 (p. 146)."
+  "answer": "BMO paid $3,840 million in cash dividends and distributions for the fiscal year ended October 31, 2024 (p. 140)."
+ },
+ {
+  "id": "N054",
+  "type": "numeric",
+  "repaired": false,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": true,
+  "citation_ok": true,
+  "answer": "The voluntary change in accounting policy for the measurement of investment properties resulted in an increase in other assets of $132 million as of November 1, 2022 (p. 146)."
  },
  {
   "id": "N055",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
@@ -155,123 +172,157 @@
  {
   "id": "N056",
   "type": "numeric",
+  "repaired": true,
   "refused": false,
   "correct": true,
-  "cites_gold_page": true,
+  "cites_gold_page": false,
   "citation_ok": true,
-  "answer": "The total dollar amount of cash and cash equivalents reported by BMO for the fiscal year 2024 is $65,098 million (p. 140, p. 147)."
+  "answer": "The total dollar amount of cash and cash equivalents reported by BMO for the fiscal year 2024 is $65,098 million (p. 140)."
  },
  {
   "id": "N058",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The provided excerpts do not contain information regarding the specific dollar amount of loans sold and derecognized specifically for \"mortgage and recreational vehicle loans\" where the bank retained servicing rights. The excerpts mention the sale and derecognition of $10,249 million of loans purchased or originated in the United States (p. 159) and $1,730 million of loans converted into MBS (p. 161), but they do not categorize these by loan type (mortgage or recreational vehicle)."
+  "answer": "For the year ended October 31, 2024, BMO sold and derecognized $10,249 million of mortgage and recreational vehicle loans where it retained servicing rights (p. 159)."
  },
  {
   "id": "N059",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The total committed and undrawn amount under liquidity facilities and the undrawn amount of the BMO funded vehicles as at October 31, 2024, was $19.3 billion (p. 69) or $19,296 million (p. 161). The provided excerpts do not explicitly isolate the specific amount for \"customer securitization vehicles\" separate from the total combined figure provided for liquidity facilities and BMO funded vehicles."
+  "answer": "The total committed and undrawn amount under these liquidity facilities and the undrawn amount of the BMO funded vehicle as at October 31, 2024 was $19,296 million (p. 161). This total is also described as $19.3 billion (p. 69)."
  },
  {
   "id": "N062",
   "type": "numeric",
-  "refused": true,
-  "correct": false,
-  "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not contain the total notional amount of BMO's interest rate contracts for fiscal year 2024. While page 171 provides a breakdown of interest rate contracts by term to maturity (summing the components to 20,385,860 million), the table provided is incomplete and does not explicitly state a final total for the fiscal year."
+  "repaired": false,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": true,
+  "citation_ok": true,
+  "answer": "The total notional amount of BMO's interest rate contracts for fiscal year 2024 was $22,213,397 million (p. 165)."
  },
  {
   "id": "N063",
   "type": "numeric",
-  "refused": true,
-  "correct": false,
+  "repaired": false,
+  "refused": false,
+  "correct": true,
   "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not contain information regarding the total notional amount of BMO's commodity contracts in fiscal year 2024."
+  "citation_ok": true,
+  "answer": "The total notional amount of BMO's commodity contracts in fiscal year 2024 was $155,533 million (p. 171)."
  },
  {
   "id": "N065",
   "type": "numeric",
-  "refused": true,
-  "correct": false,
-  "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not contain the total net carrying value of premises and equipment as of October 31, 2024."
+  "repaired": false,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": true,
+  "citation_ok": true,
+  "answer": "The BMO total net carrying value of premises and equipment as of October 31, 2024, was $6,249 million (p. 172)."
  },
  {
   "id": "N067",
   "type": "numeric",
-  "refused": true,
-  "correct": false,
-  "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not contain information regarding the ranking of RBC Capital Markets, LLC based on global investment banking fees for the fiscal year."
+  "repaired": false,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": true,
+  "citation_ok": true,
+  "answer": "RBC Capital Markets, LLC is the 9th largest investment bank in the U.S. (p. 8)."
  },
  {
   "id": "N068",
   "type": "numeric",
-  "refused": true,
-  "correct": false,
-  "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not contain information regarding a ranking of the bank's full-service Wealth Management business among publicly traded wealth management advisory firms in the U.S. based on assets under administration."
+  "repaired": false,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": true,
+  "citation_ok": true,
+  "answer": "RBC's full-service Wealth Management business ranks as the 6th largest among publicly traded wealth management advisory firms in the U.S. (p. 8, p. 12)."
+ },
+ {
+  "id": "N069",
+  "type": "numeric",
+  "repaired": false,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": true,
+  "citation_ok": true,
+  "answer": "RBC was ranked the 10th largest global investment bank (p. 12)."
  },
  {
   "id": "N074",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "RBC has connected more than 4.52 million Canadians to a personalized plan through its digital advice platform, MyAdvisor, since 2017 (p. 13)."
+  "answer": "RBC has connected more than 4.52 million Canadians to a personalized plan through its digital advice platform, MyAdvisor\u00ae, since 2017 (p. 13)."
+ },
+ {
+  "id": "N082",
+  "type": "numeric",
+  "repaired": false,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": false,
+  "citation_ok": true,
+  "answer": "As of fiscal 2024, there were 38,642 full-time equivalent (FTE) employees in the Personal Banking segment (p. 40)."
  },
  {
   "id": "N083",
   "type": "numeric",
-  "refused": false,
-  "correct": true,
-  "cites_gold_page": true,
-  "citation_ok": true,
-  "answer": "The provided excerpts do not contain the total dollar amount for Assets under Administration (AUA) specific to RBC Wealth Management for the 2024 fiscal year. While the report notes that the Wealth Management business segment accounts for approximately 94% of the bank's total AUA as of October 31, 2024 (p. 31), and reports the bank's total AUA as $4,686 billion (p. 45), it does not explicitly state the specific total AUA figure for the Wealth Management segment."
- },
- {
-  "id": "N084",
-  "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": false,
   "cites_gold_page": false,
   "citation_ok": true,
-  "answer": "The provided excerpts do not state the specific dollar amount of total Assets under Management (AUM) for the Wealth Management segment; they only note that the Wealth Management segment held approximately 99% of the bank's total AUM as of October 31, 2024 (p. 31)."
+  "answer": "The total Assets under Administration (AUA) for the Wealth Management business segment in the 2024 fiscal year was $ 4,685,900 million (p. 48)."
+ },
+ {
+  "id": "N084",
+  "type": "numeric",
+  "repaired": false,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": true,
+  "citation_ok": true,
+  "answer": "The total Assets under Management (AUM) for RBC Wealth Management in the 2024 fiscal year was $1,332 billion (p. 45)."
  },
  {
   "id": "N088",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The value of the GFL Environmental registered block trade of secondary shares for which RBC acted as the sole underwriter was US$723 million (p. 56)."
+  "answer": "RBC acted as the sole underwriter on the GFL Environmental US$723 million registered block trade of secondary shares (p. 56)."
  },
  {
   "id": "N089",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The provided excerpts do not state the total revenue for the RBC Global Markets segment for fiscal year 2024. The excerpts state that Global Markets revenue was $5,879 million, but this figure represents an increase from the previous year rather than the total annual revenue (p. 60)."
+  "answer": "The total revenue for the Global Markets segment in fiscal year 2024 was $5,879 million (p. 60)."
  },
  {
   "id": "N098",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
@@ -281,123 +332,147 @@
  {
   "id": "N100",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
-  "correct": false,
-  "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not contain the total value of RBC's wholesale funding in the form of asset-backed commercial paper. While page 65 states that the total asset-backed commercial paper (ABCP) issued by the conduits amounted to $37 billion, this document does not explicitly label this figure as RBC's total wholesale funding for that category (p. 65)."
+  "correct": true,
+  "cites_gold_page": true,
+  "citation_ok": true,
+  "answer": "As at October 31, 2024, the total value of RBC's wholesale funding in the form of asset-backed commercial paper was $17,544 million (p. 96)."
  },
  {
   "id": "N101",
   "type": "numeric",
-  "refused": true,
-  "correct": false,
-  "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not contain the total value of the bank's unsecured wholesale funding as at October 31, 2024. While page 96 provides a breakdown of wholesale funding by maturity and category (including certificates of deposit and commercial paper), and page 95 notes that the bank issued $38 billion in unsecured long-term funding during 2024, the total aggregate value of all unsecured wholesale funding is not stated."
+  "repaired": false,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": true,
+  "citation_ok": true,
+  "answer": "As at October 31, 2024, the total value of RBC's unsecured wholesale funding was $261,154 million (p. 96)."
  },
  {
   "id": "N102",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The average Liquidity Coverage Ratio (LCR) for the quarter ended October 31, 2024, was 128% (p. 99)."
+  "answer": "The average Liquidity Coverage Ratio (LCR) for the quarter ended October 31, 2024, was 128% (p. 98, p. 99)."
+ },
+ {
+  "id": "N103",
+  "type": "numeric",
+  "repaired": false,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": true,
+  "citation_ok": true,
+  "answer": "As of the quarter ended October 31, 2024, Level 1 assets represented 87% of the bank's total high-quality liquid assets (HQLA) (p. 99)."
  },
  {
   "id": "N110",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "In the 2024 fiscal year, the total income and other tax expense paid by RBC to various levels of governments globally was $5 billion (p. 111)."
+  "answer": "In the 2024 fiscal year, the total income and other tax expense paid to various levels of governments globally was $5 billion (p. 111)."
  },
  {
   "id": "N116",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "For the fiscal year 2024, the PCL on loans as a percentage of average net loans and acceptances was 0.35% (p. 134)."
+  "answer": "For the fiscal year 2024, the PCL on loans as a percentage of average net loans and acceptances was 0.35% (p. 23, p. 29, p. 134)."
  },
  {
   "id": "N121",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
-  "correct": true,
-  "cites_gold_page": true,
+  "correct": false,
+  "cites_gold_page": false,
   "citation_ok": true,
-  "answer": "The total allowance for credit losses on loans for the Bank was $6,352 million as of October 31, 2024 (p. 143, p. 146)."
+  "answer": "The total allowance for credit losses on loans for RBC as of October 31, 2024, was $6,037 million (p. 187)."
  },
  {
   "id": "N123",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not state the total dividends per common share paid by RBC for the fiscal year ended October 31, 2024. While page 27 lists \"Dividends paid per share\" as $5.60, it does not explicitly label this as the total for the year ended October 31, 2024, and page 227 provides a table for \"Dividends declared per share\" but does not show the specific value for common shares in the provided text."
+  "citation_ok": true,
+  "answer": "For the fiscal year ended October 31, 2024, the dividends declared per common share were $5.60 (p. 122, p. 227)."
  },
  {
   "id": "N128",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
-  "cites_gold_page": false,
+  "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "RBC adopted IFRS 17 retrospectively and restated comparative period results beginning November 1, 2022 (p. 125, p. 163). The bank adopted IFRS 17 effective November 1, 2023 (p. 129)."
+  "answer": "RBC applied IFRS 17 retrospectively by adjusting its Consolidated Balance Sheets as at November 1, 2022 (p. 164, p. 125). Comparative information was restated beginning November 1, 2022 (p. 163, p. 125)."
  },
  {
   "id": "N137",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
-  "cites_gold_page": true,
+  "cites_gold_page": false,
   "citation_ok": true,
-  "answer": "The total amount of residential mortgages in Canada as at October 31, 2024, was $441,191 million (p. 187)."
+  "answer": "As at October 31, 2024, the total amount of residential mortgages in Canada was $441,191 million (p. 82)."
  },
  {
   "id": "N141",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
-  "cites_gold_page": true,
+  "cites_gold_page": false,
   "citation_ok": true,
-  "answer": "As at October 31, 2024, the bank's total replacement cost of derivative instruments after netting agreements was $32,751 million (p. 205)."
+  "answer": "As at October 31, 2024, RBC's total replacement cost of derivative instruments after netting agreements was $32,751 million (p. 204)."
  },
  {
   "id": "N145",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "As of October 31, 2024, the maximum exposure to credit losses for financial standby letters of credit was $27,222 million (p. 234)."
+  "answer": "As of October 31, 2024, the maximum exposure to credit losses for financial standby letters of credit was $ 27,222 million (p. 234)."
  },
  {
   "id": "N147",
   "type": "numeric",
-  "refused": true,
-  "correct": false,
-  "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not contain information regarding the total amount of Retail loans expected to be recovered or settled within one year as at October 31, 2024."
- },
- {
-  "id": "N151",
-  "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "TD supported 14 community impact projects through the Jays Care Foundation\u2019s Field of Dreams program in Canada (p. 11)."
+  "answer": "As at October 31, 2024, the amount of RBC's Retail loans expected to be recovered or settled within one year was $174,761 million (p. 244)."
+ },
+ {
+  "id": "N151",
+  "type": "numeric",
+  "repaired": false,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": true,
+  "citation_ok": true,
+  "answer": "TD supported 14 projects across Canada through the Jays Care Foundation\u2019s Field of Dreams program (p. 11)."
  },
  {
   "id": "N152",
   "type": "text",
+  "repaired": false,
   "refused": false,
   "correct": false,
   "cites_gold_page": true,
@@ -407,15 +482,17 @@
  {
   "id": "N153",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "TD's target is to provide $12 billion in affordable housing financing from 2023 to 2030 in Canada and the U.S. (p. 13)."
+  "answer": "TD has set a target to provide $12 billion in affordable housing financing from 2023 to 2030 to assist in improving the supply and refurbishment of affordable housing in Canada and the U.S. (p. 13)."
  },
  {
   "id": "N154",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
@@ -425,33 +502,37 @@
  {
   "id": "N159",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "For the fiscal year ended October 31, 2024, the Bank incurred $566 million in restructuring charges (p. 30, p. 229)."
+  "answer": "The Bank incurred $566 million of restructuring charges for the year ended October 31, 2024 (p. 30, p. 229)."
  },
  {
   "id": "N161",
   "type": "numeric",
-  "refused": false,
+  "repaired": false,
+  "refused": true,
   "correct": false,
   "cites_gold_page": false,
-  "citation_ok": true,
-  "answer": "The provided excerpts do not contain the total reported revenue for TD for the entire fiscal year 2024. Excerpt [p. 57] provides \"Total revenue, net of ISE\" of $6,888 million for 2024, but this is specified as a non-GAAP financial measure and does not represent the bank's total reported revenue."
+  "citation_ok": false,
+  "answer": "The provided excerpts do not contain the total reported revenue for TD for the full fiscal year 2024."
  },
  {
   "id": "N167",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
-  "citation_ok": false,
-  "answer": "The Bank expects to spend approximately US$500 million pre-tax on U.S. BSA/AML remediation and related governance and control investments in fiscal 2025 (p. 51)."
+  "citation_ok": true,
+  "answer": "The Bank expects U.S. BSA/AML remediation and related governance and control investments of approximately US$500 million pre-tax in fiscal 2025 (p. 51)."
  },
  {
   "id": "N168",
   "type": "numeric",
+  "repaired": true,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
@@ -461,60 +542,67 @@
  {
   "id": "N174",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
-  "correct": false,
+  "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "For fiscal year 2023, the reported diluted EPS for TD was $9.47 (p. 62)."
+  "answer": "For fiscal year 2023, the reported diluted EPS was $5.52 (p. 62)."
  },
  {
   "id": "N175",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": false,
   "cites_gold_page": false,
-  "citation_ok": false,
-  "answer": "The provided excerpts do not contain the total amount of TD liabilities as at October 31, 2024. The excerpts only state that total liabilities were $1,843 billion as at October 31, 2023 (p. 63)."
+  "citation_ok": true,
+  "answer": "The total liabilities of the Bank were $1,946,591 million as at October 31, 2024 (p. 63)."
  },
  {
   "id": "N176",
   "type": "numeric",
-  "refused": false,
-  "correct": true,
-  "cites_gold_page": true,
-  "citation_ok": true,
-  "answer": "As at October 31, 2024, the total equity of TD was $115 billion (p. 64)."
- },
- {
-  "id": "N179",
-  "type": "numeric",
-  "refused": false,
-  "correct": true,
-  "cites_gold_page": false,
-  "citation_ok": true,
-  "answer": "TD's leverage ratio as at October 31, 2024, was 4.2% (p. 237)."
- },
- {
-  "id": "N182",
-  "type": "text",
+  "repaired": true,
   "refused": false,
   "correct": false,
   "cites_gold_page": false,
   "citation_ok": false,
-  "answer": "The provided excerpts do not name a specific business segment within TD Bank Group that utilizes separate and distinct Boards of Directors with fully independent Board Risk and Audit Committees; page 97 mentions that such oversight is provided, but does not attribute this structure to a specific business segment."
+  "answer": "The total equity of TD as at October 31, 2024, was $115,160 million (p. 61)."
  },
  {
-  "id": "N183",
+  "id": "N179",
+  "type": "numeric",
+  "repaired": true,
+  "refused": false,
+  "correct": true,
+  "cites_gold_page": false,
+  "citation_ok": true,
+  "answer": "As at October 31, 2024, the Bank\u2019s leverage ratio was 4.2% (p. 22)."
+ },
+ {
+  "id": "N182",
   "type": "text",
+  "repaired": false,
   "refused": false,
   "correct": false,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The Enterprise Strategy group, which is responsible for developing the Bank\u2019s long-term strategy and shorter-term strategic objectives and priorities, is under the leadership of the CFO (p. 102)."
+  "answer": "Within the TD Bank Group, the U.S. Retail business segment utilizes separate and distinct Boards of Directors, which include fully independent Board Risk and Audit Committees, to provide risk and control oversight (p. 97)."
+ },
+ {
+  "id": "N183",
+  "type": "text",
+  "repaired": true,
+  "refused": false,
+  "correct": false,
+  "cites_gold_page": false,
+  "citation_ok": false,
+  "answer": "The Enterprise Strategy group is under the leadership of the CFO, who is charged with developing the Bank\u2019s long-term strategy and shorter-term strategic objectives and priorities (p. 100)."
  },
  {
   "id": "N187",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
@@ -524,55 +612,71 @@
  {
   "id": "N189",
   "type": "numeric",
+  "repaired": true,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The after-tax increase to the Bank\u2019s retained earnings resulting from IFRS 17 transition adjustments on November 1, 2022, was $112 million (p. 135, p. 174)."
+  "answer": "On November 1, 2022, IFRS 17 transition adjustments resulted in an after-tax increase to retained earnings of $112 million (p. 174)."
+ },
+ {
+  "id": "N194",
+  "type": "numeric",
+  "repaired": false,
+  "refused": true,
+  "correct": false,
+  "cites_gold_page": false,
+  "citation_ok": false,
+  "answer": "The provided excerpts do not contain information regarding the specific average balance of TD's U.S. credit card loans for the 2024 fiscal year."
  },
  {
   "id": "N195",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
-  "correct": true,
+  "correct": false,
   "cites_gold_page": false,
   "citation_ok": true,
-  "answer": "The total amount of Residential mortgages held by TD as at October 31, 2024, was $331,649 million (p. 187)."
+  "answer": "As at October 31, 2024, the total amount of Residential mortgages held by TD was $401,989 million (p. 68)."
  },
  {
   "id": "N200",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The total net realized loss on debt securities for TD for the fiscal year ended October 31, 2024, was $358 million (p. 187)."
+  "answer": "The total net realized loss on debt securities for TD in the fiscal year ended October 31, 2024, was $358 million (p. 187)."
  },
  {
   "id": "N207",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "TD received $22 million from disposals for the year ended October 31, 2024 (p. 210, p. 211)."
+  "answer": "TD received $22 million in cash from disposals for the year ended October 31, 2024 (p. 210, 211)."
  },
  {
   "id": "N209",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
-  "cites_gold_page": true,
+  "cites_gold_page": false,
   "citation_ok": true,
-  "answer": "TD's reported effective income tax rate for the fiscal year ended October 31, 2024, was 24.8% (p. 226, p. 39)."
+  "answer": "The Bank\u2019s reported effective income tax rate was 24.8% for 2024, and the adjusted effective income tax rate for 2024 was 20.0% (p. 39)."
  },
  {
   "id": "N210",
   "type": "numeric",
+  "repaired": false,
   "refused": false,
   "correct": true,
   "cites_gold_page": true,
   "citation_ok": true,
-  "answer": "The total assets of the U.S. Retail segment as at October 31, 2024, were $606,572 million (p. 234)."
+  "answer": "The total assets of the U.S. Retail segment as at October 31, 2024, were $ 606,572 million (p. 234)."
  }
 ]

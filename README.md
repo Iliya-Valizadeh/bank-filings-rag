@@ -1,32 +1,29 @@
-# Bank Filings Analyst: question answering over RBC's annual report
+# Bank Filings Analyst: ask a bank's annual report and see the page behind the answer
 
-Ask a question about RBC's 2024 Annual Report and get an answer back with the page
-it came from.
+Ask a question about the 2024 annual report of RBC, TD or BMO. You get an answer and the
+page it came from, or "Not found in the report."
 
 ## In plain words
 
-This tool answers questions about a bank report and names the page each answer came
-from. The point was always to measure how often it names the right page. The first
-version, in July 2026, had an [answer key](docs/glossary.md#answer-key) of 10
-questions and tried three ways of splitting the report. Ten questions were too few to
-tell those apart. So in September I grew the key to 30 questions, added two more kinds
-of search, and wrote down every question the best setup still gets wrong, and why.
+Bank staff can't use an answer they can't check. So this tool shows the page behind every
+answer, and it is built to say when the report has no answer.
 
-The result in one line: on 30 questions, the best setup finds the right page in the top
-5 for 0.70 of them and the [baseline](docs/glossary.md#baseline) for 0.50. The gap is 0.20 (0.03 to 0.40), and an
-[exact test](docs/glossary.md#exact-test) cannot tell it from chance (p = 0.109). Why 30, and why 12? I have read all 30
-questions. For 12 of them I also checked the answer on the report page myself. The other 18
-were checked against the filing text by a script, question by question.
+I tested it on questions I kept aside until the setup was locked:
 
-In December I tried to improve the search without fooling myself. I added 36 dev
-questions, tuned on those alone, froze the setups, and then scored the 30 questions once
-per setup. The tuned setup does not help on those 30: [hit@5](docs/glossary.md#hit5)
-stays at 0.70 and [MRR](docs/glossary.md#mrr) falls from 0.52 to 0.48. See
-[Tuning on dev, scoring on test](#tuning-on-dev-scoring-on-test).
+- It was never fooled by a lookalike. I ran 126 questions that look like a checked one
+  but ask for a different year, measure or division. None came back as a checked answer.
+- It knows a checked question when the wording changes 66% of the time, up from 27%.
+- It finds the right page in its top 5 results for 84% of questions. The old search
+  managed 61%.
+- It gets the main number right 85% of the time when it writes a new answer about a
+  figure.
 
-One thing up front: the search runs on my own machine, but writing the final answer
-calls Google's Gemini API, so the pages it finds leave the machine at that point.
-More on this in [How it works](#how-it-works).
+It is not ready for a bank yet. For 15 of 107 questions the reports don't cover, it still
+showed pages instead of saying "not found". The full list is in
+[What's weak](#whats-weak).
+
+The search runs on my own machine. Writing a new answer calls Google's Gemini API, so the
+pages it finds leave the machine at that point. More in [How it works](#how-it-works).
 
 ## Verified answers first (December 2026)
 
@@ -43,11 +40,12 @@ and two flags. `auto_verified` means a script found the quote on that page, and 
 fails if one is missing. All 278 pass. `human_reviewed` is true for 12, the answers I
 checked on the page myself.
 
-How the questions were made: 66 come from the older answer key. The other 212 were
+How the questions were made: 66 come from the older [answer key](docs/glossary.md#answer-key). The other 212 were
 drafted by a language model (Gemini 3 Flash, then Flash-Lite when the free
 tier ran out) from pages picked with a seeded shuffle. A script kept a question only if
 its quote is verbatim on the page. The model never decides what is correct. A script
-finding the quote does not prove the question is good, and I have not read the 212.
+finding the quote does not prove the question is good, so I read all 212 myself as well. For
+those I did not check each answer against the page by hand, so `human_reviewed` stays false.
 
 I split the questions before tuning anything and committed the split. The 66 older
 questions are all dev, because earlier setups were already chosen on them. The 212 new
@@ -57,10 +55,14 @@ questions, and no test question was seen by any earlier choice.
 The router has three outcomes. If the question matches a verified one, it returns the
 stored answer, the page and the quote, labelled Verified. Otherwise it searches and
 returns pages labelled Unverified. If the best page scores too low, or the question
-names a different bank, it says "Not found in the report." A match needs a close
-[embedding](docs/glossary.md#embedding) and a small language-inference model that
-agrees the two questions mean the same thing. I tuned both thresholds on dev only, with
-one rule: no false Verified answer on dev. The router was scored once on test.
+names a different bank, it says "Not found in the report." A match needs three things: a
+close [embedding](docs/glossary.md#embedding), agreement on banking slots (fiscal year,
+quarter, metric, qualifier, segment and prefix negations), and a small language-inference
+model that agrees the two questions mean the same thing. I tuned the match thresholds on
+dev only, with one rule: no false Verified answer on dev. I tuned the "not found" gate on
+dev for best abstention F1, so fewer in-scope questions get refused. Each frozen setup
+was scored once on test. This is the second round on these test questions. The first December
+version was scored on them too, and its results told me which parts to fix.
 
 To test it I made probes, also drafted by a model and labelled by how they were made:
 paraphrases of bank questions, [near-misses](docs/glossary.md#near-miss) that change the
@@ -70,36 +72,48 @@ out-of-scope questions. Nobody has read the probes one by one.
 
 | Measure, on test | Result |
 |---|---|
-| Search hit@5, old best setup (whole pages, hybrid), 131 questions | 0.61 (0.53 to 0.69) |
-| Search hit@5, new setup (100-word chunks, hybrid, reranker) | 0.83 (0.76 to 0.89) |
-| Search MRR, old best, then new | 0.48 (0.41 to 0.55), then 0.67 (0.60 to 0.74) |
-| Gap in hit@5, new minus old | 0.22 (0.13 to 0.31), p = 0.000002 |
-| Verified answers that were right | 1.00 (34 of 34; 0.90 to 1.00) |
-| Paraphrases answered as Verified (coverage) | 0.27 (34 of 126; 0.19 to 0.36) |
+| Search [hit@5](docs/glossary.md#hit5), old best setup (whole pages, hybrid), 131 questions | 0.61 (0.53 to 0.69) |
+| Search hit@5, new setup (100-word chunks, hybrid, reranker with page headers) | 0.84 (0.77 to 0.90) |
+| Search [MRR](docs/glossary.md#mrr), old best, then new | 0.48 (0.41 to 0.55), then 0.64 (0.57 to 0.71) |
+| Gap in hit@5, new minus old whole-page best | 0.23 (0.15 to 0.31), p = 0.000001 |
+| Verified answers that were right | 1.00 (83 of 83; 0.96 to 1.00) |
+| Paraphrases answered as Verified (coverage) | 0.66 (83 of 126; 0.57 to 0.74) |
 | Near-misses wrongly answered as Verified | 0.00 (0 of 126; 0.00 to 0.03) |
-| Abstentions that were right | 0.75 (105 of 140; 0.67 to 0.82) |
-| Out-of-scope questions that got "not found" | 0.98 (105 of 107; 0.93 to 1.00) |
-| In-scope questions wrongly told "not found" | 0.11 (35 of 320; 0.08 to 0.15) |
-| Unverified answers citing a right page, unseen questions | 0.86 (55 of 64; 0.75 to 0.93) |
-| Written answers with the right headline figure, numeric questions | 0.72 (41 of 57; 0.58 to 0.83) |
-| Written answers that cite a right page | 0.67 (43 of 64; 0.54 to 0.78) |
-| Written answers that pass the citation check | 0.73 (47 of 64; 0.61 to 0.84) |
+| Abstentions that were right | 0.97 (92 of 95; 0.91 to 0.99) |
+| Out-of-scope questions that got "not found" | 0.86 (92 of 107; 0.78 to 0.92) |
+| In-scope questions wrongly told "not found" | 0.009 (3 of 320; 0.002 to 0.027) |
+| Unverified answers citing a right page, unseen questions | 0.82 (56 of 68; 0.71 to 0.91) |
+| Written answers with the right headline figure, numeric questions | 0.85 (52 of 61; 0.74 to 0.93) |
+| Written answers that cite a right page | 0.71 (48 of 68; 0.58 to 0.81) |
+| Written answers that pass the per-sentence number and citation check | 0.91 (62 of 68; 0.82 to 0.97) |
 
 The last three rows come from [reports/answers_summary.json](reports/answers_summary.json):
-a model wrote an answer for each of the 64 unseen test questions that took the Unverified
-route, from the top 5 pages. The figure check looks only for the first number of the
-gold answer. The model refused 10 of the 64.
+a model wrote an answer for each of the 68 unseen test questions that took the Unverified
+route, from the full text of the top 5 retrieved pages. Each sentence's figures are
+checked against the page cited in that sentence, with one rewrite attempt when a draft
+fails. That repair ran on 7 answers. The model refused 3 of the 68. Compared with the
+previous chunk-snippet run on the 57 shared numeric questions, numeric accuracy rose by
+0.14 (0.02 to 0.28; 12 only new, 4 only previous, p = 0.077), and citation checks passed
+on 0.19 more of the 64 shared questions (0.06 to 0.31, p = 0.008).
 
 Intervals are 95%: [bootstrap](docs/glossary.md#bootstrap) over questions for search, exact for the router counts. The
-search gain is real on this test: the new setup found 34 pages the old one missed and
-missed 5 the old one found. The router is cautious. It never gave a wrong Verified
-answer, but it only answered about a quarter of the paraphrases as Verified, because a
-paraphrase has to pass a strict meaning check. A similarity threshold alone does not
-work: at the router's threshold with no meaning check, 83% of near-misses (105 of 126)
-came back as Verified. The "not found" gate costs 11% false abstentions, and without the bank-name
-rule only 70% of out-of-scope questions (75 of 107) are caught. See
-[reports/router_test.md](reports/router_test.md) and
-[reports/retrieval_test_v2.md](reports/retrieval_test_v2.md).
+search gain over whole pages is real on this test: the new setup found 35 pages the old
+one missed and missed 5 the old one found. Adding page headers and a 0.75 reranker rank
+blend beat the previous [chunk](docs/glossary.md#chunk) reranker on dev, but on test hit@5 moved by 0.008 (-0.031
+to 0.053, p = 1.000) and MRR moved by -0.027 (-0.068 to 0.012), so I do not claim a
+search gain over the previous 0.83 setup.
+
+The router upgrade worked on test. Paraphrase coverage rose from 0.27 (34 of 126) to
+0.66 (83 of 126), a [paired gap](docs/glossary.md#paired-gap) of 0.39 (0.31 to 0.48), while near-misses
+wrongly Verified stayed at 0 of 126. A similarity threshold alone fails: with no slot
+rule and no meaning check, 88% of near-misses (111 of 126) came back as Verified. The
+slot rule alone cuts that to 12% (15 of 126), and adding the meaning check brings it to
+0. Tuning the "not found" gate for F1 cut wrong refusals of in-scope questions from 0.12
+(37 of 320) to 0.009 (3 of 320; paired gap -0.11, -0.14 to -0.08). The price
+is lower out-of-scope recall: 0.86 (92 of 107) against 0.99 (106 of 107) before (gap
+-0.13, -0.21 to -0.07, p = 0.0001). Without the bank-name rule only 38% of out-of-scope
+questions (41 of 107) are caught. See [reports/router_test.md](reports/router_test.md)
+and [reports/retrieval_test_v2.md](reports/retrieval_test_v2.md).
 
 Everything above was scored on the 131 test questions and the test probes, each setup
 once, after the setups were frozen in [eval/frozen_setups_v2.json](eval/frozen_setups_v2.json)
@@ -134,6 +148,26 @@ make eval   # reruns the first test (30 questions, one report)
 [CLAIMS.md](CLAIMS.md) lists the command behind every other number.
 
 ## Result
+
+This section is the first version of the project, on one report and 30 questions. I kept it as
+written, because it shows how the work got here.
+
+The first version, in July 2026, had an [answer key](docs/glossary.md#answer-key) of 10
+questions and tried three ways of splitting the report. Ten questions were too few to
+tell those apart. So in September I grew the key to 30 questions, added two more kinds
+of search, and wrote down every question the best setup still gets wrong, and why.
+
+The result in one line: on 30 questions, the best setup finds the right page in the top
+5 for 0.70 of them and the [baseline](docs/glossary.md#baseline) for 0.50. The gap is 0.20 (0.03 to 0.40), and an
+[exact test](docs/glossary.md#exact-test) cannot tell it from chance (p = 0.109). Why 30, and why 12? I have read all 30
+questions. For 12 of them I also checked the answer on the report page myself. The other 18
+were checked against the filing text by a script, question by question.
+
+In December I tried to improve the search without fooling myself. I added 36 dev
+questions, tuned on those alone, froze the setups, and then scored the 30 questions once
+per setup. The tuned setup does not help on those 30: [hit@5](docs/glossary.md#hit5)
+stays at 0.70 and [MRR](docs/glossary.md#mrr) falls from 0.52 to 0.48. See
+[Tuning on dev, scoring on test](#tuning-on-dev-scoring-on-test).
 
 On all 30 questions in the [answer key](docs/glossary.md#answer-key), splitting the
 report into whole pages and searching with

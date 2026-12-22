@@ -65,6 +65,37 @@ def whole_page(pages):
     return _wrap([(r["text"], r["page"]) for r in pages], "whole_page")
 
 
+def page_header(text: str, max_words: int = 25) -> str:
+    """Leading heading and table-title words from the top of a page."""
+    words: list[str] = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        words.extend(stripped.split())
+        if len(words) >= max_words:
+            break
+    return " ".join(words[:max_words])
+
+
+def with_page_headers(chunks: list[dict], pages: list[dict], max_words: int = 25) -> list[dict]:
+    """Attach each page's top heading to every chunk as `context_text` for reranking.
+
+    Leaves `text` untouched so existing dense and BM25 indexes stay unchanged.
+    """
+    headers = {p["page"]: page_header(p["text"], max_words=max_words) for p in pages}
+    out = []
+    for c in chunks:
+        hdr = headers.get(c["page"], "")
+        prefix = hdr[:20]
+        if hdr and not c["text"].startswith(prefix):
+            ctx = f"{hdr} | {c['text']}"
+        else:
+            ctx = c["text"]
+        out.append({**c, "header": hdr, "context_text": ctx})
+    return out
+
+
 STRATEGIES = {
     "fixed_words": fixed_words,
     "paragraph": paragraph,

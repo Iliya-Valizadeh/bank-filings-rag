@@ -86,7 +86,6 @@ def check_citations(answer: str, chunks: list[dict]) -> dict:
         retrieved[c["page"]] = retrieved.get(c["page"], "") + "\n" + c["text"]
     answer_pages = cited_pages_in(answer)
     bad_pages = [p for p in answer_pages if p not in retrieved]
-    body = strip_citations(answer)
 
     if not answer_pages and is_refusal(answer):
         return {
@@ -97,17 +96,25 @@ def check_citations(answer: str, chunks: list[dict]) -> dict:
             "uncited_sentences": [],
         }
 
-    # Figures must be on a cited page. With no valid citation, fall back to everything
-    # retrieved, so the "no_citation" case still reports which figures are unsupported.
+    # Figures must appear on the page(s) cited by their own sentence. When a sentence has
+    # no valid citation, fall back to the answer's valid cited pages (or everything retrieved)
+    # so "no_citation" and "uncited_claim" still report unsupported figures.
     pool_pages = [p for p in answer_pages if p in retrieved] or list(retrieved)
     pool = "\n".join(retrieved[p] for p in pool_pages)
-    bad_figures = sorted({f for f in figures_in(body) if not _on_page(f, pool)})
-
-    uncited = [
-        s.strip()
-        for s in _SENTENCE_END.split(answer)
-        if figures_in(strip_citations(s)) and not cited_pages_in(s)
-    ]
+    bad_fig_set: set[str] = set()
+    uncited: list[str] = []
+    for sent in _SENTENCE_END.split(answer):
+        sent_figs = figures_in(strip_citations(sent))
+        if not sent_figs:
+            continue
+        sent_pages = [p for p in cited_pages_in(sent) if p in retrieved]
+        if not cited_pages_in(sent):
+            uncited.append(sent.strip())
+        target_text = "\n".join(retrieved[p] for p in sent_pages) if sent_pages else pool
+        for f in sent_figs:
+            if not _on_page(f, target_text):
+                bad_fig_set.add(f)
+    bad_figures = sorted(bad_fig_set)
 
     if not answer_pages:
         status = "no_citation"

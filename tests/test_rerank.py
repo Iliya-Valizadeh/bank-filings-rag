@@ -30,3 +30,11 @@ def test_reranker_only_scores_the_top_depth_and_caches_repeats(pages, encoder):
     rr.search("ratio", k=1)
     assert first == 2
     assert model.calls == first
+
+
+def test_reranker_supports_context_field_and_rank_blend(pages, encoder):
+    chunks = chunking.with_page_headers(chunking.fixed_words(pages, size=8, overlap=0), pages)
+    inner = build_index("bm25", chunks, encoder=encoder)
+    rr = Reranker(inner, PrefersWord("cet1"), depth=4, text_field="context_text", blend=0.75)
+    hits = rr.search("ratio", k=3)
+    assert len(hits) == 3 and all("rerank_score" in h for h in hits)

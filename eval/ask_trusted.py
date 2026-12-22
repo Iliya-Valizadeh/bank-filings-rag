@@ -58,7 +58,11 @@ def main() -> None:
         bank,
         builder.encoder("minilm"),
         builder.index(a.source, spec),
-        confidence=lambda q, h: float(cross.predict([(q, h["text"])])[0]),
+        confidence=lambda q, h: (
+            float(h["rerank_score"])
+            if "rerank_score" in h
+            else float(cross.predict([(q, h.get("context_text", h["text"]))])[0])
+        ),
         config=cfg,
         same_meaning=make_same_meaning(CrossEncoder(NLI_NAME, device="cpu")),
     )

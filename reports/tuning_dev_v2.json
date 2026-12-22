@@ -242,6 +242,56 @@
     "hit": 0.8367346938775511,
     "mrr": 0.665079365079365
    }
+  ],
+  "header_and_blend": [
+   {
+    "spec": {
+     "embed": "minilm",
+     "chunk": "fixed_w100_o0",
+     "weight": 0.35,
+     "dedupe": true,
+     "rerank": {
+      "model": "minilm-l6",
+      "depth": 20,
+      "header": false,
+      "blend": 0.75
+     }
+    },
+    "hit": 0.8503401360544217,
+    "mrr": 0.6967120181405896
+   },
+   {
+    "spec": {
+     "embed": "minilm",
+     "chunk": "fixed_w100_o0",
+     "weight": 0.35,
+     "dedupe": true,
+     "rerank": {
+      "model": "minilm-l6",
+      "depth": 20,
+      "header": true,
+      "blend": 1.0
+     }
+    },
+    "hit": 0.8707482993197279,
+    "mrr": 0.713265306122449
+   },
+   {
+    "spec": {
+     "embed": "minilm",
+     "chunk": "fixed_w100_o0",
+     "weight": 0.35,
+     "dedupe": true,
+     "rerank": {
+      "model": "minilm-l6",
+      "depth": 20,
+      "header": true,
+      "blend": 0.75
+     }
+    },
+    "hit": 0.8775510204081632,
+    "mrr": 0.7291383219954648
+   }
   ]
  }
 }

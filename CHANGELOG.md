@@ -8,6 +8,15 @@ git tag.
 
 ### Added
 
+- 2026-12-21: normalized banking slot matching (fiscal years, quarters, metrics, qualifiers,
+  segments and prefix-negation checks) in `router.py`, abstention F1 tuning and sequential
+  low-memory evaluation in `eval/route_eval.py`, page-header [chunk](docs/glossary.md#chunk) context and rank blending
+  in `chunking.py` and `rerank.py`, per-sentence number checking in `citations.py`, and
+  full-page context with one repair retry in `generate.py`. On test, paraphrase coverage rose
+  from 0.27 to 0.66 with 0 of 126 near-misses wrongly Verified, wrong refusals fell from 0.12
+  to 0.009, numeric answer accuracy rose to 0.85 (52 of 61), and citation checks rose to 0.91
+  (62 of 68). See `reports/router_test.md`, `reports/retrieval_test_v2.md` and
+  `reports/answers_summary.json`.
 - 2026-12-21: `eval/verified_questions.yaml` (278 questions with quotes, from RBC, TD and BMO reports),
   a quote-on-page check and test, a trusted router (Verified, Unverified or Not found),
   router probes, a larger dev/test split frozen before tuning, and a retrieval upgrade
