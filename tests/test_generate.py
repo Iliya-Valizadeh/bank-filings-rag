@@ -122,3 +122,18 @@ def test_repair_rewrites_a_bad_figure_answer_when_enabled(monkeypatch):
     assert _SeqClient.calls == 2 and res["repaired"] is True
     assert res["citation_check"]["status"] == "ok"
     assert "16,240" in res["answer"]
+
+
+def test_build_repair_prompt_describes_each_citation_problem():
+    p = generate.build_repair_prompt(
+        "q",
+        CHUNKS,
+        "draft",
+        {
+            "status": "no_citation",
+            "bad_pages": [99],
+            "bad_figures": ["17,000"],
+            "uncited_sentences": ["Net income was 17,000."],
+        },
+    )
+    assert "99" in p and "17,000" in p and "no (p. N) citation" in p and "missing" in p

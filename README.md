@@ -57,10 +57,13 @@ questions, and no test question was seen by any earlier choice.
 The router has three outcomes. If the question matches a verified one, it returns the
 stored answer, the page and the quote, labelled Verified. Otherwise it searches and
 returns pages labelled Unverified. If the best page scores too low, or the question
-names a different bank, it says "Not found in the report." A match needs a close
-[embedding](docs/glossary.md#embedding) and a small language-inference model that
-agrees the two questions mean the same thing. I tuned both thresholds on dev only, with
-one rule: no false Verified answer on dev. The router was scored once on test.
+names a different bank, it says "Not found in the report." A match needs three things: a
+close [embedding](docs/glossary.md#embedding), agreement on banking slots (fiscal year,
+quarter, metric, qualifier, segment and prefix negations), and a small language-inference
+model that agrees the two questions mean the same thing. I tuned the match thresholds on
+dev only, with one rule: no false Verified answer on dev. I tuned the "not found" gate on
+dev for best abstention F1, so fewer in-scope questions get refused. Each frozen setup
+was scored once on test.
 
 To test it I made probes, also drafted by a model and labelled by how they were made:
 paraphrases of bank questions, [near-misses](docs/glossary.md#near-miss) that change the
@@ -71,35 +74,47 @@ out-of-scope questions. Nobody has read the probes one by one.
 | Measure, on test | Result |
 |---|---|
 | Search hit@5, old best setup (whole pages, hybrid), 131 questions | 0.61 (0.53 to 0.69) |
-| Search hit@5, new setup (100-word chunks, hybrid, reranker) | 0.83 (0.76 to 0.89) |
-| Search MRR, old best, then new | 0.48 (0.41 to 0.55), then 0.67 (0.60 to 0.74) |
-| Gap in hit@5, new minus old | 0.22 (0.13 to 0.31), p = 0.000002 |
-| Verified answers that were right | 1.00 (34 of 34; 0.90 to 1.00) |
-| Paraphrases answered as Verified (coverage) | 0.27 (34 of 126; 0.19 to 0.36) |
+| Search hit@5, new setup (100-word chunks, hybrid, reranker with page headers) | 0.84 (0.77 to 0.90) |
+| Search MRR, old best, then new | 0.48 (0.41 to 0.55), then 0.64 (0.57 to 0.71) |
+| Gap in hit@5, new minus old whole-page best | 0.23 (0.15 to 0.31), p = 0.000001 |
+| Verified answers that were right | 1.00 (83 of 83; 0.96 to 1.00) |
+| Paraphrases answered as Verified (coverage) | 0.66 (83 of 126; 0.57 to 0.74) |
 | Near-misses wrongly answered as Verified | 0.00 (0 of 126; 0.00 to 0.03) |
-| Abstentions that were right | 0.75 (105 of 140; 0.67 to 0.82) |
-| Out-of-scope questions that got "not found" | 0.98 (105 of 107; 0.93 to 1.00) |
-| In-scope questions wrongly told "not found" | 0.11 (35 of 320; 0.08 to 0.15) |
-| Unverified answers citing a right page, unseen questions | 0.86 (55 of 64; 0.75 to 0.93) |
-| Written answers with the right headline figure, numeric questions | 0.72 (41 of 57; 0.58 to 0.83) |
-| Written answers that cite a right page | 0.67 (43 of 64; 0.54 to 0.78) |
-| Written answers that pass the citation check | 0.73 (47 of 64; 0.61 to 0.84) |
+| Abstentions that were right | 0.97 (92 of 95; 0.91 to 0.99) |
+| Out-of-scope questions that got "not found" | 0.86 (92 of 107; 0.78 to 0.92) |
+| In-scope questions wrongly told "not found" | 0.009 (3 of 320; 0.002 to 0.027) |
+| Unverified answers citing a right page, unseen questions | 0.82 (56 of 68; 0.71 to 0.91) |
+| Written answers with the right headline figure, numeric questions | 0.85 (52 of 61; 0.74 to 0.93) |
+| Written answers that cite a right page | 0.71 (48 of 68; 0.58 to 0.81) |
+| Written answers that pass the per-sentence number and citation check | 0.91 (62 of 68; 0.82 to 0.97) |
 
 The last three rows come from [reports/answers_summary.json](reports/answers_summary.json):
-a model wrote an answer for each of the 64 unseen test questions that took the Unverified
-route, from the top 5 pages. The figure check looks only for the first number of the
-gold answer. The model refused 10 of the 64.
+a model wrote an answer for each of the 68 unseen test questions that took the Unverified
+route, from the full text of the top 5 retrieved pages. Each sentence's figures are
+checked against the page cited in that sentence, with one rewrite attempt when a draft
+fails. That repair ran on 7 answers. The model refused 3 of the 68. Compared with the
+previous chunk-snippet run on the 57 shared numeric questions, numeric accuracy rose by
+0.14 (0.02 to 0.28; 12 only new, 4 only previous, p = 0.077), and citation checks passed
+on 0.19 more of the 64 shared questions (0.06 to 0.31, p = 0.008).
 
 Intervals are 95%: [bootstrap](docs/glossary.md#bootstrap) over questions for search, exact for the router counts. The
-search gain is real on this test: the new setup found 34 pages the old one missed and
-missed 5 the old one found. The router is cautious. It never gave a wrong Verified
-answer, but it only answered about a quarter of the paraphrases as Verified, because a
-paraphrase has to pass a strict meaning check. A similarity threshold alone does not
-work: at the router's threshold with no meaning check, 83% of near-misses (105 of 126)
-came back as Verified. The "not found" gate costs 11% false abstentions, and without the bank-name
-rule only 70% of out-of-scope questions (75 of 107) are caught. See
-[reports/router_test.md](reports/router_test.md) and
-[reports/retrieval_test_v2.md](reports/retrieval_test_v2.md).
+search gain over whole pages is real on this test: the new setup found 35 pages the old
+one missed and missed 5 the old one found. Adding page headers and a 0.75 reranker rank
+blend beat the previous [chunk](docs/glossary.md#chunk) reranker on dev, but on test hit@5 moved by 0.008 (-0.031
+to 0.053, p = 1.000) and MRR moved by -0.027 (-0.068 to 0.012), so I do not claim a
+search gain over the previous 0.83 setup.
+
+The router upgrade worked on test. Paraphrase coverage rose from 0.27 (34 of 126) to
+0.66 (83 of 126), a [paired gap](docs/glossary.md#paired-gap) of 0.39 (0.31 to 0.48, p = 0.000), while near-misses
+wrongly Verified stayed at 0 of 126. A similarity threshold alone fails: with no slot
+rule and no meaning check, 88% of near-misses (111 of 126) came back as Verified. The
+slot rule alone cuts that to 12% (15 of 126), and adding the meaning check brings it to
+0. Tuning the "not found" gate for F1 cut wrong refusals of in-scope questions from 0.12
+(37 of 320) to 0.009 (3 of 320; paired gap -0.11, -0.14 to -0.08, p = 0.000). The price
+is lower out-of-scope recall: 0.86 (92 of 107) against 0.99 (106 of 107) before (gap
+-0.13, -0.21 to -0.07, p = 0.0001). Without the bank-name rule only 38% of out-of-scope
+questions (41 of 107) are caught. See [reports/router_test.md](reports/router_test.md)
+and [reports/retrieval_test_v2.md](reports/retrieval_test_v2.md).
 
 Everything above was scored on the 131 test questions and the test probes, each setup
 once, after the setups were frozen in [eval/frozen_setups_v2.json](eval/frozen_setups_v2.json)

@@ -269,3 +269,63 @@ def test_expand_pages_dedupes_and_caps_full_page_text():
     pages = [{"page": 2, "text": "A" * 50}, {"page": 5, "text": "B" * 10}]
     out = route_eval.expand_pages(hits, pages, max_chars=20)
     assert out == [{"page": 2, "text": "A" * 20}, {"page": 5, "text": "B" * 10}]
+
+
+def test_prepare_sequential_runs_all_three_stages_and_caches(monkeypatch, tmp_path, encoder):
+    import sys
+    import types
+
+    class _FakeCross:
+        def __init__(self, name, **kw):
+            self.name = name
+
+        def predict(self, pairs, **kw):
+            if "nli" in self.name:
+                return [[0.0, 5.0, 0.0] for _ in pairs]
+            return [1.5 for _ in pairs]
+
+    fake_st = types.ModuleType("sentence_transformers")
+    fake_st.CrossEncoder = _FakeCross  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "sentence_transformers", fake_st)
+    monkeypatch.setattr(route_eval, "CACHE", tmp_path)
+    monkeypatch.setattr(route_eval, "in_bank", lambda _id: True)
+
+    class _SeqBuilder:
+        def __init__(self):
+            self.pages = {
+                "rbc": [
+                    {"page": 1, "text": "CET1 ratio was 13.2% in fiscal 2024 at year end."},
+                    {"page": 2, "text": "Total assets were 2,171,582 million in fiscal 2024."},
+                ]
+            }
+            self.encoders = {"minilm": encoder}
+            self.built = {}
+
+        def encoder(self, name):
+            return encoder
+
+    entries = [{**BANK[0], "source": "rbc", "split": "dev", "auto_verified": True}]
+    probes = [
+        {
+            "id": "p1",
+            "split": "dev",
+            "report": "rbc",
+            "kind": "paraphrase",
+            "text": Q,
+            "target": "e1",
+            "gold_pages": [1],
+        }
+    ]
+    spec = {
+        "embed": "minilm",
+        "chunk": "fixed_w6_o0",
+        "weight": 0.35,
+        "dedupe": True,
+        "rerank": {"model": "minilm-l6", "depth": 5, "header": True, "blend": 0.75},
+    }
+    prepped, banks = route_eval._prepare_sequential(probes, spec, _SeqBuilder(), entries, "dev")
+    assert len(prepped) == 1 and prepped[0]["conf"] == 1.5
+    assert prepped[0]["nli"][Q] > 0.9 and "rbc" in banks
+    # Second call reads the disk cache without calling CrossEncoder again.
+    prepped2, _ = route_eval._prepare_sequential(probes, spec, _SeqBuilder(), entries, "dev")
+    assert prepped2[0]["conf"] == 1.5 and prepped2[0]["hits"] == prepped[0]["hits"]
