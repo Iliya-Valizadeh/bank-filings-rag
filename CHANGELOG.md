@@ -6,8 +6,17 @@ git tag.
 
 ## [Unreleased]
 
+### Fixed
+
+- 2026-12-24: a question with the same words as a checked one now gets the checked answer.
+  The meaning check could score it just under the limit, and it came back unverified. The
+  test results do not change. See `docs/decisions/0010-mcp-server.md`.
+
 ### Added
 
+- 2026-12-24: `mcp_server.py`, an [MCP](docs/glossary.md#mcp) server with three read-only tools, so an AI
+  assistant can ask the reports and show the page. `eval/mcp_check.py` starts the real
+  server and asks it three questions.
 - 2026-12-21: normalized banking slot matching (fiscal years, quarters, metrics, qualifiers,
   segments and prefix-negation checks) in `router.py`, abstention F1 tuning and sequential
   low-memory evaluation in `eval/route_eval.py`, page-header [chunk](docs/glossary.md#chunk) context and rank blending

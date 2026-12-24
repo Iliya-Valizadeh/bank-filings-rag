@@ -43,6 +43,7 @@ that extra.
 | `ask.py` | Command-line tool: ask a question, get a cited answer |
 | `demo.py` | Runs `make demo`: BM25 only, on a made-up PDF, no downloads |
 | `config.py` | Shared constants, such as `TOP_K` |
+| `mcp_server.py` | The [MCP](glossary.md#mcp) server: list the reports, ask one, read a page |
 
 ## Evaluation (`eval/`)
 
@@ -54,6 +55,7 @@ that extra.
 | `check_heldout.py` | Checks the format of a held-out question set (see [heldout_protocol.md](heldout_protocol.md)) |
 | `evaluate.py` | Runs every chunking and retriever combination, writes `reports/` |
 | `summarize.py` | Builds `reports/metrics.json` from `reports/eval_results.json` |
+| `mcp_check.py` | Starts the real MCP server and asks it three questions |
 
 ## The embedding model
 

@@ -126,3 +126,7 @@ one is a false Verified answer, the worst failure for this tool.
 To answer "not found in the report" instead of guessing, when the best page scores below
 a threshold or the question names a different bank.
 
+## MCP
+
+Model Context Protocol, an open standard that lets an AI assistant use outside tools and
+data in the same way, whoever made them.
