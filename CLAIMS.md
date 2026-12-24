@@ -114,6 +114,7 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Written answers that pass the per-sentence number and citation check | 0.91 (62 of 68; 0.82 to 0.97) | `reports/answers_summary.json` | `python -m eval.route_eval answers` |
 | Paired gap in citation check pass rate on shared test questions | 0.19 (0.06 to 0.31), 15 and 3 of 64, p = 0.008 | `reports/answers_summary.json#paired_vs_previous.citation_check_ok` | `python -m eval.route_eval answers` |
 | Unseen test questions answered by the model, refusals, and repaired drafts | 68, 3, 7 | `reports/answers_summary.json` | `python -m eval.route_eval answers` |
+| RBC reported net income for fiscal 2024, the example answer in the README | $16,240 million, page 23 | `reports/mcp_check.json` | `python -m eval.mcp_check` |
 
 Example row, for the format only:
 `| Test AUC | 0.58 (0.55 to 0.61) | reports/metrics.json#auc | make eval |`

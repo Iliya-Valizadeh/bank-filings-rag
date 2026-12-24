@@ -477,8 +477,17 @@ def make_same_meaning(model) -> Callable[[str, str], float]:
     return score
 
 
+def same_words_key(question: str) -> str:
+    """A question without its case and extra spaces, to find the same words again."""
+    return " ".join(question.casefold().split())
+
+
 class Router:
     """Routes one question over one report.
+
+    A question with the same words as a verified one gets that answer straight away. The
+    meaning check can score such a question just under its limit, so it is not asked.
+    The scoring in eval/route_eval.py calls `decide` and does not use this shortcut.
 
     bank        verified entries for this report (dicts with question, answer, quote, page)
     encoder     object with encode(texts, normalize_embeddings=True) -> vectors
@@ -502,6 +511,7 @@ class Router:
         self.confidence, self.generate = confidence, generate
         self.same_meaning = same_meaning
         self.cfg = config or RouterConfig()
+        self.by_words = {same_words_key(e["question"]): e for e in bank}
         self.bank_vecs = (
             np.asarray(
                 encoder.encode([e["question"] for e in bank], normalize_embeddings=True),
@@ -512,6 +522,17 @@ class Router:
         )
 
     def route(self, question: str, k: int = 5) -> RouteResult:
+        same = self.by_words.get(same_words_key(question))
+        if same is not None:
+            return RouteResult(
+                "verified",
+                same["answer"],
+                pages=[same["page"]],
+                quote=same["quote"],
+                entry_id=same.get("id"),
+                similarity=1.0,
+                reason="same words as a verified question",
+            )
         qvec = np.asarray(self.encoder.encode([question], normalize_embeddings=True), "float32")[0]
 
         def get_hits():

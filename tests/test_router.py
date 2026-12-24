@@ -146,7 +146,7 @@ def test_slots_handles_odd_input(text):
 
 
 def test_same_meaning_check_can_block_a_close_match(encoder):
-    q = "What was RBC's CET1 ratio at October 31, 2024?"
+    q = "What was the CET1 ratio of RBC at October 31, 2024?"
     r, _ = make(encoder, nli_threshold=0.9)
     r.same_meaning = lambda a, b: 0.2
     assert r.route(q).route == "unverified"
@@ -214,3 +214,11 @@ def test_structured_slots_config_blocks_metric_swap_even_with_high_nli(encoder):
     )
     assert r.route("What was RBC's total profit in fiscal 2024?").route == "unverified"
     assert r.route("What was RBC's total revenue in FY24?").route == "verified"
+
+
+def test_the_same_words_as_a_checked_question_skip_the_meaning_check(encoder):
+    r, index = make(encoder, nli_threshold=0.965)
+    r.same_meaning = lambda a, b: 0.9637  # what the real model gives a question against itself
+    res = r.route("what was  RBC's CET1 ratio at October 31, 2024? ")
+    assert (res.route, res.entry_id, res.pages, index.calls) == ("verified", "v1", [21], 0)
+    assert r.route("What was RBC's CET1 ratio at October 31, 2023?").route != "verified"

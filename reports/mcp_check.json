@@ -1,0 +1,38 @@
+{
+ "tools_called": "ask_report",
+ "runs": [
+  {
+   "report": "rbc",
+   "question": "What was RBC's reported net income for fiscal 2024?",
+   "status": "verified",
+   "pages": [
+    23
+   ],
+   "figures": [
+    16240.0,
+    16.2,
+    11.1
+   ]
+  },
+  {
+   "report": "rbc",
+   "question": "What was RBC's reported net income for fiscal 2019?",
+   "status": "unverified",
+   "pages": [
+    18,
+    109,
+    195,
+    233,
+    248
+   ],
+   "figures": []
+  },
+  {
+   "report": "rbc",
+   "question": "What was TD's reported net income for fiscal 2024?",
+   "status": "not_found",
+   "pages": [],
+   "figures": []
+  }
+ ]
+}

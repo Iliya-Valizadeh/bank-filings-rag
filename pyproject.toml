@@ -25,9 +25,13 @@ embed = [
     "sentence-transformers==6.1.0",
     "transformers==5.17.0",
 ]
+mcp = [
+    "mcp==2.4.1",
+]
 
 [dependency-groups]
 dev = [
+    "mcp==2.4.1",
     "mypy>=1.10",
     "pre-commit>=3.7",
     "pytest>=8.0",

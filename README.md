@@ -25,6 +25,21 @@ showed pages instead of saying "not found". The full list is in
 The search runs on my own machine. Writing a new answer calls Google's Gemini API, so the
 pages it finds leave the machine at that point. More in [How it works](#how-it-works).
 
+## Ask it from an AI assistant
+
+The tool is also an [MCP](docs/glossary.md#mcp) server, so an AI assistant can ask it
+questions. The assistant gets the answer with its page, and a note that says if the answer
+was checked. If the report has no answer, it is told not to guess. This is a real run:
+
+| Question about RBC's report | What the assistant gets |
+|---|---|
+| What was RBC's reported net income for fiscal 2024? | Verified: $16,240 million, page 23, with the quote |
+| What was RBC's reported net income for fiscal 2019? | Unverified: five pages to read, no answer |
+| What was TD's reported net income for fiscal 2024? | Not found in the report |
+
+Setup takes three commands: [connect an AI assistant](docs/how-to/connect-an-ai-assistant.md).
+The code is in [mcp_server.py](src/bank_filings_rag/mcp_server.py).
+
 ## Verified answers first (December 2026)
 
 A bank that lets staff ask questions of its own reports wants three things. Answers that
@@ -121,7 +136,7 @@ and [eval/frozen_router.json](eval/frozen_router.json). The sections below are t
 earlier 30-question work and stay as written.
 
 Try the router: `python -m eval.sources fetch`, then
-`python -m eval.ask_trusted --source rbc "What was RBC's CET1 ratio at October 31, 2024?"`.
+`python -m eval.ask_trusted --source rbc "What was RBC's reported net income for fiscal 2024?"`.
 
 ## Try it
 

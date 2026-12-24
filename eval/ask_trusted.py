@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Callable
 
 from bank_filings_rag.router import Router, RouterConfig, RouteResult, make_same_meaning
 from eval import verified
@@ -39,11 +40,8 @@ def config_from(frozen_router: dict) -> RouterConfig:
     return cfg_from(frozen_router["router"])
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--source", required=True, choices=("rbc", "td", "bmo"))
-    ap.add_argument("question")
-    a = ap.parse_args()
+def router_factory() -> Callable[[str], Router]:
+    """Load the frozen setup once and return a function that builds one bank's router."""
     from sentence_transformers import CrossEncoder
 
     spec = next(
@@ -52,21 +50,34 @@ def main() -> None:
     cfg = config_from(json.loads(FROZEN_ROUTER.read_text("utf-8")))
     builder = Builder()
     cross = CrossEncoder(CROSS_NAME, max_length=512, device="cpu")
-    bank = [e for e in verified.load() if e["source"] == a.source and e["auto_verified"]]
-    router = Router(
-        a.source,
-        bank,
-        builder.encoder("minilm"),
-        builder.index(a.source, spec),
-        confidence=lambda q, h: (
-            float(h["rerank_score"])
-            if "rerank_score" in h
-            else float(cross.predict([(q, h.get("context_text", h["text"]))])[0])
-        ),
-        config=cfg,
-        same_meaning=make_same_meaning(CrossEncoder(NLI_NAME, device="cpu")),
-    )
-    print(format_result(router.route(a.question)))
+    same_meaning = make_same_meaning(CrossEncoder(NLI_NAME, device="cpu"))
+    entries = [e for e in verified.load() if e["auto_verified"]]
+
+    def confidence(question: str, hit: dict) -> float:
+        if "rerank_score" in hit:
+            return float(hit["rerank_score"])
+        return float(cross.predict([(question, hit.get("context_text", hit["text"]))])[0])
+
+    def make(source: str) -> Router:
+        return Router(
+            source,
+            [e for e in entries if e["source"] == source],
+            builder.encoder("minilm"),
+            builder.index(source, spec),
+            confidence=confidence,
+            config=cfg,
+            same_meaning=same_meaning,
+        )
+
+    return make
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", required=True, choices=("rbc", "td", "bmo"))
+    ap.add_argument("question")
+    a = ap.parse_args()
+    print(format_result(router_factory()(a.source).route(a.question)))
 
 
 if __name__ == "__main__":
