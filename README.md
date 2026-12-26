@@ -8,7 +8,9 @@ page it came from, or "Not found in the report."
 Bank staff can't use an answer they can't check. So this tool shows the page behind every
 answer, and it is built to say when the report has no answer.
 
-I tested it on questions I kept aside until the setup was locked:
+I tested it on questions I kept aside until the setup was locked. This is the second version
+I scored on them. The first one's mistakes told me what to fix, so read these numbers as a
+little generous:
 
 - It was never fooled by a lookalike. I ran 126 questions that look like a checked one
   but ask for a different year, measure or division. None came back as a checked answer.
